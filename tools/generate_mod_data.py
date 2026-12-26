@@ -26,6 +26,7 @@ ITEMS = C.ITEMS
 FLUIDS = C.FLUIDS
 RECIPES = C.RECIPES
 FAMILIES = C.FAMILIES
+ROOT = C.ROOT
 
 for d in [ASSETS, DATA, JAVA / 'registry', DOCS]:
     d.mkdir(parents=True, exist_ok=True)
@@ -991,6 +992,19 @@ def generate_assets():
 
     for path, data in RECIPES.items():
         write_json(DATA / 'recipe' / path, data)
+
+    # Disable AE2's own inscriber recipes for the four processor chain items; they are
+    # produced only on this mod's lithography line. The same recipe RL is overwritten with
+    # an empty recipe so the original AE2 inscriber recipe no longer registers.
+    DISABLE_AE2_RECIPES = [
+        'inscriber/silicon_print',
+        'inscriber/logic_processor',
+        'inscriber/calculation_processor',
+        'inscriber/engineering_processor',
+    ]
+    ae2_recipe_dir = ROOT / 'src/main/resources/data/ae2/recipe'
+    for rel in DISABLE_AE2_RECIPES:
+        write_json(ae2_recipe_dir / f'{rel}.json', {'type': 'minecraft:empty'})
 
 
 TOOLTIP_TRANSLATIONS = [
