@@ -1,0 +1,8 @@
+{
+  "replace": false,
+  "values": [
+    "ae2lithography:lithonite_ore",
+    "ae2lithography:deepslate_lithonite_ore",
+    "ae2lithography:nether_lithonite_ore"
+  ]
+}

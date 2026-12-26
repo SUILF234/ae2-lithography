@@ -1,0 +1,35 @@
+{
+  "type": "ae2lithography:lithography",
+  "station": "crystal_grower",
+  "tier": 1,
+  "processing_time": 220,
+  "energy": 9000,
+  "ingredients": [
+    {
+      "item": "ae2lithography:lithonite_crude",
+      "count": 2
+    },
+    {
+      "item": "minecraft:amethyst_block",
+      "count": 1
+    },
+    {
+      "item": "minecraft:quartz_block",
+      "count": 1
+    }
+  ],
+  "fluids": [
+    {
+      "fluid": "ae2lithography:ultrapure_water",
+      "amount": 400
+    },
+    {
+      "fluid": "ae2lithography:nitrogen_gas",
+      "amount": 300
+    }
+  ],
+  "result": {
+    "item": "ae2lithography:refined_lithonite_ingot",
+    "count": 1
+  }
+}

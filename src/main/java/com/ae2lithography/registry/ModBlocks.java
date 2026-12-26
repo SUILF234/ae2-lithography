@@ -61,6 +61,13 @@ public final class ModBlocks {
     private static final BlockBehaviour.Properties PORT_PROPS = BlockBehaviour.Properties.of()
             .mapColor(MapColor.METAL).strength(4.5F, 8.0F).requiresCorrectToolForDrops().lightLevel(state -> 7);
 
+    private static final BlockBehaviour.Properties ORE_PROPS = BlockBehaviour.Properties.of()
+            .mapColor(MapColor.STONE).strength(30.0F, 1200.0F).requiresCorrectToolForDrops();
+    private static final BlockBehaviour.Properties DEEPSLATE_ORE_PROPS = BlockBehaviour.Properties.of()
+            .mapColor(MapColor.STONE).strength(30.0F, 1200.0F).requiresCorrectToolForDrops();
+    private static final BlockBehaviour.Properties NETHER_ORE_PROPS = BlockBehaviour.Properties.of()
+            .mapColor(MapColor.STONE).strength(30.0F, 1200.0F).requiresCorrectToolForDrops();
+
     public static final DeferredBlock<ProcessMachineBlock> CHEMICAL_SYNTHESIZER = BLOCKS.register("chemical_synthesizer",
             () -> new ProcessMachineBlock(MachineKind.CHEMICAL, 1, MACHINE_PROPS));
     public static final DeferredBlock<ProcessMachineBlock> PHOTOLITHOGRAPHY_MACHINE = BLOCKS.register("photolithography_machine",
@@ -112,6 +119,14 @@ public final class ModBlocks {
     public static final DeferredBlock<StructuralBlock> EUV_COLLECTOR_ASSEMBLY = BLOCKS.register("euv_collector_assembly", () -> new StructuralBlock(OPTIC_PROPS));
     public static final DeferredBlock<StructuralBlock> EUV_PROJECTION_COLUMN = BLOCKS.register("euv_projection_column", () -> new StructuralBlock(OPTIC_PROPS));
 
+    // ---- rare custom ores: overworld stone/deepslate + Nether; drop raw mineral, netherite pick only ----
+    public static final DeferredBlock<Block> LITHONITE_ORE = BLOCKS.register("lithonite_ore",
+            () -> new Block(ORE_PROPS));
+    public static final DeferredBlock<Block> DEEPSLATE_LITHONITE_ORE = BLOCKS.register("deepslate_lithonite_ore",
+            () -> new Block(DEEPSLATE_ORE_PROPS));
+    public static final DeferredBlock<Block> NETHER_LITHONITE_ORE = BLOCKS.register("nether_lithonite_ore",
+            () -> new Block(NETHER_ORE_PROPS));
+
     public static final DeferredItem<MachineBlockItem> CHEMICAL_SYNTHESIZER_ITEM = BLOCK_ITEMS.register("chemical_synthesizer",
             () -> new MachineBlockItem(CHEMICAL_SYNTHESIZER.get(), new Item.Properties(), MachineKind.CHEMICAL, 1));
     public static final DeferredItem<MachineBlockItem> PHOTOLITHOGRAPHY_MACHINE_ITEM = BLOCK_ITEMS.register("photolithography_machine",
@@ -158,6 +173,12 @@ public final class ModBlocks {
             () -> new BlockItem(EUV_COLLECTOR_ASSEMBLY.get(), new Item.Properties()));
     public static final DeferredItem<BlockItem> EUV_PROJECTION_COLUMN_ITEM = BLOCK_ITEMS.register("euv_projection_column",
             () -> new BlockItem(EUV_PROJECTION_COLUMN.get(), new Item.Properties()));
+    public static final DeferredItem<BlockItem> LITHONITE_ORE_ITEM = BLOCK_ITEMS.register("lithonite_ore",
+            () -> new BlockItem(LITHONITE_ORE.get(), new Item.Properties()));
+    public static final DeferredItem<BlockItem> DEEPSLATE_LITHONITE_ORE_ITEM = BLOCK_ITEMS.register("deepslate_lithonite_ore",
+            () -> new BlockItem(DEEPSLATE_LITHONITE_ORE.get(), new Item.Properties()));
+    public static final DeferredItem<BlockItem> NETHER_LITHONITE_ORE_ITEM = BLOCK_ITEMS.register("nether_lithonite_ore",
+            () -> new BlockItem(NETHER_LITHONITE_ORE.get(), new Item.Properties()));
 
     public static final DeferredHolder<BlockEntityType<?>, BlockEntityType<ProcessMachineBlockEntity>> MACHINE_BE = BLOCK_ENTITIES.register("machine",
             () -> {
@@ -284,6 +305,9 @@ public final class ModBlocks {
         list.add(EUV_SOURCE_VESSEL_ITEM);
         list.add(EUV_COLLECTOR_ASSEMBLY_ITEM);
         list.add(EUV_PROJECTION_COLUMN_ITEM);
+        list.add(LITHONITE_ORE_ITEM);
+        list.add(DEEPSLATE_LITHONITE_ORE_ITEM);
+        list.add(NETHER_LITHONITE_ORE_ITEM);
         list.add(LITHOGRAPHY_CPU_CORE_MK1_ITEM);
         list.add(LITHOGRAPHY_CPU_CORE_MK2_ITEM);
         list.add(LITHOGRAPHY_CPU_CORE_MK3_ITEM);

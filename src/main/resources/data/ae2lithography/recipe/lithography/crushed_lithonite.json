@@ -1,0 +1,35 @@
+{
+  "type": "ae2lithography:lithography",
+  "station": "metrology_station",
+  "tier": 1,
+  "processing_time": 120,
+  "energy": 4000,
+  "ingredients": [
+    {
+      "item": "ae2lithography:raw_lithonite",
+      "count": 2
+    },
+    {
+      "item": "ae2:quartz_glass",
+      "count": 2
+    },
+    {
+      "item": "minecraft:quartz",
+      "count": 1
+    }
+  ],
+  "fluids": [
+    {
+      "fluid": "ae2lithography:ultrapure_water",
+      "amount": 400
+    },
+    {
+      "fluid": "ae2lithography:argon_purge",
+      "amount": 300
+    }
+  ],
+  "result": {
+    "item": "ae2lithography:crushed_lithonite",
+    "count": 1
+  }
+}

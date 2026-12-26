@@ -1,0 +1,35 @@
+{
+  "type": "ae2lithography:lithography",
+  "station": "metrology_station",
+  "tier": 1,
+  "processing_time": 130,
+  "energy": 4500,
+  "ingredients": [
+    {
+      "item": "ae2lithography:raw_inferno_lithonite",
+      "count": 2
+    },
+    {
+      "item": "minecraft:coal",
+      "count": 2
+    },
+    {
+      "item": "ae2:certus_quartz_dust",
+      "count": 1
+    }
+  ],
+  "fluids": [
+    {
+      "fluid": "ae2lithography:oxygen_gas",
+      "amount": 300
+    },
+    {
+      "fluid": "ae2lithography:argon_purge",
+      "amount": 300
+    }
+  ],
+  "result": {
+    "item": "ae2lithography:inferno_lithonite_shard",
+    "count": 1
+  }
+}

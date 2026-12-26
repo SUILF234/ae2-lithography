@@ -761,6 +761,43 @@ GUI_LANG = [
     ('gui.ae2lithography.config.eject.hint', '开启后每 20 刻把产物推入相邻容器/储罐', 'Pushes products into neighbours every 20 ticks'),
 ]
 
+ORE_DEFS = {
+    'lithonite_ore': dict(base='#8c8c8c', crystal='#8a6cf0', hi='#e6dcff', seed=11),
+    'deepslate_lithonite_ore': dict(base='#5e5e66', crystal='#8a6cf0', hi='#e6dcff', seed=23),
+    'nether_lithonite_ore': dict(base='#8c3b2e', crystal='#f07a3c', hi='#ffd8a8', seed=37),
+}
+
+
+def draw_ore(odef):
+    rnd = random.Random(odef['seed'])
+    img = new_img()
+    for y in range(16):
+        for x in range(16):
+            P(img, x, y, shade(odef['base'], rnd.uniform(-0.12, 0.12)))
+    clusters = [(3, 4), (10, 3), (6, 10), (12, 11), (4, 13), (13, 6), (8, 6)]
+    cry, hi = odef['crystal'], odef['hi']
+    for cx, cy in clusters:
+        for dx, dy in ((0, 0), (1, 0), (0, 1), (-1, 0), (0, -1), (1, 1), (-1, -1)):
+            P(img, cx + dx, cy + dy, cry)
+        P(img, cx, cy, hi)
+    return img
+
+
+def generate_ore_assets():
+    tex = ASSETS / 'textures/block'
+    mod = ASSETS / 'models/block'
+    sta = ASSETS / 'blockstates'
+    tex.mkdir(parents=True, exist_ok=True)
+    mod.mkdir(parents=True, exist_ok=True)
+    sta.mkdir(parents=True, exist_ok=True)
+    for bid, odef in ORE_DEFS.items():
+        draw_ore(odef).save(tex / f'{bid}.png')
+        write_json(mod / f'{bid}.json',
+                   {'parent': 'minecraft:block/cube_all', 'textures': {'all': f'{NS}:block/{bid}'}})
+        write_json(sta / f'{bid}.json',
+                   {'variants': {'': {'model': f'{NS}:block/{bid}'}}})
+
+
 def generate_assets():
     # remove stale generated files in case of renames
     for sub in ('recipes', 'recipe'):
@@ -829,11 +866,42 @@ def generate_assets():
 
     # Loot tables for all placeable blocks + pickaxe mineable tag
     block_ids = list(block_names.keys())
+    ORE_DROP = {
+        'lithonite_ore': 'raw_lithonite',
+        'deepslate_lithonite_ore': 'raw_lithonite',
+        'nether_lithonite_ore': 'raw_inferno_lithonite',
+    }
     # drop loot tables left over from blocks that no longer exist
     for stale in (DATA / 'loot_table/blocks').glob('*.json'):
         if stale.stem not in block_names:
             stale.unlink()
     for bid in block_ids:
+        if bid in ORE_DROP:
+            raw = ORE_DROP[bid]
+            write_json(DATA / 'loot_table/blocks' / f'{bid}.json', {
+                'type': 'minecraft:block',
+                'pools': [
+                    {
+                        'rolls': 1,
+                        'entries': [{'type': 'minecraft:item', 'name': f'{NS}:{raw}',
+                            'functions': [
+                                {'function': 'minecraft:apply_bonus', 'enchantment': 'minecraft:fortune',
+                                 'formula': 'minecraft:ore_drops'},
+                                {'function': 'minecraft:explosion_decay'}]}],
+                        'conditions': [{'condition': 'minecraft:match_tool',
+                            'predicate': {'predicates': {'minecraft:enchantment': {
+                                'minecraft:silk_touch': {'levels': 0}}}}}]
+                    },
+                    {
+                        'rolls': 1,
+                        'entries': [{'type': 'minecraft:item', 'name': f'{NS}:{bid}'}],
+                        'conditions': [{'condition': 'minecraft:match_tool',
+                            'predicate': {'predicates': {'minecraft:enchantment': {
+                                'minecraft:silk_touch': {'levels': 1}}}}}]
+                    }
+                ]
+            })
+            continue
         write_json(DATA / 'loot_table/blocks' / f'{bid}.json', {
             'type': 'minecraft:block',
             'pools': [{
@@ -844,6 +912,11 @@ def generate_assets():
         })
     write_json(ROOT / 'src/main/resources/data/minecraft/tags/block/mineable/pickaxe.json',
                {'replace': False, 'values': [f'{NS}:{bid}' for bid in block_ids]})
+    write_json(ROOT / 'src/main/resources/data/minecraft/tags/block/needs_netherite_tool.json',
+               {'replace': False, 'values': [f'{NS}:{bid}' for bid in ORE_DROP]})
+
+    # Ore blocks: cube_all model + blockstate + ore texture (not the machine cabinet generator)
+    generate_ore_assets()
 
     for path, data in RECIPES.items():
         write_json(DATA / 'recipe' / path, data)

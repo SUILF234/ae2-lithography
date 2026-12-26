@@ -189,6 +189,18 @@ for fam, zh, en, color, _targets in FAMILIES:
         ITEMS[iid]['family'] = fam
         ITEMS[iid]['level'] = lvl
 
+# 8. Custom rare mineral chain (rare ore -> long processing line -> machine-grade component)
+item('raw_lithonite', '粗光刻晶石', 'Raw Lithonite', 'chunk', '#6f5ce0', '#d8ccff')
+item('crushed_lithonite', '破碎光刻晶石', 'Crushed Lithonite', 'powder', '#7a6ce8', '#cfc6ff')
+item('lithonite_concentrate', '光刻晶石精矿', 'Lithonite Concentrate', 'powder', '#8a76f0', '#e0d8ff')
+item('lithonite_sulfate', '光刻晶石硫酸盐', 'Lithonite Sulfate', 'powder', '#5f86d8', '#cfe2ff')
+item('lithonite_crude', '粗炼光刻晶石', 'Crude Lithonite', 'chunk', '#7d86d8', '#d6dcff')
+item('refined_lithonite_ingot', '精炼光刻晶石锭', 'Refined Lithonite Ingot', 'ingot', '#8f9be8', '#eef1ff')
+item('raw_inferno_lithonite', '粗熔光晶石', 'Raw Inferno Lithonite', 'chunk', '#e06a3c', '#ffd0a8')
+item('inferno_lithonite_shard', '熔光晶石碎片', 'Inferno Lithonite Shard', 'powder', '#e87a4a', '#ffd8b8')
+item('inferno_lithonite_alloy', '熔光合金锭', 'Inferno Alloy Ingot', 'ingot', '#c96a4a', '#ffc8a8')
+item('lithonite_component', '晶石精密构件', 'Lithonite Precision Component', 'component', '#9a7ae8', '#e6d6ff')
+
 # ---------------------------------------------------------------------------
 # Fluids
 # ---------------------------------------------------------------------------
@@ -364,7 +376,7 @@ shapeless('uv_lamp_module', 'uv_lamp_module', ['minecraft:glass:4', 'minecraft:g
 shaped('duv_laser_module', 'duv_laser_module', 'LNL/PEQ/DRD', {'L': {'item': 'ae2lithography:lens_element'}, 'N': {'item': 'minecraft:netherite_scrap'}, 'P': {'item': 'ae2lithography:power_supply'}, 'E': {'item': 'ae2:engineering_processor'}, 'Q': {'item': 'minecraft:quartz_block'}, 'D': {'item': 'minecraft:diamond_block'}, 'R': {'item': 'ae2lithography:rf_generator'}}, 1)
 shaped('euv_collector_mirror', 'euv_collector_mirror', 'GDG/MNM/CAC', {'G': {'item': 'minecraft:gold_ingot'}, 'D': {'item': 'minecraft:diamond_block'}, 'M': {'item': 'ae2lithography:mirror_coating'}, 'N': {'item': 'minecraft:netherite_scrap'}, 'C': {'item': 'minecraft:crying_obsidian'}, 'A': {'item': 'minecraft:amethyst_shard'}}, 1)
 shapeless('euv_tin_source', 'euv_tin_source', ['tin_droplet:4', 'plasma_source', 'steel_frame', 'minecraft:redstone:2', 'minecraft:netherite_scrap', 'minecraft:end_crystal', 'minecraft:magma_cream', 'minecraft:wind_charge', 'minecraft:diamond_block'], 1)
-shapeless('euv_drive_laser', 'euv_drive_laser', ['duv_laser_module:2', 'rf_generator:2', 'power_supply', 'lens_element:2', 'ae2:logic_processor:2', 'minecraft:netherite_scrap', 'minecraft:end_crystal', 'minecraft:breeze_rod', 'minecraft:echo_shard'], 1)
+shapeless('euv_drive_laser', 'euv_drive_laser', ['duv_laser_module:2', 'rf_generator:2', 'power_supply', 'lens_element:2', 'ae2:logic_processor:2', 'lithonite_component', 'minecraft:netherite_scrap', 'minecraft:end_crystal', 'minecraft:echo_shard'], 1)
 shaped('duv_projection_lens', 'duv_projection_lens', 'LDL/MNM/FAF', {'L': {'item': 'ae2lithography:lens_element'}, 'D': {'item': 'minecraft:diamond_block'}, 'M': {'item': 'ae2lithography:mirror_coating'}, 'N': {'item': 'minecraft:netherite_scrap'}, 'F': {'item': 'ae2lithography:fused_silica_glass'}, 'A': {'item': 'minecraft:amethyst_shard'}}, 1)
 shaped('euv_projection_lens', 'euv_projection_lens', 'CDC/MLM/CEC', {'C': {'item': 'ae2lithography:euv_collector_mirror'}, 'D': {'item': 'minecraft:diamond_block'}, 'M': {'item': 'ae2lithography:mirror_coating'}, 'L': {'item': 'ae2lithography:duv_projection_lens'}, 'E': {'item': 'minecraft:end_crystal'}}, 1)
 shaped('mask_blank', 'mask_blank', 'GFG/QCQ/ATA', {'G': {'item': 'minecraft:glass'}, 'F': {'item': 'ae2lithography:fused_silica_glass'}, 'Q': {'item': 'minecraft:quartz_block'}, 'C': {'item': 'ae2lithography:copper_powder'}, 'A': {'item': 'minecraft:amethyst_shard'}, 'T': {'item': 'minecraft:tuff'}}, 2)
@@ -486,6 +498,15 @@ STATION_OF = {
     'euv_source_vessel': 'assembly_bench',
     'euv_collector_assembly': 'assembly_bench',
     'euv_projection_column': 'assembly_bench',
+    # custom mineral chain
+    'crushed_lithonite': 'metrology_station',
+    'lithonite_concentrate': 'metrology_station',
+    'lithonite_sulfate': 'diffusion_furnace',
+    'lithonite_crude': 'diffusion_furnace',
+    'refined_lithonite_ingot': 'crystal_grower',
+    'inferno_lithonite_shard': 'metrology_station',
+    'inferno_lithonite_alloy': 'diffusion_furnace',
+    'lithonite_component': 'assembly_bench',
 }
 
 
@@ -528,6 +549,11 @@ block('duv_projection_column', 'DUV 投影镜筒', 'DUV Projection Column')
 block('euv_source_vessel', 'EUV 光源腔', 'EUV Source Vessel')
 block('euv_collector_assembly', 'EUV 收集镜组件', 'EUV Collector Assembly')
 block('euv_projection_column', 'EUV 投影镜筒', 'EUV Projection Column')
+
+# Rare custom ores: overworld stone/deepslate + Nether; drop their raw mineral, require netherite pick
+block('lithonite_ore', '光刻晶石矿', 'Lithonite Ore', 'ore')
+block('deepslate_lithonite_ore', '深板岩光刻晶石矿', 'Deepslate Lithonite Ore', 'ore')
+block('nether_lithonite_ore', '熔光晶石矿', 'Inferno Lithonite Ore', 'ore')
 
 # standalone lithography crafting CPU (upper tier replacement for the AE2 crafting CPU)
 block('lithography_cpu_core_mk1', '光刻合成核心 Mk.I', 'Lithography Crafting Core Mk.I', 'cpu')
@@ -736,6 +762,36 @@ litho('euv_projection_column', 2, 360, 19000,
       ['euv_projection_lens:4', 'precision_rail:4', 'vibration_isolator:4', 'minecraft:end_crystal:2', 'minecraft:nether_star', 'minecraft:amethyst_block:2', 'minecraft:netherite_ingot:2', 'minecraft:obsidian:2', 'minecraft:diamond', 'minecraft:diamond_block'],
       [('supercritical_co2', 500), ('argon_purge', 500), ('euv_release_agent', 300)])
 
+# ---- Custom rare mineral chain: raw ore -> crushing -> concentration -> leaching -> reduction -> refining ----
+# Fallback sources (also dropped by the ore blocks); craftable so the chain stays reachable in progression.
+shapeless('raw_lithonite', 'raw_lithonite', ['ae2:certus_quartz_dust:2', 'minecraft:quartz', 'minecraft:amethyst_shard', 'minecraft:andesite', 'minecraft:tuff', 'minecraft:cobbled_deepslate'], 2)
+shapeless('raw_inferno_lithonite', 'raw_inferno_lithonite', ['minecraft:coal:2', 'minecraft:blaze_powder', 'minecraft:magma_cream', 'minecraft:redstone', 'ae2:fluix_dust', 'minecraft:nether_wart'], 2)
+
+litho('crushed_lithonite', 1, 120, 4000,
+      ['raw_lithonite:2', 'minecraft:cobbled_deepslate:2', 'minecraft:quartz'],
+      [('ultrapure_water', 400), ('argon_purge', 300)])
+litho('lithonite_concentrate', 1, 140, 5000,
+      ['crushed_lithonite:2', 'minecraft:amethyst_shard:2', 'minecraft:tuff'],
+      [('cleaning_solution', 400), ('nitrogen_gas', 300)])
+litho('lithonite_sulfate', 1, 160, 6000,
+      ['lithonite_concentrate:2', 'quartz_crucible', 'minecraft:andesite'],
+      [('buffered_hf', 400), ('ammonia_solution', 300)])
+litho('lithonite_crude', 1, 180, 7000,
+      ['lithonite_sulfate:2', 'copper_powder', 'minecraft:redstone'],
+      [('hydrogen_gas', 300), ('argon_purge', 400)])
+litho('refined_lithonite_ingot', 1, 220, 9000,
+      ['lithonite_crude:2', 'minecraft:amethyst_block', 'minecraft:quartz_block'],
+      [('ultrapure_water', 400), ('nitrogen_gas', 300)])
+litho('inferno_lithonite_shard', 1, 130, 4500,
+      ['raw_inferno_lithonite:2', 'minecraft:coal:2', 'minecraft:blaze_powder'],
+      [('oxygen_gas', 300), ('argon_purge', 300)])
+litho('inferno_lithonite_alloy', 1, 190, 7500,
+      ['inferno_lithonite_shard:2', 'cobalt_powder', 'minecraft:iron_ingot'],
+      [('argon_purge', 400), ('hydrogen_gas', 300)])
+litho('lithonite_component', 1, 240, 10000,
+      ['refined_lithonite_ingot:2', 'inferno_lithonite_alloy:2', 'precision_rail', 'steel_frame'],
+      [('cleaning_solution', 400), ('nitrogen_gas', 300)])
+
 # Tools
 shapeless('lithography_manual', 'lithography_manual', ['minecraft:book', 'ae2:logic_processor', 'fused_silica_glass', 'ae2:certus_quartz_dust', 'organics:2', 'minecraft:slime_ball', 'minecraft:nether_wart', 'minecraft:diamond', 'minecraft:diamond_block'], 1)
 shapeless('litho_multimeter', 'litho_multimeter', ['ae2:logic_processor', 'minecraft:gold_ingot:2', 'minecraft:redstone', 'minecraft:glass', 'minecraft:copper_ingot:2', 'minecraft:amethyst_shard', 'minecraft:emerald', 'minecraft:quartz', 'minecraft:diamond_block'], 1)
@@ -851,7 +907,7 @@ litho('quantum_die', 3, 360, 31000,
       ['good_die:2', 'tin_droplet:2', 'ruthenium_powder', 'fused_silica_glass:2', 'minecraft:end_crystal', 'minecraft:nether_star', 'minecraft:chorus_fruit', 'minecraft:echo_shard', 'minecraft:diamond', 'minecraft:diamond_block'],
       [('euv_photoresist', 300), ('tin_plasma', 200), ('supercritical_co2', 300), ('argon_purge', 300)], 2)
 litho('accelerator_die', 3, 480, 44000,
-      ['quantum_die', 'logic_die', 'memory_die', 'copper_powder:2', 'titanium_powder', 'minecraft:nether_star', 'minecraft:netherite_ingot', 'minecraft:echo_shard', 'minecraft:diamond', 'minecraft:diamond_block'],
+      ['quantum_die', 'logic_die', 'memory_die', 'copper_powder:2', 'titanium_powder', 'lithonite_component:2', 'minecraft:nether_star', 'minecraft:netherite_ingot', 'minecraft:echo_shard', 'minecraft:diamond', 'minecraft:diamond_block'],
       [('copper_seed_solution', 400), ('electroplating_copper', 500), ('dielectric_slurry', 300), ('euv_release_agent', 200)])
 
 # PCB chain
@@ -1393,6 +1449,8 @@ def validate_progression():
     for iid in list(ITEMS) + list(BLOCKS):
         if ITEMS.get(iid, {}).get('special') == 'bucket':
             continue  # buckets are filled from the machine fluid ports
+        if BLOCKS.get(iid, {}).get('role') == 'ore':
+            continue  # ores are world-generated, not crafted through recipes
         full = f'{NS}:{iid}'
         if full not in items:
             missing.append(f'UNREACHABLE ITEM: {iid}')

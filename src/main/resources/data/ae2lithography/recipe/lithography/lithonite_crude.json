@@ -1,0 +1,35 @@
+{
+  "type": "ae2lithography:lithography",
+  "station": "diffusion_furnace",
+  "tier": 1,
+  "processing_time": 180,
+  "energy": 7000,
+  "ingredients": [
+    {
+      "item": "ae2lithography:lithonite_sulfate",
+      "count": 2
+    },
+    {
+      "item": "ae2lithography:copper_powder",
+      "count": 1
+    },
+    {
+      "item": "minecraft:redstone",
+      "count": 1
+    }
+  ],
+  "fluids": [
+    {
+      "fluid": "ae2lithography:hydrogen_gas",
+      "amount": 300
+    },
+    {
+      "fluid": "ae2lithography:argon_purge",
+      "amount": 400
+    }
+  ],
+  "result": {
+    "item": "ae2lithography:lithonite_crude",
+    "count": 1
+  }
+}

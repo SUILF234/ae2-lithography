@@ -1,0 +1,16 @@
+{
+  "type": "minecraft:ore",
+  "config": {
+    "discard_chance_on_air_exposure": 0.5,
+    "targets": [
+      {
+        "target": {
+          "block": "ae2lithography:nether_lithonite_ore",
+          "predicate": {
+            "type": "minecraft:netherrack_ore_replace"
+          }
+        }
+      }
+    ]
+  }
+}

@@ -1,0 +1,24 @@
+{
+  "type": "minecraft:ore",
+  "config": {
+    "discard_chance_on_air_exposure": 0.5,
+    "targets": [
+      {
+        "target": {
+          "block": "ae2lithography:lithonite_ore",
+          "predicate": {
+            "type": "minecraft:stone_ore_replace"
+          }
+        }
+      },
+      {
+        "target": {
+          "block": "ae2lithography:deepslate_lithonite_ore",
+          "predicate": {
+            "type": "minecraft:deepslate_ore_replace"
+          }
+        }
+      }
+    ]
+  }
+}

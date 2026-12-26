@@ -1,0 +1,35 @@
+{
+  "type": "ae2lithography:lithography",
+  "station": "diffusion_furnace",
+  "tier": 1,
+  "processing_time": 190,
+  "energy": 7500,
+  "ingredients": [
+    {
+      "item": "ae2lithography:inferno_lithonite_shard",
+      "count": 2
+    },
+    {
+      "item": "ae2lithography:cobalt_powder",
+      "count": 1
+    },
+    {
+      "item": "minecraft:iron_ingot",
+      "count": 1
+    }
+  ],
+  "fluids": [
+    {
+      "fluid": "ae2lithography:argon_purge",
+      "amount": 400
+    },
+    {
+      "fluid": "ae2lithography:hydrogen_gas",
+      "amount": 300
+    }
+  ],
+  "result": {
+    "item": "ae2lithography:inferno_lithonite_alloy",
+    "count": 1
+  }
+}

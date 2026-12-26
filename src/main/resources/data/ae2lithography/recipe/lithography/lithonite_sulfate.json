@@ -1,0 +1,35 @@
+{
+  "type": "ae2lithography:lithography",
+  "station": "diffusion_furnace",
+  "tier": 1,
+  "processing_time": 160,
+  "energy": 6000,
+  "ingredients": [
+    {
+      "item": "ae2lithography:lithonite_concentrate",
+      "count": 2
+    },
+    {
+      "item": "ae2lithography:quartz_crucible",
+      "count": 1
+    },
+    {
+      "item": "ae2:fluix_dust",
+      "count": 1
+    }
+  ],
+  "fluids": [
+    {
+      "fluid": "ae2lithography:buffered_hf",
+      "amount": 400
+    },
+    {
+      "fluid": "ae2lithography:ammonia_solution",
+      "amount": 300
+    }
+  ],
+  "result": {
+    "item": "ae2lithography:lithonite_sulfate",
+    "count": 1
+  }
+}

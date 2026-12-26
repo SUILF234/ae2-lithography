@@ -1,0 +1,39 @@
+{
+  "type": "ae2lithography:lithography",
+  "station": "assembly_bench",
+  "tier": 1,
+  "processing_time": 240,
+  "energy": 10000,
+  "ingredients": [
+    {
+      "item": "ae2lithography:refined_lithonite_ingot",
+      "count": 2
+    },
+    {
+      "item": "ae2lithography:inferno_lithonite_alloy",
+      "count": 2
+    },
+    {
+      "item": "ae2lithography:precision_rail",
+      "count": 1
+    },
+    {
+      "item": "ae2lithography:steel_frame",
+      "count": 1
+    }
+  ],
+  "fluids": [
+    {
+      "fluid": "ae2lithography:cleaning_solution",
+      "amount": 400
+    },
+    {
+      "fluid": "ae2lithography:nitrogen_gas",
+      "amount": 300
+    }
+  ],
+  "result": {
+    "item": "ae2lithography:lithonite_component",
+    "count": 1
+  }
+}

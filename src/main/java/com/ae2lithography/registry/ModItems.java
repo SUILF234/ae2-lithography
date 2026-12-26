@@ -175,6 +175,16 @@ public final class ModItems {
     public static final DeferredItem<BoardItem> CRYSTAL_RESONANCE_BOARD_MK1 = registerBoard("crystal_resonance_board_mk1", BoardFamily.CRYSTAL_RESONANCE, 1);
     public static final DeferredItem<BoardItem> CRYSTAL_RESONANCE_BOARD_MK2 = registerBoard("crystal_resonance_board_mk2", BoardFamily.CRYSTAL_RESONANCE, 2);
     public static final DeferredItem<BoardItem> CRYSTAL_RESONANCE_BOARD_MK3 = registerBoard("crystal_resonance_board_mk3", BoardFamily.CRYSTAL_RESONANCE, 3);
+    public static final DeferredItem<Item> RAW_LITHONITE = register("raw_lithonite", () -> new Item(new Item.Properties()));
+    public static final DeferredItem<Item> CRUSHED_LITHONITE = register("crushed_lithonite", () -> new Item(new Item.Properties()));
+    public static final DeferredItem<Item> LITHONITE_CONCENTRATE = register("lithonite_concentrate", () -> new Item(new Item.Properties()));
+    public static final DeferredItem<Item> LITHONITE_SULFATE = register("lithonite_sulfate", () -> new Item(new Item.Properties()));
+    public static final DeferredItem<Item> LITHONITE_CRUDE = register("lithonite_crude", () -> new Item(new Item.Properties()));
+    public static final DeferredItem<Item> REFINED_LITHONITE_INGOT = register("refined_lithonite_ingot", () -> new Item(new Item.Properties()));
+    public static final DeferredItem<Item> RAW_INFERNO_LITHONITE = register("raw_inferno_lithonite", () -> new Item(new Item.Properties()));
+    public static final DeferredItem<Item> INFERNO_LITHONITE_SHARD = register("inferno_lithonite_shard", () -> new Item(new Item.Properties()));
+    public static final DeferredItem<Item> INFERNO_LITHONITE_ALLOY = register("inferno_lithonite_alloy", () -> new Item(new Item.Properties()));
+    public static final DeferredItem<Item> LITHONITE_COMPONENT = register("lithonite_component", () -> new Item(new Item.Properties()));
     public static final DeferredItem<UpgradeModuleItem> UPGRADE_OVERCLOCK = register("upgrade_overclock", () -> new UpgradeModuleItem(new Item.Properties().stacksTo(1), "tooltip.ae2lithography.upgrade_overclock"));
     public static final DeferredItem<UpgradeModuleItem> UPGRADE_PARALLEL = register("upgrade_parallel", () -> new UpgradeModuleItem(new Item.Properties().stacksTo(1), "tooltip.ae2lithography.upgrade_parallel"));
     public static final DeferredItem<UpgradeModuleItem> UPGRADE_EFFICIENCY = register("upgrade_efficiency", () -> new UpgradeModuleItem(new Item.Properties().stacksTo(1), "tooltip.ae2lithography.upgrade_efficiency"));

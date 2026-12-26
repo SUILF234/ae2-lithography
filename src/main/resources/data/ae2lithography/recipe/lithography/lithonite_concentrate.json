@@ -1,0 +1,35 @@
+{
+  "type": "ae2lithography:lithography",
+  "station": "metrology_station",
+  "tier": 1,
+  "processing_time": 140,
+  "energy": 5000,
+  "ingredients": [
+    {
+      "item": "ae2lithography:crushed_lithonite",
+      "count": 2
+    },
+    {
+      "item": "minecraft:amethyst_shard",
+      "count": 2
+    },
+    {
+      "item": "ae2:certus_quartz_crystal",
+      "count": 1
+    }
+  ],
+  "fluids": [
+    {
+      "fluid": "ae2lithography:cleaning_solution",
+      "amount": 400
+    },
+    {
+      "fluid": "ae2lithography:nitrogen_gas",
+      "amount": 300
+    }
+  ],
+  "result": {
+    "item": "ae2lithography:lithonite_concentrate",
+    "count": 1
+  }
+}

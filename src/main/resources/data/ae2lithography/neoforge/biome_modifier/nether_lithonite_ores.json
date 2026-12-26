@@ -1,0 +1,8 @@
+{
+  "type": "neoforge:add_features",
+  "biomes": "#minecraft:is_nether",
+  "features": [
+    "ae2lithography:nether_lithonite_ore"
+  ],
+  "step": "underground_ores"
+}
