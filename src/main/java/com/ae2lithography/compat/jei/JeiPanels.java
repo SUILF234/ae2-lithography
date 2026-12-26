@@ -12,23 +12,23 @@ import net.minecraft.network.chat.Component;
  */
 final class JeiPanels {
     static final int WIDTH = 176;
-    static final int HEIGHT = 152;
+    static final int HEIGHT = 196;
     static final int STEP = 18;
 
     static final int MACHINE_X = 6;
-    static final int MACHINE_Y = 26;
-    static final int ITEM_X = 44;
-    static final int ITEM_Y = 26;
-    static final int ITEM_COLS = 4;
-    static final int ITEM_ROWS = 3;
-    static final int FLUID_X = 44;
-    static final int FLUID_Y = 98;
-    static final int FLUID_COLS = 4;
+    static final int MACHINE_Y = 30;
+    static final int ITEM_X = 40;
+    static final int ITEM_Y = 30;
+    static final int ITEM_COLS = 6;
+    static final int ITEM_ROWS = 6;
+    static final int FLUID_X = 40;
+    static final int FLUID_Y = 144;
+    static final int FLUID_COLS = 6;
     static final int FLUID_ROWS = 2;
     static final int OUTPUT_X = 150;
-    static final int OUTPUT_Y = 26;
+    static final int OUTPUT_Y = 30;
     static final int ARROW_X = 126;
-    static final int ARROW_Y = 30;
+    static final int ARROW_Y = 34;
 
     private static final int EDGE_LIGHT = 0xFFC2C8D0;
     private static final int EDGE_DARK = 0xFF8A9199;
@@ -75,10 +75,10 @@ final class JeiPanels {
 
             @Override
             public void draw(GuiGraphics g, int ox, int oy) {
-                group(g, ox + 2, oy + 24, 26, 28, Component.translatable("jei.ae2lithography.label.machine"));
-                group(g, ox + 40, oy + 24, 84, 64, Component.translatable("jei.ae2lithography.label.items"));
-                group(g, ox + 40, oy + 96, 84, 40, Component.translatable("jei.ae2lithography.label.fluids"));
-                group(g, ox + 146, oy + 24, 26, 28, Component.translatable("jei.ae2lithography.label.output"));
+                group(g, ox + 2, oy + 28, 26, 28, Component.translatable("jei.ae2lithography.label.machine"));
+                group(g, ox + 36, oy + 28, 108, 108, Component.translatable("jei.ae2lithography.label.items"));
+                group(g, ox + 36, oy + 142, 108, 40, Component.translatable("jei.ae2lithography.label.fluids"));
+                group(g, ox + 146, oy + 28, 26, 28, Component.translatable("jei.ae2lithography.label.output"));
             }
         };
     }

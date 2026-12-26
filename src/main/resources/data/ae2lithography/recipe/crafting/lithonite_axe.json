@@ -3,8 +3,8 @@
   "category": "misc",
   "pattern": [
     "II ",
-    "IR",
-    "R  "
+    "IR ",
+    "IR "
   ],
   "key": {
     "I": {

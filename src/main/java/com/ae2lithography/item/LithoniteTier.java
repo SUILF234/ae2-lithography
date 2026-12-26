@@ -18,17 +18,17 @@ public final class LithoniteTier implements Tier {
 
     @Override
     public int getUses() {
-        return 2031;
+        return 3200;
     }
 
     @Override
     public float getSpeed() {
-        return 9.0F;
+        return 11.0F;
     }
 
     @Override
     public float getAttackDamageBonus() {
-        return 4.0F;
+        return 5.5F;
     }
 
     @Override
@@ -38,7 +38,7 @@ public final class LithoniteTier implements Tier {
 
     @Override
     public int getEnchantmentValue() {
-        return 15;
+        return 20;
     }
 
     @Override

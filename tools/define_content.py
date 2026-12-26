@@ -391,7 +391,7 @@ shapeless('cryogenic_pump', 'cryogenic_pump', ['turbomolecular_pump', 'minecraft
 shapeless('mass_flow_controller', 'mass_flow_controller', ['steel_frame', 'minecraft:gold_ingot:2', 'minecraft:comparator', 'minecraft:redstone', 'minecraft:copper_ingot:2', 'minecraft:cobbled_deepslate', 'minecraft:tuff', 'minecraft:quartz', 'minecraft:emerald'], 2)
 shapeless('vacuum_gauge', 'vacuum_gauge', ['minecraft:glass:2', 'minecraft:comparator', 'minecraft:copper_ingot', 'minecraft:redstone', 'steel_frame', 'minecraft:cobbled_deepslate', 'minecraft:amethyst_shard', 'minecraft:emerald', 'minecraft:quartz'], 1)
 shapeless('temperature_controller', 'temperature_controller', ['steel_frame', 'minecraft:comparator', 'minecraft:redstone', 'minecraft:gold_ingot:2', 'ae2:certus_quartz_crystal', 'minecraft:amethyst_shard', 'minecraft:andesite', 'minecraft:magma_cream', 'minecraft:blaze_rod'], 1)
-shaped('rf_generator', 'rf_generator', 'FEF/CRC/FLF', {'F': {'item': 'ae2lithography:steel_frame'}, 'E': {'item': 'ae2:engineering_processor'}, 'C': {'item': 'minecraft:copper_ingot'}, 'R': {'item': 'minecraft:redstone_block'}, 'L': {'item': 'minecraft:lapis_block'}}, 1)
+shaped('rf_generator', 'rf_generator', 'FEF/CRC/FLF', {'F': {'item': 'ae2lithography:steel_frame'}, 'E': {'item': 'ae2:calculation_processor'}, 'C': {'item': 'minecraft:copper_ingot'}, 'R': {'item': 'minecraft:redstone_block'}, 'L': {'item': 'minecraft:lapis_block'}}, 1)
 shapeless('plasma_source', 'plasma_source', ['vacuum_chamber', 'rf_generator', 'ae2:fluix_crystal:2', 'ae2:quartz_glass:2', 'minecraft:copper_ingot:2', 'minecraft:amethyst_shard', 'minecraft:tuff', 'minecraft:breeze_rod', 'minecraft:wind_charge'], 1)
 shaped('gas_manifold', 'gas_manifold', 'FGF/BKB/FDF', {'F': {'item': 'ae2lithography:steel_frame'}, 'G': {'item': 'minecraft:glass'}, 'B': {'item': 'minecraft:breeze_rod'}, 'K': {'item': 'minecraft:copper_ingot'}, 'D': {'item': 'minecraft:cobbled_deepslate'}}, 2)
 shaped('liquid_manifold', 'liquid_manifold', 'FGF/CTC/FSF', {'F': {'item': 'ae2lithography:steel_frame'}, 'G': {'item': 'minecraft:glass'}, 'C': {'item': 'minecraft:copper_ingot'}, 'T': {'item': 'minecraft:tuff'}, 'S': {'item': 'minecraft:slime_ball'}}, 2)
@@ -734,8 +734,8 @@ STATION_KITS = {
     'plating_bath': ('liquid_manifold:2', 'cryogenic_pump', 'quartz_crucible', 'copper_powder:2'),
     'metrology_station': ('litho_multimeter', 'alignment_system', 'precision_rail:2', 'minecraft:amethyst_shard:2'),
     'pcb_line': ('precision_rail:2', 'liquid_manifold', 'copper_powder:2', 'minecraft:terracotta:2'),
-    'board_assembler': ('precision_rail:2', 'gas_manifold', 'ae2:calculation_processor', 'minecraft:terracotta:2'),
-    'board_laminator': ('precision_rail:2', 'quartz_wafer_carrier', 'ae2:engineering_processor', 'minecraft:andesite:2'),
+    'board_assembler': ('precision_rail:2', 'gas_manifold', 'ae2:logic_processor', 'minecraft:terracotta:2'),
+    'board_laminator': ('precision_rail:2', 'quartz_wafer_carrier', 'ae2:calculation_processor', 'minecraft:andesite:2'),
     'board_sealer': ('precision_rail:2', 'cryogenic_pump', 'ae2:logic_processor', 'minecraft:cobbled_deepslate:2'),
     'assembly_bench': ('precision_rail:2', 'alignment_system', 'ae2:logic_processor', 'minecraft:emerald:2'),
 }
@@ -863,9 +863,9 @@ shaped('wafer_tweezers', 'wafer_tweezers', ' A / C / Q ', {'A': {'item': 'minecr
 # Lithonite tool set: refined lithonite ingot head on a precision rail handle.
 _TOOL_KEY = {'I': {'item': 'ae2lithography:refined_lithonite_ingot'}, 'R': {'item': 'ae2lithography:precision_rail'}}
 shaped('lithonite_pickaxe', 'lithonite_pickaxe', 'III/ R / R ', _TOOL_KEY, 1)
-shaped('lithonite_axe', 'lithonite_axe', 'II /IR/R  ', _TOOL_KEY, 1)
+shaped('lithonite_axe', 'lithonite_axe', 'II /IR /IR ', _TOOL_KEY, 1)
 shaped('lithonite_shovel', 'lithonite_shovel', 'I /R /R ', _TOOL_KEY, 1)
-shaped('lithonite_hoe', 'lithonite_hoe', 'II /R /  ', _TOOL_KEY, 1)
+shaped('lithonite_hoe', 'lithonite_hoe', 'II /IR /  ', _TOOL_KEY, 1)
 shaped('lithonite_sword', 'lithonite_sword', 'I /I /R ', _TOOL_KEY, 1)
 shaped('quartz_wafer_carrier', 'quartz_wafer_carrier', 'Q Q/QAQ/QFQ', {'Q': {'item': 'ae2:quartz_glass'}, 'A': {'item': 'minecraft:amethyst_block'}, 'F': {'item': 'ae2lithography:steel_frame'}}, 1)
 shaped('reticle_pod', 'reticle_pod', 'FNF/FGF/FSF', {'F': {'item': 'ae2lithography:steel_frame'}, 'N': {'item': 'minecraft:netherite_scrap'}, 'G': {'item': 'ae2:quartz_glass'}, 'S': {'item': 'ae2:fluix_crystal'}}, 1)

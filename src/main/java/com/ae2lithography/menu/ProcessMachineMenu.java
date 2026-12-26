@@ -75,8 +75,8 @@ public class ProcessMachineMenu extends AbstractContainerMenu {
             return be == null ? null : be.upgrades().toItemHandler();
         });
 
-        // 6 x 2 manual input grid
-        for (int row = 0; row < 2; row++) {
+        // 6 x 6 manual input grid
+        for (int row = 0; row < 6; row++) {
             for (int col = 0; col < 6; col++) {
                 addSlot(new SlotItemHandler(items, row * 6 + col, 16 + col * 20, 24 + row * 20));
             }
@@ -90,7 +90,7 @@ public class ProcessMachineMenu extends AbstractContainerMenu {
         });
         // upgrade card slots
         for (int i = 0; i < UPGRADE_SLOTS; i++) {
-            addSlot(new SlotItemHandler(upgrades, i, 16 + i * 18, 112));
+            addSlot(new SlotItemHandler(upgrades, i, 150, 58 + i * 18));
         }
         // player inventory
         for (int row = 0; row < 3; row++) {
