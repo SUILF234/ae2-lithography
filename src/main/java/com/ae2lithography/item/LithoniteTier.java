@@ -8,8 +8,9 @@ import net.minecraft.world.item.crafting.Ingredient;
 import net.minecraft.world.level.block.Block;
 
 /**
- * Material tier for the lithonite tool set. Sits just above diamond: enough durability and
- * speed to mine diamond-level drops, repaired with refined lithonite ingots.
+ * Material tier for the lithonite tool set. Extreme mining speed: the pickaxe
+ * breaks obsidian (hardness 50) in a single swing, repaired with refined lithonite
+ * ingots.
  */
 public final class LithoniteTier implements Tier {
     public static final LithoniteTier INSTANCE = new LithoniteTier();
@@ -23,7 +24,7 @@ public final class LithoniteTier implements Tier {
 
     @Override
     public float getSpeed() {
-        return 11.0F;
+        return 256.0F;
     }
 
     @Override
