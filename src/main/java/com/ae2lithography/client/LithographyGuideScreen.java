@@ -45,6 +45,8 @@ public class LithographyGuideScreen extends Screen {
             new TreeNode(null, 2, "│  └─", "screen.ae2lithography.tree.upgrade_child"),
             new TreeNode("lithography_cpu_parallel_mk3", 1, "├─", "screen.ae2lithography.tree.arrays"),
             new TreeNode(null, 2, "│  └─", "screen.ae2lithography.tree.arrays_child"),
+            new TreeNode("accelerator_die", 1, "├─", "screen.ae2lithography.tree.dies"),
+            new TreeNode(null, 2, "│  └─", "screen.ae2lithography.tree.dies_child"),
             new TreeNode("lithonite_component", 1, "├─", "screen.ae2lithography.tree.components"),
             new TreeNode(null, 2, "│  └─", "screen.ae2lithography.tree.components_child"),
             new TreeNode("hdi_pcb", 1, "└─", "screen.ae2lithography.tree.pcb"),
@@ -261,8 +263,8 @@ public class LithographyGuideScreen extends Screen {
         gg.drawCenteredString(this.font, title, left + PANEL_W / 2, top + 10, 0xFFFFD66B);
 
         int x0 = left + 12;
-        int y = top + 32;
-        int lineH = 16;
+        int y = top + 28;
+        int lineH = 15;
         for (TreeNode node : OBJECTIVE_TREE) {
             ItemStack stack = stackOf(node.itemId());
             int colX = x0 + node.depth() * 14;
