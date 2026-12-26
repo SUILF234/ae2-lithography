@@ -7,19 +7,19 @@
   "ingredients": [
     {
       "item": "ae2lithography:good_die",
-      "count": 1
+      "count": 2
     },
     {
       "item": "ae2lithography:single_sided_pcb",
-      "count": 1
+      "count": 2
     },
     {
       "item": "ae2lithography:gold_powder",
-      "count": 1
+      "count": 2
     },
     {
       "item": "ae2:fluix_crystal",
-      "count": 1
+      "count": 2
     }
   ],
   "fluids": [

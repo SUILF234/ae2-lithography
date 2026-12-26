@@ -7,19 +7,19 @@
   "ingredients": [
     {
       "item": "ae2lithography:polished_silicon_wafer",
-      "count": 1
+      "count": 2
     },
     {
       "item": "ae2:certus_quartz_dust",
-      "count": 1
+      "count": 2
     },
     {
       "item": "ae2:fluix_dust",
-      "count": 1
+      "count": 2
     },
     {
       "item": "ae2lithography:copper_powder",
-      "count": 1
+      "count": 2
     }
   ],
   "fluids": [

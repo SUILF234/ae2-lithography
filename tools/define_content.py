@@ -1016,16 +1016,16 @@ litho('ic_substrate', 2, 340, 18500,
 # AE2 processors produced on the lithography line (printed silicon -> logic ->
 # calculation -> engineering), feeding the advanced machine board chain.
 litho('ae2:printed_silicon', 1, 120, 3000,
-      ['polished_silicon_wafer', 'ae2:certus_quartz_dust', 'ae2:fluix_dust', 'copper_powder'],
+      ['polished_silicon_wafer:2', 'ae2:certus_quartz_dust:2', 'ae2:fluix_dust:2', 'copper_powder:2'],
       [('ultrapure_water', 500), ('cleaning_solution', 300)], name='ae2_printed_silicon')
 litho('ae2:logic_processor', 1, 150, 4200,
-      ['ae2:printed_silicon', 'polished_silicon_wafer', 'ae2:certus_quartz_crystal', 'ae2:fluix_pearl'],
+      ['ae2:printed_silicon:2', 'polished_silicon_wafer:2', 'ae2:certus_quartz_crystal:2', 'ae2:fluix_pearl:2'],
       [('ultrapure_water', 500), ('developer', 300)], name='ae2_logic_processor')
 litho('ae2:calculation_processor', 2, 220, 10500,
-      ['good_die', 'single_sided_pcb', 'gold_powder', 'ae2:fluix_crystal'],
+      ['good_die:2', 'single_sided_pcb:2', 'gold_powder:2', 'ae2:fluix_crystal:2'],
       [('copper_seed_solution', 400), ('nitrogen_gas', 300)], name='ae2_calculation_processor')
 litho('ae2:engineering_processor', 2, 260, 12500,
-      ['logic_die', 'double_sided_pcb', 'ruthenium_powder', 'ae2:charged_certus_quartz_crystal'],
+      ['logic_die:2', 'double_sided_pcb:2', 'ruthenium_powder:2', 'ae2:charged_certus_quartz_crystal:2'],
       [('electroplating_copper', 500), ('dielectric_slurry', 300)], name='ae2_engineering_processor')
 
 # Photomasks and pellicles
@@ -1124,12 +1124,21 @@ litho('lithography_cpu_monitor', 2, 200, 12000,
       ['base_circuit_board', 'logic_die:2', 'ae2:quartz_glass:2', 'minecraft:glowstone', 'minecraft:diamond'],
       [('arf_photoresist', 400), ('developer', 300), ('ultrapure_water', 400), ('cleaning_solution', 300)], 1)
 
-# Ultimate goal: fuse every Mk.III board, the creative upgrade, and the top-tier
-# parallel + memory arrays into the Creative Element on the tier-3 lithography line.
-_MK3_BOARDS = [f'{fam}_board_mk3' for fam, *_ in FAMILIES]
-litho('creative_element', 3, 1200, 200000,
-      _MK3_BOARDS + ['upgrade_creative', 'lithography_cpu_parallel_mk3', 'lithography_cpu_memory_mk3'],
-      [('euv_photoresist', 400), ('developer', 300), ('immersion_fluid', 300), ('ultrapure_water', 400)], 1)
+# Ultimate goal: fuse four copies of every Mk.III board, the creative upgrade, the
+# top-tier parallel + memory arrays, and the late-game dies / components / boards into
+# the Creative Element on the tier-3 lithography line. This is the end-game sink.
+_MK3_BOARDS = [f'{fam}_board_mk3:4' for fam, *_ in FAMILIES]
+litho('creative_element', 3, 2400, 600000,
+      _MK3_BOARDS + [
+          'upgrade_creative:4',
+          'lithography_cpu_parallel_mk3:4',
+          'lithography_cpu_memory_mk3:4',
+          'accelerator_die:8', 'quantum_die:4', 'logic_die:4', 'memory_die:4', 'photonic_die:2',
+          'lithonite_component:4', 'abyssal_component:4', 'ender_component:4', 'inferno_lithonite_alloy:4',
+          'silicon_interposer:8', 'hdi_pcb:4', 'ic_substrate:4',
+      ],
+      [('euv_photoresist', 2000), ('immersion_fluid', 1500), ('ultrapure_water', 2000),
+       ('developer', 1000), ('supercritical_co2', 1000), ('euv_release_agent', 600)], 1)
 
 # Field upgrades: keep the lower tier unit and re-flow it, so a Mk.I CPU can be
 # raised to Mk.II / Mk.III without rebuilding the whole multiblock.

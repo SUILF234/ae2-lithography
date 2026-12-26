@@ -651,6 +651,30 @@ def item_texture_certus(d):
     return out
 
 
+def item_texture_tool(d):
+    """Vanilla diamond tool silhouette, kept pixel-for-pixel; only the metal head is
+    recoloured along the crystal ramp, the wooden handle keeps its vanilla colour."""
+    src = Image.open(TOOL_TPL_DIR / f"{d['tool_type']}.png").convert('RGBA')
+    out = new_img()
+    spx, opx = src.load(), out.load()
+    cry = rgba(d['color'])[:3]
+    hi = rgba(d['accent'])[:3]
+    dark = _tint(cry, -0.55)
+    spots = [(x, y) for y in range(16) for x in range(16) if spx[x, y][3] > 20]
+    ls = [sum(spx[x, y][:3]) / 3 for x, y in spots]
+    lo, hiL = (min(ls), max(ls)) if ls else (0, 1)
+    for x, y in spots:
+        r, g, b, a = spx[x, y]
+        if r > g:
+            opx[x, y] = (r, g, b, a)  # wooden handle, unchanged
+            continue
+        L = (r + g + b) / 3
+        t = (L - lo) / (hiL - lo) if hiL > lo else 0.5
+        c = _lerp(dark, cry, t / 0.5) if t < 0.5 else _lerp(cry, hi, (t - 0.5) / 0.5)
+        opx[x, y] = (c[0], c[1], c[2], 255)
+    return out
+
+
 def item_texture_ae2(d):
     kind = d['kind']
     if d.get('special') == 'ore_drop':
@@ -869,6 +893,7 @@ ORE_DEFS = {
 
 ORE_TPL_DIR = Path(__file__).resolve().parent / 'ore_templates'
 CERTUS_TPL = ORE_TPL_DIR / 'certus_crystal.png'
+TOOL_TPL_DIR = ORE_TPL_DIR / 'tools'
 
 
 def _tint(rgb, f):
@@ -939,7 +964,12 @@ def generate_assets():
     lang_en['itemGroup.ae2lithography'] = 'AE2 Lithography'
 
     for iid, d in ITEMS.items():
-        img = item_texture(d) if d.get('special') in ('tool', 'creative_element') else item_texture_ae2(d)
+        if d.get('special') == 'tool':
+            img = item_texture_tool(d)
+        elif d.get('special') == 'creative_element':
+            img = item_texture(d)
+        else:
+            img = item_texture_ae2(d)
         img.save(ASSETS / f'textures/item/{iid}.png')
         write_json(ASSETS / f'models/item/{iid}.json', {'parent': 'minecraft:item/generated', 'textures': {'layer0': f'{NS}:item/{iid}'}})
         lang_zh[f'item.{NS}.{iid}'] = d['zh']

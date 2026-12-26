@@ -2,98 +2,154 @@
   "type": "ae2lithography:lithography",
   "station": "assembly_bench",
   "tier": 3,
-  "processing_time": 1200,
-  "energy": 200000,
+  "processing_time": 2400,
+  "energy": 600000,
   "ingredients": [
     {
       "item": "ae2lithography:controller_board_mk3",
-      "count": 1
+      "count": 4
     },
     {
       "item": "ae2lithography:drive_board_mk3",
-      "count": 1
+      "count": 4
     },
     {
       "item": "ae2lithography:crafting_board_mk3",
-      "count": 1
+      "count": 4
     },
     {
       "item": "ae2lithography:pattern_provider_board_mk3",
-      "count": 1
+      "count": 4
     },
     {
       "item": "ae2lithography:interface_board_mk3",
-      "count": 1
+      "count": 4
     },
     {
       "item": "ae2lithography:molecular_assembler_board_mk3",
-      "count": 1
+      "count": 4
     },
     {
       "item": "ae2lithography:inscriber_board_mk3",
-      "count": 1
+      "count": 4
     },
     {
       "item": "ae2lithography:charger_board_mk3",
-      "count": 1
+      "count": 4
     },
     {
       "item": "ae2lithography:energy_board_mk3",
-      "count": 1
+      "count": 4
     },
     {
       "item": "ae2lithography:io_port_board_mk3",
-      "count": 1
+      "count": 4
     },
     {
       "item": "ae2lithography:spatial_io_board_mk3",
-      "count": 1
+      "count": 4
     },
     {
       "item": "ae2lithography:wireless_board_mk3",
-      "count": 1
+      "count": 4
     },
     {
       "item": "ae2lithography:growth_accelerator_board_mk3",
-      "count": 1
+      "count": 4
     },
     {
       "item": "ae2lithography:condenser_board_mk3",
-      "count": 1
+      "count": 4
     },
     {
       "item": "ae2lithography:crystal_resonance_board_mk3",
-      "count": 1
+      "count": 4
     },
     {
       "item": "ae2lithography:upgrade_creative",
-      "count": 1
+      "count": 4
     },
     {
       "item": "ae2lithography:lithography_cpu_parallel_mk3",
-      "count": 1
+      "count": 4
     },
     {
       "item": "ae2lithography:lithography_cpu_memory_mk3",
-      "count": 1
+      "count": 4
+    },
+    {
+      "item": "ae2lithography:accelerator_die",
+      "count": 8
+    },
+    {
+      "item": "ae2lithography:quantum_die",
+      "count": 4
+    },
+    {
+      "item": "ae2lithography:logic_die",
+      "count": 4
+    },
+    {
+      "item": "ae2lithography:memory_die",
+      "count": 4
+    },
+    {
+      "item": "ae2lithography:photonic_die",
+      "count": 2
+    },
+    {
+      "item": "ae2lithography:lithonite_component",
+      "count": 4
+    },
+    {
+      "item": "ae2lithography:abyssal_component",
+      "count": 4
+    },
+    {
+      "item": "ae2lithography:ender_component",
+      "count": 4
+    },
+    {
+      "item": "ae2lithography:inferno_lithonite_alloy",
+      "count": 4
+    },
+    {
+      "item": "ae2lithography:silicon_interposer",
+      "count": 8
+    },
+    {
+      "item": "ae2lithography:hdi_pcb",
+      "count": 4
+    },
+    {
+      "item": "ae2lithography:ic_substrate",
+      "count": 4
     }
   ],
   "fluids": [
     {
       "fluid": "ae2lithography:euv_photoresist",
-      "amount": 400
-    },
-    {
-      "fluid": "ae2lithography:developer",
-      "amount": 300
+      "amount": 2000
     },
     {
       "fluid": "ae2lithography:immersion_fluid",
-      "amount": 300
+      "amount": 1500
     },
     {
       "fluid": "ae2lithography:ultrapure_water",
-      "amount": 400
+      "amount": 2000
+    },
+    {
+      "fluid": "ae2lithography:developer",
+      "amount": 1000
+    },
+    {
+      "fluid": "ae2lithography:supercritical_co2",
+      "amount": 1000
+    },
+    {
+      "fluid": "ae2lithography:euv_release_agent",
+      "amount": 600
     }
   ],
   "result": {
