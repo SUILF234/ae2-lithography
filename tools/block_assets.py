@@ -595,16 +595,14 @@ def geom_optical_table(t):
 
 
 def geom_window(t):
-    """Single transparent pane on the front face only; the top is a plain frame frame.
+    """One fully transparent pane on the front face only; every other face is open.
 
-    No full glass cube: side/back faces are not modelled, so the block reads as
-    a thin window set into the wall rather than a solid glass block.
+    No glass cube and no top lid: side/back/top faces are not modelled at all, so the
+    block reads as a thin clear window in the wall rather than a solid panel.
     """
     return [
         # front pane: one thin plane facing south, frame texture only
         E(0, 0, 15.85, 16, 16, 16, {'south': '#glass'}),
-        # plain frame lid across the top, ordinary machine panel on the up face
-        E(0, 15.2, 0, 16, 16, 16, F('#plate', up='#top', down='#side')),
     ]
 
 
