@@ -2,13 +2,15 @@
   "type": "minecraft:ore",
   "config": {
     "discard_chance_on_air_exposure": 0.5,
+    "size": 8,
     "targets": [
       {
+        "state": {
+          "Name": "ae2lithography:nether_lithonite_ore"
+        },
         "target": {
-          "block": "ae2lithography:nether_lithonite_ore",
-          "predicate": {
-            "type": "minecraft:netherrack_ore_replace"
-          }
+          "predicate_type": "minecraft:tag_match",
+          "tag": "minecraft:base_stone_nether"
         }
       }
     ]
