@@ -331,36 +331,16 @@ def pure_panel(value=252, plate=False, edge=30):
 
 
 def flat_viewport(pal_key='glass', alpha=38):
-    """Observation window: navy mullions over a softly tinted glass, two panes per side."""
-    base = Image.new('RGBA', (32, 32), (16, 26, 37, 170))
-
-    def panes(d):
-        # glass gradient: lighter at the top, deeper at the bottom
-        for y in range(32):
-            t = y / 31.0
-            c = (int(70 + 30 * t), int(160 + 30 * t), int(178 + 30 * t))
-            d.line([(0, y), (31, y)], fill=(c[0], c[1], c[2], 120))
-        for x0, y0, x1, y1 in ((2, 2, 14, 14), (17, 2, 29, 14),
-                               (2, 17, 14, 29), (17, 17, 29, 29)):
-            d.rectangle([x0, y0, x1, y1], fill=(96, 208, 224, 120))
-        # diagonal glints across the panes
-        for off in (3, 11):
-            d.line([(3 + off, 29), (29, 3 + off)], fill=(255, 255, 255, 30))
-        for x0, x1 in ((2, 14), (17, 29)):
-            d.line([(x0, 2), (x1, 2)], fill=(104, 228, 244, 120))
-            d.line([(x0, 17), (x1, 17)], fill=(104, 228, 244, 90))
-
-    img = overlay(base, panes)
+    """Observation window: only the outer frame rails are drawn; the pane is pure transparent."""
+    img = Image.new('RGBA', (32, 32), (0, 0, 0, 0))
 
     def frame(d):
-        d.rectangle([0, 0, 31, 1], fill=ICON_NAVY + (255,))
-        d.rectangle([0, 30, 31, 31], fill=ICON_NAVY + (255,))
-        d.rectangle([0, 0, 1, 31], fill=ICON_NAVY + (255,))
-        d.rectangle([30, 0, 31, 31], fill=ICON_NAVY + (255,))
-        d.rectangle([15, 0, 16, 31], fill=ICON_NAVY + (255,))
-        d.rectangle([0, 15, 31, 16], fill=ICON_NAVY + (255,))
+        d.rectangle([0, 0, 31, 2], fill=ICON_NAVY + (255,))
+        d.rectangle([0, 29, 31, 31], fill=ICON_NAVY + (255,))
+        d.rectangle([0, 0, 2, 31], fill=ICON_NAVY + (255,))
+        d.rectangle([29, 0, 31, 31], fill=ICON_NAVY + (255,))
         # frame fasteners
-        for cx, cy in ((2, 2), (29, 2), (2, 29), (29, 29)):
+        for cx, cy in ((3, 3), (28, 3), (3, 28), (28, 28)):
             d.point((cx, cy), fill=(150, 190, 205, 220))
 
     return overlay(img, frame)
@@ -615,8 +595,17 @@ def geom_optical_table(t):
 
 
 def geom_window(t):
-    """Viewport pane: a single full cube of glass; the frame lives in the texture."""
-    return [E(0, 0, 0, 16, 16, 16, F('#glass'))]
+    """Single transparent pane on the front face only; the top is a plain frame frame.
+
+    No full glass cube: side/back faces are not modelled, so the block reads as
+    a thin window set into the wall rather than a solid glass block.
+    """
+    return [
+        # front pane: one thin plane facing south, frame texture only
+        E(0, 0, 15.85, 16, 16, 16, {'south': '#glass'}),
+        # plain frame lid across the top, ordinary machine panel on the up face
+        E(0, 15.2, 0, 16, 16, 16, F('#plate', up='#top', down='#side')),
+    ]
 
 
 def geom_port(t, kind='load'):
@@ -746,6 +735,33 @@ def geom_euv_collector(t):
 
 # --- instrument bay (interior modules seen through the observation glass) -----
 
+def _bay_dense():
+    """Filled-in internal chassis: rear backing, side columns, deck, rails, spine and
+    glow strips. Sits behind the per-module inner machinery so the cavity reads as a
+    packed, complex machine rather than an empty dark hole."""
+    return [
+        # rear backing panel deep in the cavity
+        E(2.6, 2.9, 12.0, 13.4, 13.1, 12.5, F('#cavity', up='#cavity', down='#cavity')),
+        # two inner columns running front-to-back
+        E(2.6, 2.9, 0.7, 3.3, 13.1, 12.0, F('#plate')),
+        E(12.7, 2.9, 0.7, 13.4, 13.1, 12.0, F('#plate')),
+        # base deck and top rail
+        E(2.6, 2.9, 0.7, 13.4, 3.5, 12.0, F('#plate')),
+        E(2.6, 12.5, 0.7, 13.4, 13.1, 12.0, F('#plate')),
+        # central spine standing on the backing
+        E(7.5, 3.5, 11.4, 8.5, 12.5, 12.0, F('#plate')),
+        # mid cross-bracket
+        E(2.6, 7.6, 10.6, 13.4, 8.2, 11.2, F('#cavity')),
+        # vertical glow strips on the backing, left and right
+        E(3.4, 3.5, 12.0, 3.8, 12.5, 12.15, F('#glow')),
+        E(12.2, 3.5, 12.0, 12.6, 12.5, 12.15, F('#glow')),
+        # three thin rear service rails
+        E(3.4, 5.0, 12.05, 12.6, 5.3, 12.2, F('#plate')),
+        E(3.4, 9.0, 12.05, 12.6, 9.3, 12.2, F('#plate')),
+        E(3.4, 11.6, 12.05, 12.6, 11.9, 12.2, F('#plate')),
+    ]
+
+
 def _bay(inner):
     """Closed chassis with a deep front opening: white/dark jambs, dark cavity, machinery inside."""
     els = [
@@ -760,6 +776,7 @@ def _bay(inner):
         E(13.5, 2.9, 0, 14.0, 13.1, 0.6, F('#plate', east='#cavity', west='#cavity')),
         E(3.0, 3.0, 0.1, 13.0, 3.9, 0.65, F('#glow')),
     ]
+    els += _bay_dense()
     els += inner()
     return els
 
@@ -1001,10 +1018,16 @@ def generate(assets: Path, blocks, ns: str):
 
         if spec.get('window'):
             pane = flat_viewport(pal)
-            textures = {key: pane for key in
-                        ('side', 'top', 'bottom', 'plate', 'glow', 'lens', 'cavity', 'face', 'glass')}
-            # break particles need something denser than an alpha-38 pane
-            textures['particle'] = Image.new('RGBA', pane.size, PALETTES[pal]['light'] + (132,))
+            frame_panel = pure_panel(250)
+            textures = {
+                'glass': pane,
+                'front': pane,
+                'side': frame_panel, 'top': frame_panel, 'bottom': frame_panel,
+                'plate': frame_panel, 'face': frame_panel,
+                'cavity': frame_panel, 'glow': frame_panel, 'lens': frame_panel,
+            }
+            # break particles need something denser than a transparent pane
+            textures['particle'] = frame_panel
             front_img = pane
         elif spec.get('flat'):
             accent = spec.get('accent', pal)
