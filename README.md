@@ -1,6 +1,207 @@
-# AE2 光刻工艺（AE2 Lithography）1.13.13
+# AE2 Lithography / AE2 光刻工艺
 
-一个面向 **Minecraft 1.21.1 / NeoForge** 的 AE2 附属模组：搭建真正需要组装的**纯白横向多方块光刻产线**，从超纯化学品开始，逐代制造电路板，并用光刻主板升级 AE2 机器、降低其 AE 能耗。
+**English:** An Applied Energistics 2 add-on for Minecraft 1.21.1 / NeoForge: assemble a full multi-block photolithography production line from pure chemicals, build board generations step by step, and upgrade AE2 machines with lithography boards that lower their AE power draw.
+
+**中文:** 一个面向 Minecraft 1.21.1 / NeoForge 的 AE2 附属模组：搭建真正需要组装的纯白横向多方块光刻产线，从超纯化学品开始逐代制造电路板，并用光刻主板升级 AE2 机器、降低其 AE 能耗。
+
+---
+
+## Requirements / 环境与安装
+
+**English**
+- Minecraft 1.21.1
+- NeoForge 21.1.169 or newer
+- Applied Energistics 2 19.2.0 or newer (required)
+- Drop `ae2lithography-<version>.jar` into your `mods/` folder.
+- JEI is optional (client-side only); the mod runs without it.
+
+**中文**
+- Minecraft 1.21.1
+- NeoForge 21.1.169 或更高
+- Applied Energistics 2 19.2.0 或更高（必需）
+- 把 `ae2lithography-<version>.jar` 放进 `mods/` 文件夹即可。
+- JEI 为可选前置（仅客户端），不装也能正常运行。
+
+## Content at a Glance / 内容规模
+
+| Item / 项目 | Count / 数量 |
+|---|---|
+| Items / 物品 | **206** (183 regular + 23 block items, incl. 30 fluid buckets) / 183 常规 + 23 方块物品，含 30 流体桶 |
+| Custom fluids / 自定义流体 | **30** |
+| Recipes / 配方 | **206** (88 lithography · 30 chemical · 88 crafting) / 88 光刻 · 30 化学品合成 · 88 工作台 |
+| Multi-block machines / 多方块机器 | **4** (60 / 60 / 84 / 84 blocks) |
+| AE2 lithography boards / 光刻主板 | **45** (15 families × Mk.I/II/III) / 15 家族 × Mk.I/II/III |
+
+Except for base resources (water, ores, AE2 basics), every item and fluid has a crafting recipe. The full list is in `docs/RECIPE_BOOK.md`.
+
+除水、矿石、AE2 基础材料等基础资源外，所有物品与流体都有产出配方；完整清单见 `docs/RECIPE_BOOK.md`。
+
+## Machine Shape / 机器造型
+
+**English:** All four machines must be built to the blueprint — a standalone controller does nothing. Each machine is a pure-white horizontal cuboid: 5 or 7 long, 3 wide, 4 tall. All six sides are the same matte white shell, with no protruding hardware; the outer silhouette is a complete box.
+
+The interior is an open process chamber (not counted toward the shell requirement). Along the long axis runs an optical line: optical platform on the lower level, light source / projection barrel / wafer stage on the upper level. The chamber is sealed with two kinds of dedicated glass — a row of observation windows on the front at the optical height, and a skylight on the roof — so the working mechanism stays visible from outside without opening the block.
+
+The controller's facing at placement time sets the machine's facing; once formed, shell, windows, ports and optics rotate together to that facing (ports always point outward).
+
+**中文:** 四台机器都必须按图纸搭建，**控制器单独放置不会工作**。整机是一个**纯白的横放长方体**：长 5 或 7 格、宽 3 格、高 4 格，六个面都是同一种哑光白色外壳，没有凸出的机件，外形就是一个完整的方块盒子。
+
+盒子内部是**空的工艺腔体**（不算在外壳要求里），腔体中间沿长轴排着一条光学产线：下层是 `光学平台`，上层是光源 / 投影镜筒 / 载片台。腔体用两处专用玻璃封住——正面一排 `光刻观察窗`（与光学件同高）和屋顶一条天窗——站在机器外面就能直接看到里面运转的机械，不用拆机。
+
+放下控制器时的正面朝向决定整机朝向；结构成型时白色外壳、观察窗、接口、光学件会一起转到该朝向（接口一律朝机体外侧）。
+
+Front cutaway (`W` window, `C` controller, `L` wafer loader, `#` white shell) / 正面剖视：
+
+```
+  y=3    #     #     #     #     #
+  y=2    #     W     W     W     #      ← observation windows, aligned with the optics
+  y=1    #     C     #     #     #
+  y=0    L     #     #     #     #
+```
+
+Mid cutaway along the long axis (`M` optics, `T` optical platform, `W` skylight) / 中排剖视：
+
+```
+  y=3    #     W     W     W     #      ← roof skylight
+  y=2    #     M     M     M     #      ← optics inside the chamber
+  y=1    #     T     T     T     #      ← optical platform
+  y=0    #     #     #     #     #
+```
+
+Top view (`C` controller, `L` loader, `E` energy in, `I` chemical in, `O` output, `W` skylight; front = −Z) / 俯视：
+
+```
+        x=0   x=1   x=2   x=3   x=4
+ z=-1  [ C]  [ W]  [ W]  [ W]   #
+ z= 0  [ E]   W     W     W    [ I]
+ z=+1   #     #     #     #    [ O]
+```
+
+| Machine / 机器 | Size (L×H×W) / 尺寸 | Blocks / 方块数 | Chamber optics (along +X) / 腔体内光学产线 |
+|---|---|---|---|
+| Chemical Synthesizer (T1) / 超纯化学品合成机 | 5×4×3 | 60 | Reaction chamber ×3 / 反应腔 ×3 |
+| Lithography Machine (T1) / 光刻机 | 5×4×3 | 60 | Mercury lamp, i-line projection barrel, wafer stage / 汞灯模块、i-line 投影镜筒、承片台 |
+| DUV Lithography Machine (T2) / 深紫外光刻机 | 7×4×3 | 84 | Optical platform, DUV excimer module, DUV projection barrel, reticle stage, wafer stage / 光学平台、DUV 准分子模块、DUV 投影镜筒、掩模台、承片台 |
+| EUV Lithography Machine (T3) / 极紫外光刻机 | 7×4×3 | 84 | EUV source chamber, EUV collector, EUV projection barrel, reticle stage, wafer stage / EUV 光源腔、EUV 收集镜组件、EUV 投影镜筒、掩模台、承片台 |
+
+## Ports / 专用接口方块
+
+**English:** The controller itself exposes no item, fluid or energy interface. Automation goes through the four structure ports:
+
+- **Wafer Loader** — front bottom edge; items in (right-click to insert; hoppers/pipes/buses reach slots 0–11).
+- **Observation Window** — dedicated glass on the white shell: transparent, lets you see inside; adjacent panes merge automatically with no z-fighting flicker.
+- **Chemical Injector** — one side of the body; fluid in (right-click with bucket/fluid container, or attach a fluid pipe).
+- **Energy Input** — the other side; FE in (cables, energy pipes); right-click to check stored power.
+- **Output Port** — side of the body; take products and output fluids; sneak-right-click to empty in one go.
+
+Each port exposes one standard NeoForge capability (`IItemHandler` / `IFluidHandler` / `IEnergyStorage`), so AE2 input/output buses and Mekanism pipes/cables can attach directly. Ports face the outward side the structure requires. While the structure is incomplete the port reports "not connected"; once formed it binds to the controller. Removing any structure block shuts the machine down and detaches the ports; adding the block back re-forms it automatically.
+
+**中文:** 控制器**不暴露任何物品、流体或能量接口**，自动化必须走结构上的四个接口：
+
+- `晶圆装载口`：正面底层，输入物品（右键放入，漏斗/管道/总线访问输入槽 0–11）。
+- `光刻观察窗`：白色外壳上的专用玻璃，不遮挡、透光、可透视为腔体内部；相邻窗格自动合并，不会出现重面闪烁。
+- `化学品注入口`：机身一端侧面，输入流体（右键用桶或流体容器，或接流体管道）。
+- `能量输入口`：机身另一端侧面，输入 FE（线缆、能量管道），右键查看电量。
+- `成品输出口`：机身侧面，取出产物与输出流体，潜行右键一次性取空。
+
+四个接口各自暴露一个标准 NeoForge 能力面（`IItemHandler` / `IFluidHandler` / `IEnergyStorage`），因此 AE2 的输入/输出总线、Mekanism 的物流管道与线缆都能直接贴上去抽注；接口自身按"朝外"的那一面朝向机体外侧。结构未完成时接口提示"未连接"；成型后自动绑定控制器。拆掉任意结构方块，机器立即停机并断开接口；补回方块会自动重新成型。
+
+## Progression / 进阶路线
+
+**English**
+1. Craft frames, shells, the four ports and the reaction chamber on the crafting table; build the **Chemical Synthesizer (T1)** to turn water, ingots and chemicals into the 30 pure fluids.
+2. Build the **Lithography Machine (T1)**: "multiple items + multiple fluids → one item" recipes produce wafers, bare dies, PCBs and Mk.I boards.
+3. Print the `DUV excimer module` and `DUV projection barrel` on the T1 machine, craft the controller, and build the **DUV (T2)**: HDI boards, Mk.II boards and EUV optics.
+4. Print the three EUV optics on the DUV machine and build the **EUV (T3)**: quantum dies and Mk.III boards.
+5. Right-click a board onto the matching AE2 machine to install it: Mk.I / II / III cut that machine's AE energy draw to **25% / 40% / 55%**. A machine can only be upgraded to a higher tier; the upgrade clears when the board is removed.
+
+AE2 machines that can be upgraded: controllers, drives and ME chests, crafting storage and crafting cells, pattern providers, terminals, molecular assemblers, imprinters, chargers, energy cells, IO ports, space IO ports, wireless access points, growth accelerators, condensers, crystal growth accelerators.
+
+**中文**
+1. 工作台制作机架、外壳、四种接口与 `反应腔`，搭起 **超纯化学品合成机**，把水、钢瓶与化学原料加工成 30 种超纯流体。
+2. 搭 **光刻机（T1）**，用"多物品 + 多流体 → 1 个物品"的光刻配方制作晶圆、裸片、PCB 与 Mk.I 主板。
+3. 在 T1 光刻机上打印 `DUV 准分子模块`、`DUV 投影镜筒`，再合成控制器并搭 **DUV（T2）**，产出 HDI 板、Mk.II 主板与 EUV 光学件。
+4. 用 DUV 打印三种 EUV 光学方块，搭 **EUV（T3）**，产出量子裸片与 Mk.III 主板。
+5. 手持主板右键对应 AE2 机器安装升级：Mk.I / Mk.II / Mk.III 把该机器 AE 能耗降到 **25% / 40% / 55%**；同一台机器只能升级到更高等级，拆掉方块后升级清除。
+
+可升级的 AE2 机器家族：控制器、驱动器与 ME 箱、合成存储与合成单元、样板供应器、接口、分子装配室、压印器、充能器、能量元件、IO 端口、空间 IO 端口、无线访问点、生长加速器、冷凝器、水晶共振发生器。
+
+## Helper Tools / 助手工具
+
+- **Lithography Album / 光刻工艺图册** — right-click a machine or use directly: opens the recipe overview (item icons, counts, fluids and mB, machine tier, time and energy).
+- **Lithography Calibrator / 光刻校准仪** — right-click a machine to inspect its running state, structure and upgrade tier.
+
+## Recipe Design / 配方设计
+
+**English:** Core recipes are "multiple items + multiple fluids → one product". For example, substrate lithography needs copper clad plate, logic processor, copper dust, gold dust, amethyst shards, organics, positive resist, developer, buffer HF and rinse — eight inputs. Chemical synthesis turns raw materials and fluids into a new fluid, closing the loop.
+
+To force the production line to collect a wider variety of materials, recipes cover: the four cobble/rock variants, amethyst shards, organics (new item, crafted from leaves + kelp), nether alloy scrap, nether star and end crystal; the 1.8.0 expansion adds 27 vanilla materials (nether, end, overworld underground/ocean, and trial chamber items), and machines hold 12 item slots + 6 fluid tanks, so top recipes ask for up to 11 items and 6 fluids. From 1.8.0, diamond and diamond block are a hard requirement across the whole line (155 recipe entries, 69 of them also requiring diamond block).
+
+**中文:** 核心配方全部是"多种物品 + 多种流体 → 一个产物"，例如基板光刻需要覆铜板、逻辑处理器、铜粉、金粉、紫水晶碎片、有机物与正性光刻胶、显影液、缓冲氢氟酸、清洗液八种输入。化学品合成则把原料与流体合成为一种新流体，形成完整的闭环产线。
+
+为了让产线必须收集**更多种类的材料**，配方门槛覆盖四种废石、紫水晶碎片、有机物（新物品，树叶 + 海带无序合成）、下界合金碎片、下界之星与末影水晶；1.8.0 再新增 **27 种原版材料**，机器扩容到 **12 个物品输入槽 + 6 个流体输入罐**，配方最高要求 **11 种物品 + 6 种流体**；**钻石与钻石块**成为全产线硬门槛（155 处配方，其中 69 条高阶配方额外要求钻石块）。
+
+## JEI Integration / JEI 配方显示
+
+**English:** With JEI installed (1.21.1 NeoForge build):
+- Crafting-table recipes (88) show natively, no add-on needed.
+- The built-in JEI plugin adds two categories:
+  - **Lithography Machine** — all 88 lithography recipes; the three T1/T2/T3 lithography machines appear as catalysts.
+  - **Chemical Synthesizer** — all 30 chemical recipes; the synthesizer appears as catalyst.
+- Each category lays out input items + input fluids → output, and marks the required machine tier, processing time and energy.
+- Without JEI the mod still runs; JEI is optional (CLIENT, marked optional in `neoforge.mods.toml`).
+
+**中文:** 安装 JEI（Just Enough Items，1.21.1 NeoFor 版）后：工作台配方（88 条）原生显示；内置插件新增两个分类——**光刻机**（88 条光刻配方，三台光刻机作催化剂）和 **化学品合成机**（30 条化学品配方）。每个分类按"输入物品 + 输入流体 → 输出"布局，标注机器等级、耗时与能耗；未装 JEI 模组照常运行。
+
+## Independent Crafting CPU / 独立合成 CPU
+
+**English:** AE2's native crafting CPU is a crafting cell + co-processors (1 thread each) + storage. This mod adds a set of **standalone blocks** that replace the native CPU without modifying or depending on AE2 blocks:
+
+| Block / 方块 | Role / 作用 | Values / 数值 |
+|---|---|---|
+| Lithography Core Mk.I/II/III / 光刻合成核心 | Task controller, global speed multiplier / 任务主控，全局加速倍率 | 64K / 256K / 1M bytes; 4 / 8 / 12 base threads; ×2.0 / ×3.0 / ×4.0 |
+| Parallel Processing Array Mk.I/II/III / 并行处理阵列 | Co-processor threads / 协处理单元 | 10 / 13 / 16 threads per block (AE2 native = 1) |
+| Crafting Storage Array Mk.I/II/III / 合成存储阵列 | Crafting buffer / 合成缓存 | 4M / 16M / 64M bytes per block |
+| Crafting Monitor / 工艺监视器 | Shows current task / 显示当前合成任务 | — |
+
+- Built like an AE2 crafting CPU: any cuboid (e.g. 2×2×1, 3×2×1) forms; same `formed` state, mixable with AE2 native cells.
+- The multiplier hooks into `CraftingCPUCluster#getCoProcessors` and only affects CPUs containing a lithography core; native AE2 CPU numbers are unchanged.
+- All 10 blocks come from the lithography machines (T2/T3), recipes visible in the JEI Lithography category.
+- Blocks carry tooltips: threads, storage, core multiplier.
+- Powered blocks show the lit model with glowing stripes, matching AE2 machines.
+- Mk.II/III can be upgraded on the lithography machine from the lower tier + materials (6 upgrade recipes), no rebuild needed.
+- The monitor registers AE2's `CraftingMonitorRenderer`; facing follows placement (24 blockstate variants).
+- The album's first page documents the CPU: rules, array values, multiplier scope.
+
+**中文:** AE2 原生合成 CPU 由合成单元 + 并行处理单元（每块 1 线程）+ 存储组成。本模组提供一套**独立方块**的光刻合成 CPU，直接替代原生 CPU，不改动、不依附 AE2 方块：核心提供全局加速倍率，并行阵列提供协处理线程，存储阵列做合成缓存，监视器显示当前任务。搭建方式与 AE2 合成 CPU 相同，任意长方体即可成形，可与原生单元混搭；加速倍率只对含光刻核心的 CPU 生效。10 个方块由光刻机产出（T2/T3），自带 tooltip，通电后转为发光外观；Mk.II/III 可用低一级方块 + 材料在光刻机升级。
+
+## One-Click Build / 一键搭建
+
+**English:** Place a controller, keep your hand empty (or a non-block item), and right-click it: the machine uses blocks from your inventory to erect the whole multi-block.
+- Only missing positions are filled; already placed slots don't consume materials, so half-finished structures can be completed.
+- If materials are insufficient, nothing in the world changes; the chat lists what is still missing (e.g. `lithography shell ×12`).
+- If target positions are occupied, nothing is built and the occupied coordinates are reported.
+- Creative mode (`hasInfiniteMaterials`) places blocks without consuming items.
+- Facing follows vanilla placement semantics: shell/optics follow the controller, four ports point outward.
+- After placement the controller validates on the next tick and sets `formed=true`; no second right-click needed.
+
+**中文:** 放一个控制器，手里空着（或拿非方块物品）右键它，机器会用背包里缺的方块直接把整个多方块立起来：只补"还没摆对"的位置，已放好的格子不再收材料；材料不够时不动世界，只在聊天栏列出缺什么；目标位置被占时整次不搭建并报告坐标；创造模式只放方块不扣物品；摆好后下一个 tick 自行校验并置 `formed=true`，不用再右键。
+
+## Build (Developers) / 构建（开发者）
+
+**English:** The project uses ModDevGradle 2.0.150. Content, recipes, textures, models and multi-block layouts are generated by scripts. After editing `tools/define_content.py`, run:
+
+```bash
+python3 tools/generate_mod_data.py     # regenerate all resources and registries
+gradle --no-daemon -I .research/mirror.init.gradle build
+# output: build/libs/ae2lithography-<version>.jar
+```
+
+`tools/define_content.py` includes recipe reachability checks: if any item, fluid or machine can't be obtained because of a recipe loop, the generator errors out.
+
+**中文:** 工程使用 ModDevGradle 2.0.150。内容、配方、贴图、模型与多方块布局都由脚本生成，改完 `tools/define_content.py` 后执行 `python3 tools/generate_mod_data.py` 重新生成资源与注册表，再 `gradle --no-daemon -I .research/mirror.init.gradle build` 打包。`define_content.py` 自带配方可达性校验：若任何物品、流体或机器因配方循环而无法获得，生成步骤会直接报错。
+
+## Changelog / 更新日志（中文）
 
 ## 1.13.13 图标改为彩色渐变满幅
 
@@ -50,178 +251,6 @@
 - **控制器正面**：白壳面板 + 圆角下凹读出台（深藏青底 + 青色扫描线），不再是大片纯黑矩形。
 - **光学筒壁**：深藏青竖向渐变 + 上下青色反光条 + 淡竖纹。
 - **顺带修掉底色缺陷**：之前所有 alpha<255 的描边/高光/角标都被写成了半透明像素（PIL 在 RGBA 画布上不混合 alpha），机器方块真的会透光，这也是"贴图一闪一闪"的来源之一；现在白壳类贴图全部改成不透明绘制。
-
-## 环境与安装
-
-- Minecraft 1.21.1
-- NeoForge 21.1.169 或更高
-- Applied Energistics 2 19.2.0 或更高（必需）
-- 把 `ae2lithography-1.13.13.jar` 放进 `mods/` 即可
-
-## 内容规模
-
-| 项目 | 数量 |
-|---|---|
-| 物品 | **206**（183 常规物品 + 23 方块物品，含 30 流体桶） |
-| 自定义流体 | **30** |
-| 配方 | **206**（88 光刻、30 化学品合成、88 工作台） |
-| 多方块机器 | **4**（60 / 60 / 84 / 84 个方块） |
-| AE2 光刻主板 | **45**（15 家族 × Mk.I/II/III） |
-
-除水、矿石、AE2 基础材料等基础资源外，所有物品与流体都有产出配方；完整清单见 `docs/RECIPE_BOOK.md`。
-
-## 机器是纯白的长方体
-
-四台机器都必须按图纸搭建，**控制器单独放置不会工作**。整机是一个**纯白的横放长方体**：长 5 或 7 格、宽 3 格、高 4 格，六个面都是同一种哑光白色外壳，没有凸出的机件，外形就是一个完整的方块盒子。
-
-盒子内部是**空的工艺腔体**（不算在外壳要求里），腔体中间沿长轴排着一条光学产线：下层是 `光学平台`，上层是光源 / 投影镜筒 / 载片台。腔体用两处专用玻璃封住——正面一排 `光刻观察窗`（与光学件同高）和屋顶一条天窗——于是站在机器外面就能直接看到里面运转的机械，不用拆机。
-
-放下控制器时的正面朝向决定整机朝向；结构成型时白色外壳、观察窗、接口、光学件会一起转到该朝向（接口一律朝机体外侧）。
-
-正面剖视（`W` 观察窗、`C` 控制器、`L` 晶圆装载口、`#` 白色外壳）：
-
-```
-  y=3    #     #     #     #     #
-  y=2    #     W     W     W     #      ← 观察窗，与光学件同高
-  y=1    #     C     #     #     #
-  y=0    L     #     #     #     #
-```
-
-中排剖视（沿机体长轴切开，`M` 光学件、`T` 光学平台、`W` 天窗）：
-
-```
-  y=3    #     W     W     W     #      ← 屋顶天窗
-  y=2    #     M     M     M     #      ← 腔体内的光学件
-  y=1    #     T     T     T     #      ← 腔体内的光学平台
-  y=0    #     #     #     #     #
-```
-
-俯视（`C` 控制器、`L` 装载口、`E` 能量输入口、`I` 化学品注入口、`O` 成品输出口、`W` 天窗；上为正面 −Z）：
-
-```
-        x=0   x=1   x=2   x=3   x=4
- z=-1  [ C]  [ W]  [ W]  [ W]   #
- z= 0  [ E]   W     W     W    [ I]
- z=+1   #     #     #     #    [ O]
-```
-
-| 机器 | 尺寸（长×高×宽） | 方块数 | 腔体内光学产线（沿 +X） |
-|---|---|---|---|
-| 超纯化学品合成机（T1） | 5×4×3 | 60 | 反应腔 ×3 |
-| 光刻机（T1） | 5×4×3 | 60 | 汞灯模块、i-line 投影镜筒、承片台 |
-| 深紫外光刻机 DUV（T2） | 7×4×3 | 84 | 光学平台、DUV 准分子模块、DUV 投影镜筒、掩模台、承片台 |
-| 极紫外光刻机 EUV（T3） | 7×4×3 | 84 | EUV 光源腔、EUV 收集镜组件、EUV 投影镜筒、掩模台、承片台 |
-
-## 专用接口方块
-
-控制器**不暴露任何物品、流体或能量接口**，自动化必须走结构上的四个接口：
-
-- `晶圆装载口`：正面底层，输入物品（右键放入，漏斗/管道/总线访问输入槽 0–11）。
-- `光刻观察窗`：白色外壳上的专用玻璃，不遮挡、透光、可透视为腔体内部；相邻窗格自动合并，不会出现重面闪烁。
-- `化学品注入口`：机身一端侧面，输入流体（右键用桶或流体容器，或接流体管道）。
-- `能量输入口`：机身另一端侧面，输入 FE（线缆、能量管道），右键查看电量。
-- `成品输出口`：机身侧面，取出产物与输出流体，潜行右键一次性取空。
-
-四个接口各自暴露一个标准 NeoForge 能力面（`IItemHandler` / `IFluidHandler` / `IEnergyStorage`），因此 AE2 的输入/输出总线、Mekanism 的物流管道与线缆都能直接贴上去抽注；接口自身按“朝外”的那一面朝向机体外侧，外观上永远朝向可接线的一侧。结构未完成时接口提示“未连接”；成型后自动绑定控制器。拆掉任意结构方块，机器立即停机并断开接口；补回方块会自动重新成型。
-
-## 进阶路线
-
-1. 工作台制作机架、外壳、四种接口与 `反应腔`，搭起 **超纯化学品合成机**，把水、钢瓶与化学原料加工成 30 种超纯流体。
-2. 搭 **光刻机（T1）**，用“多物品 + 多流体 → 1 个物品”的光刻配方制作晶圆、裸片、PCB 与 Mk.I 主板。
-3. 在 T1 光刻机上打印 `DUV 准分子模块`、`DUV 投影镜筒`，再合成控制器并搭 **DUV（T2）**，产出 HDI 板、Mk.II 主板与 EUV 光学件。
-4. 用 DUV 打印三种 EUV 光学方块，搭 **EUV（T3）**，产出量子裸片与 Mk.III 主板。
-5. 手持主板右键对应 AE2 机器安装升级：Mk.I / Mk.II / Mk.III 把该机器 AE 能耗降到 **25% / 40% / 55%**；同一台机器只能升级到更高等级，拆掉方块后升级清除。
-
-可升级的 AE2 机器家族：控制器、驱动器与 ME 箱、合成存储与合成单元、样板供应器、接口、分子装配室、压印器、充能器、能量元件、IO 端口、空间 IO 端口、无线访问点、生长加速器、冷凝器、水晶共振发生器。
-
-## 助手工具
-
-- `光刻工艺图册`：右键机器或直接使用，打开配方总览（物品图标、数量、流体种类与 mB、机器等级、耗时与耗能）。
-- `光刻校准仪`：右键机器查看运行状态、结构与升级等级。
-
-## 配方设计
-
-核心配方全部是“多种物品 + 多种流体 → 一个产物”，例如基板光刻需要覆铜板、逻辑处理器、铜粉、金粉、紫水晶碎片、有机物与正性光刻胶、显影液、缓冲氢氟酸、清洗液八种输入。化学品合成则把原料与流体合成为一种新流体，形成完整的闭环产线。
-
-为了让产线必须收集**更多种类的材料**，1.8.0 起配方门槛覆盖以下材料：
-
-- **四种废石**：`圆石`、`深板岩圆石`、`凝灰岩`、`安山岩` —— 几乎每一种机架、外壳、接口、管路、光学平台、钢瓶与晶圆工序都要用到；
-- **紫水晶碎片** —— 熔融石英玻璃、透镜组、对准系统、观察窗、RF 电源、显影液以及全部 Mk.I 主板；
-- **有机物**（新物品，由树叶 + 海带无序合成，4 个/次）—— 光刻胶树脂、光致产酸剂、淬灭剂、光敏染料、增粘剂、多种光刻胶与清洗 / 去胶 / 保护涂层以及 Mk.I 主板；
-- **下界合金碎片** —— 低温泵、DUV 激光 / 投影镜筒、DUV 控制器、光刻机控制器、阻挡层与铜籽晶圆、逻辑 / 存储裸片、HDI 板与全部 Mk.II 主板；
-- **下界之星** 与 **末影水晶** —— EUV 光源腔 / 收集镜组件 / 投影镜筒、EUV 投影物镜、EUV 掩模版、光子 / 量子 / 算力加速裸片、EUV 光刻机控制器以及全部 Mk.III 主板。
-
-1.8.0 再把材料种类翻了一倍（新增 **27 种原版材料**），并把机器扩容到 **12 个物品输入槽 + 6 个流体输入罐**，配方现在最高要求 **11 种物品 + 6 种流体**：
-
-- **下界**：`下界岩系` 的 `灵魂沙`、`下界石英`、`烈焰棒`、`烈焰粉`、`岩浆膏`、`恶魂之泪`、`下界疣`、`下界合金锭`；
-- **末地**：`末影珍珠`、`末影之眼`、`龙息`、`末地石`、`紫颂果`、`回响碎片`；
-- **主世界地下 / 海洋**：`黑曜石`、`哭泣的黑曜石`、`紫水晶块`、`石英块`、`青金石块`、`陶瓦`、`绿宝石`、`海晶石碎片`、`海晶砂粒`、`海晶灯`、`黏液球`；
-- **1.21 试炼密室**：`微风棒`、`风弹`。
-
-它们出现在 88 条光刻与 30 条化学品合成配方以及多数工作台配方里：例如 T1 光刻机部件要 `黑曜石 + 烈焰粉 + 微风棒`，EUV 光源腔要 `哭泣的黑曜石 + 下界合金锭 + 风弹`，所有 Mk.III 主板要 `下界合金锭 + 哭泣的黑曜石 + 回响碎片 + 龙息 + 紫颂果`。
-
-1.8.0 起 **钻石（`minecraft:diamond`）和钻石块（`minecraft:diamond_block`）成为全产线硬门槛**：88 条光刻、30 条化学品合成配方全部要求钻石（共 155 处），其中 69 条高阶配方还额外要求钻石块。具体包括：
-
-- 工作台：外壳、洁净室外壳、观察窗、承片台、掩模台、石英坩埚、透镜坯、DUV 激光模块、DUV/EUV 投影物镜、EUV 收集镜，以及绝大多数零部件与化学品原料；
-- 光刻：全部 45 种 Mk.I / Mk.II / Mk.III 主板（三档主板基料都加了钻石）、全部晶圆 / 裸片 / PCB / 光掩模 / DUV 与 EUV 光学件；高阶的 DUV / EUV 光学件、EUV 掩模与保护膜、光子 / 量子 / 算力加速裸片、HDI 板与 IC 载板还要钻石块；
-- 化学品合成：全部 30 种流体（含超纯水、光刻胶、清洗液、电镀液、CMP 浆料、浸没液、EUV 释放剂）；高阶光刻胶、阻挡层电镀液、介电浆料、钨浆料与 EUV 释放剂还要钻石块。
-
-## JEI 配方显示（1.8.0 新增）
-
-安装 JEI（Just Enough Items，1.21.1 NeoForge 版）后：
-
-- 工作台配方（88 条）由 JEI 原生显示，无需插件；
-- 本模组内置 JEI 插件（`com.ae2lithography.compat.jei.AE2LithographyJeiPlugin`），新增两个 JEI 分类：
-  - **光刻机（Lithography Machine）**：显示全部 88 条光刻配方，按材料搜寻可直接查看；三台光刻机（T1/T2/T3）均作为催化剂出现在 JEI 中；
-  - **化学品合成机（Chemical Synthesizer）**：显示全部 30 条化学品合成配方；化学品合成机作为催化剂。
-- 每个分类按“输入物品槽 + 输入流体槽 → 输出”布局显示，并标注所需光刻机等级、加工时间与能耗；
-- 若未安装 JEI，模组照常运行（JEI 为可选前置，`neoforge.mods.toml` 中标记为 optional / CLIENT）。
-
-
-## 独立合成 CPU 上位机（1.8.0 新增，1.10.0 强化）
-
-AE2 原生合成 CPU 由合成单元 + 并行处理单元（每块 1 线程）+ 存储组成。1.8.0 增加了一套**独立方块**的光刻合成 CPU，直接替代原生 CPU，不改动、不依附 AE2 方块：
-
-| 方块 | 作用 | 数值 |
-|---|---|---|
-| 光刻合成核心 Mk.I / II / III | 任务主控，提供全局加速倍率 | 存储 64K / 256K / 1M 字节；基础线程 4 / 8 / 12；加速 ×2.0 / ×3.0 / ×4.0 |
-| 并行处理阵列 Mk.I / II / III | 协处理单元（并行线程） | 每块 10 / 13 / 16 线程（AE2 原生为 1） |
-| 合成存储阵列 Mk.I / II / III | 合成缓存 | 每块 4M / 16M / 64M 字节 |
-| 工艺监视器 | 显示当前合成任务 | — |
-
-- 搭建方式与 AE2 合成 CPU 相同：任意长方体（例如 2×2×1、3×2×1）即可成形，`formed` 状态与 AE2 一致；也可以和 AE2 原生合成单元混搭。
-- 加速倍率通过注入 `CraftingCPUCluster#getCoProcessors` 生效，只对含光刻核心的 CPU 生效，原生 AE2 CPU 数值不变；GUI 里显示的协处理器数就是放大后的值。
-- 10 个方块都由光刻机产出（T2/T3，每条约 5–6 种物品 + 4–6 种流体），配方在 JEI 的“光刻机”分类里可直接查看。
-- 方块自带 tooltip：并行线程 / 合成存储 / 核心加速倍率。
-- 通电后整块转为发光外观（`*_on` 模型 + 发光条纹贴图），与 AE2 机器一致。
-- Mk.II / Mk.III 除直接光刻外，还可用低一级方块 + 材料在光刻机上升级（6 条升级配方），不必拆机重建。
-- 监视器注册了 AE2 的 `CraftingMonitorRenderer`，正面朝向随放置方向变化（24 个 blockstate 变体）。
-- 图册第一页为“光刻合成 CPU”说明页：搭建规则、三种阵列数值、加速倍率作用范围。
-- JEI 中悬停任意 CPU 方块可按 R/U 之外的“信息”页看到同样的搭建与数值说明。
-
-
-## 一键搭建（1.9.1 新增）
-
-放一个控制器，手里空着（或拿非方块物品）右键它，机器会用背包里缺的方块直接把整个多方块立起来：
-
-- 只会补“还没摆对”的位置，已经放好的格子不再收材料，所以半成品也能补完。
-- 材料不够时不会动世界，只在聊天栏列出还缺什么（例如 `光刻机外壳 ×12`）。
-- 目标位置被别的方块占着时整次不搭建，并报告被占的坐标，避免拆掉玩家的东西。
-- 创造模式（`hasInfiniteMaterials`）只放方块、不扣物品。
-- 摆好后的朝向与原版放置语义一致：外壳/光学件跟随控制器朝向，四种接口朝外。
-- 搭好后控制器在下一个 tick 周期自行校验并置 `formed=true`，不需要再右键一次。
-
-## 构建（开发者）
-
-工程使用 ModDevGradle 2.0.150。内容、配方、贴图、模型与多方块布局都由脚本生成，改完 `tools/define_content.py` 后执行：
-
-```bash
-python3 tools/generate_mod_data.py     # 重新生成全部资源与注册表
-gradle --no-daemon -I .research/mirror.init.gradle build
-# 产物：build/libs/ae2lithography-1.10.0.jar
-```
-
-`tools/define_content.py` 自带配方可达性校验：若任何物品、流体或机器因配方循环而无法获得，生成步骤会直接报错。
 
 ## 1.11.0 渲染修复
 
@@ -348,8 +377,8 @@ gradle --no-daemon -I .research/mirror.init.gradle build
 - **修复 12 输入槽与产物槽重叠**：`OUTPUT_SLOT` 原为 `6` 而输入槽是 0–11，产物槽正好压在 6 号输入槽上——凡是需要 7 种以上材料的配方，第 7 个材料一插进去就会被当成「产物槽已满」，机器停在 `Progress 0` 永远不动。现改为 `OUTPUT_SLOT = INPUT_SLOTS`（产物槽 12），12 个输入槽全部可用。
 - 新增 `/docs/station_machines.png` 十三台工序机器预览图，`/docs/machines_preview.png` 按新尺寸重渲染。
 
-## License
 
-- Source code and original artwork are released under the **MIT License** — see [LICENSE](LICENSE).
-- Textures / models reused or recolored from Applied Energistics 2 remain under AE2's own license (CC BY-NC-SA 4.0) and are not relicensed by this notice.
-- NeoForge, Minecraft, AE2 and JEI are dependencies; their binaries are not redistributed in this repository.
+## License / 许可
+
+- **English:** Source code and original artwork are released under the **MIT License** — see [LICENSE](LICENSE). Textures / models reused or recolored from Applied Energistics 2 remain under AE2's own license (CC BY-NC-SA 4.0) and are not relicensed by this notice. NeoForge, Minecraft, AE2 and JEI are dependencies; their binaries are not redistributed in this repository.
+- **中文:** 源代码与原创美术以 **MIT 协议**发布，见 [LICENSE](LICENSE)。复用或改色自 Applied Energistics 2 的贴图/模型仍归 AE2 原有协议（CC BY-NC-SA 4.0），不因本仓库声明而改授权。NeoForge、Minecraft、AE2、JEI 为依赖，其二进制不在本仓库内分发。
