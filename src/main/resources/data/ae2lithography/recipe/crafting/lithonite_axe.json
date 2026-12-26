@@ -1,0 +1,21 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "II ",
+    "IR",
+    "R  "
+  ],
+  "key": {
+    "I": {
+      "item": "ae2lithography:refined_lithonite_ingot"
+    },
+    "R": {
+      "item": "ae2lithography:precision_rail"
+    }
+  },
+  "result": {
+    "id": "ae2lithography:lithonite_axe",
+    "count": 1
+  }
+}

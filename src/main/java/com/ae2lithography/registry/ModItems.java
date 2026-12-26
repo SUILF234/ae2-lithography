@@ -9,11 +9,19 @@ import com.ae2lithography.item.BoardFamily;
 import com.ae2lithography.item.BoardItem;
 import com.ae2lithography.item.CalibratorItem;
 import com.ae2lithography.item.GuideBookItem;
+import com.ae2lithography.item.LithoniteTier;
 import com.ae2lithography.item.UpgradeModuleItem;
 
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.Rarity;
+
+import net.minecraft.world.item.AxeItem;
+import net.minecraft.world.item.HoeItem;
+import net.minecraft.world.item.PickaxeItem;
+import net.minecraft.world.item.ShovelItem;
+import net.minecraft.world.item.SwordItem;
+
 import net.neoforged.bus.api.IEventBus;
 import net.neoforged.neoforge.registries.DeferredItem;
 import net.neoforged.neoforge.registries.DeferredRegister;
@@ -130,6 +138,11 @@ public final class ModItems {
     public static final DeferredItem<Item> WAFER_TWEEZERS = register("wafer_tweezers", () -> new Item(new Item.Properties()));
     public static final DeferredItem<Item> QUARTZ_WAFER_CARRIER = register("quartz_wafer_carrier", () -> new Item(new Item.Properties()));
     public static final DeferredItem<Item> RETICLE_POD = register("reticle_pod", () -> new Item(new Item.Properties()));
+    public static final DeferredItem<PickaxeItem> LITHONITE_PICKAXE = register("lithonite_pickaxe", () -> new PickaxeItem(LithoniteTier.INSTANCE, new Item.Properties().stacksTo(1)));
+    public static final DeferredItem<AxeItem> LITHONITE_AXE = register("lithonite_axe", () -> new AxeItem(LithoniteTier.INSTANCE, new Item.Properties().stacksTo(1)));
+    public static final DeferredItem<ShovelItem> LITHONITE_SHOVEL = register("lithonite_shovel", () -> new ShovelItem(LithoniteTier.INSTANCE, new Item.Properties().stacksTo(1)));
+    public static final DeferredItem<HoeItem> LITHONITE_HOE = register("lithonite_hoe", () -> new HoeItem(LithoniteTier.INSTANCE, new Item.Properties().stacksTo(1)));
+    public static final DeferredItem<SwordItem> LITHONITE_SWORD = register("lithonite_sword", () -> new SwordItem(LithoniteTier.INSTANCE, new Item.Properties().stacksTo(1)));
     public static final DeferredItem<BoardItem> CONTROLLER_BOARD_MK1 = registerBoard("controller_board_mk1", BoardFamily.CONTROLLER, 1);
     public static final DeferredItem<BoardItem> CONTROLLER_BOARD_MK2 = registerBoard("controller_board_mk2", BoardFamily.CONTROLLER, 2);
     public static final DeferredItem<BoardItem> CONTROLLER_BOARD_MK3 = registerBoard("controller_board_mk3", BoardFamily.CONTROLLER, 3);

@@ -161,6 +161,19 @@ item('wafer_tweezers', '晶圆镊子', 'Wafer Tweezers', 'tweezers', '#b8c6d2', 
 item('quartz_wafer_carrier', '石英晶圆载具', 'Quartz Wafer Carrier', 'carrier', '#8ec6d9', '#e9fbff')
 item('reticle_pod', '掩模传送盒', 'Reticle Pod', 'pod', '#6f7f96', '#ffcf6a')
 
+# 6b. Lithonite tool set: real tools on the refined lithonite ingot tier.
+TOOL_DEFS = [
+    ('lithonite_pickaxe', '光刻晶石镐', 'Lithonite Pickaxe', 'pickaxe'),
+    ('lithonite_axe', '光刻晶石斧', 'Lithonite Axe', 'axe'),
+    ('lithonite_shovel', '光刻晶石锹', 'Lithonite Shovel', 'shovel'),
+    ('lithonite_hoe', '光刻晶石锄', 'Lithonite Hoe', 'hoe'),
+    ('lithonite_sword', '光刻晶石剑', 'Lithonite Sword', 'sword'),
+]
+for _tid, _tzh, _ten, _ttt in TOOL_DEFS:
+    item(_tid, _tzh, _ten, _ttt, '#8f9be8', '#eef1ff')
+    ITEMS[_tid]['special'] = 'tool'
+    ITEMS[_tid]['tool_type'] = _ttt
+
 # 7. Advanced boards: 15 AE2 machine families x 3 marks = 45 items
 FAMILIES = [
     ('controller', '控制器', 'Controller', '#c9485b', ['ae2:controller']),
@@ -840,6 +853,14 @@ litho('ender_component', 1, 250, 10500,
 shapeless('lithography_manual', 'lithography_manual', ['minecraft:book', 'ae2:logic_processor', 'fused_silica_glass', 'ae2:certus_quartz_dust', 'organics:2', 'minecraft:slime_ball', 'minecraft:nether_wart', 'minecraft:diamond', 'minecraft:diamond_block'], 1)
 shapeless('litho_multimeter', 'litho_multimeter', ['ae2:logic_processor', 'minecraft:gold_ingot:2', 'minecraft:redstone', 'minecraft:glass', 'minecraft:copper_ingot:2', 'minecraft:amethyst_shard', 'minecraft:emerald', 'minecraft:quartz', 'minecraft:diamond_block'], 1)
 shaped('wafer_tweezers', 'wafer_tweezers', ' A / C / Q ', {'A': {'item': 'minecraft:andesite'}, 'C': {'item': 'minecraft:copper_ingot'}, 'Q': {'item': 'minecraft:quartz'}}, 1)
+
+# Lithonite tool set: refined lithonite ingot head on a precision rail handle.
+_TOOL_KEY = {'I': {'item': 'ae2lithography:refined_lithonite_ingot'}, 'R': {'item': 'ae2lithography:precision_rail'}}
+shaped('lithonite_pickaxe', 'lithonite_pickaxe', 'III/ R / R ', _TOOL_KEY, 1)
+shaped('lithonite_axe', 'lithonite_axe', 'II /IR/R  ', _TOOL_KEY, 1)
+shaped('lithonite_shovel', 'lithonite_shovel', 'I /R /R ', _TOOL_KEY, 1)
+shaped('lithonite_hoe', 'lithonite_hoe', 'II /R /  ', _TOOL_KEY, 1)
+shaped('lithonite_sword', 'lithonite_sword', 'I /I /R ', _TOOL_KEY, 1)
 shaped('quartz_wafer_carrier', 'quartz_wafer_carrier', 'Q Q/QAQ/QFQ', {'Q': {'item': 'ae2:quartz_glass'}, 'A': {'item': 'minecraft:amethyst_block'}, 'F': {'item': 'ae2lithography:steel_frame'}}, 1)
 shaped('reticle_pod', 'reticle_pod', 'FNF/FGF/FSF', {'F': {'item': 'ae2lithography:steel_frame'}, 'N': {'item': 'minecraft:netherite_scrap'}, 'G': {'item': 'ae2:quartz_glass'}, 'S': {'item': 'ae2:fluix_crystal'}}, 1)
 

@@ -1,6 +1,6 @@
 # AE2 光刻工艺 —— 机器结构与配方总览（自动生成）
 
-共 259 个物品（208 个常规物品含 30 个流体桶 + 51 个方块物品）、30 种流体、260 条配方。
+共 264 个物品（213 个常规物品含 30 个流体桶 + 51 个方块物品）、30 种流体、265 条配方。
 
 ## 流程速览
 
@@ -228,6 +228,11 @@
 - **1× 反应腔** ← `FOF / GTG / FCF`　（`F`=不锈钢机架、`O`=黑曜石、`G`=熔融石英玻璃、`T`=精密温控器、`C`=石英坩埚）
 - **1× 汞灯模块** ← `FLF / UTU / FGF`　（`F`=不锈钢机架、`L`=精密透镜组、`U`=紫外光源模块、`T`=赛特斯石英水晶、`G`=福鲁伊克斯水晶）
 - **1× 晶圆镊子** ← ` A  /  C  /  Q `　（`A`=福鲁伊克斯粉、`C`=铜锭、`Q`=下界石英）
+- **1× 光刻晶石镐** ← `III /  R  /  R `　（`I`=精炼光刻晶石锭、`R`=精密导轨）
+- **1× 光刻晶石斧** ← `II  / IR / R  `　（`I`=精炼光刻晶石锭、`R`=精密导轨）
+- **1× 光刻晶石锹** ← `I  / R  / R `　（`I`=精炼光刻晶石锭、`R`=精密导轨）
+- **1× 光刻晶石锄** ← `II  / R  /   `　（`I`=精炼光刻晶石锭、`R`=精密导轨）
+- **1× 光刻晶石剑** ← `I  / I  / R `　（`I`=精炼光刻晶石锭、`R`=精密导轨）
 - **1× 石英晶圆载具** ← `Q Q / QAQ / QFQ`　（`Q`=石英玻璃、`A`=紫水晶块、`F`=不锈钢机架）
 - **1× 掩模传送盒** ← `FNF / FGF / FSF`　（`F`=不锈钢机架、`N`=下界合金碎片、`G`=石英玻璃、`S`=福鲁伊克斯水晶）
 
@@ -423,6 +428,11 @@
 | `wafer_tweezers` | 晶圆镊子 | Wafer Tweezers |
 | `quartz_wafer_carrier` | 石英晶圆载具 | Quartz Wafer Carrier |
 | `reticle_pod` | 掩模传送盒 | Reticle Pod |
+| `lithonite_pickaxe` | 光刻晶石镐 | Lithonite Pickaxe |
+| `lithonite_axe` | 光刻晶石斧 | Lithonite Axe |
+| `lithonite_shovel` | 光刻晶石锹 | Lithonite Shovel |
+| `lithonite_hoe` | 光刻晶石锄 | Lithonite Hoe |
+| `lithonite_sword` | 光刻晶石剑 | Lithonite Sword |
 | `controller_board_mk1` | 控制器主板 Mk.I | Controller Board Mk.I |
 | `controller_board_mk2` | 控制器主板 Mk.II | Controller Board Mk.II |
 | `controller_board_mk3` | 控制器主板 Mk.III | Controller Board Mk.III |

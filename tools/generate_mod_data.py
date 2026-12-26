@@ -422,6 +422,61 @@ def draw_tweezers(img, col, acc, seed):
     P(img, 13, 3, acc)
 
 
+def _tool_handle(img, col, x0, y0, x1, y1):
+    h = shade(col, -0.55)
+    line(img, x0, y0, x1, y1, h)
+    line(img, x0 + 1, y0, x1 + 1, y1, shade(col, -0.25))
+
+
+def draw_pickaxe(img, col, acc, seed):
+    dark = outline(col)
+    _tool_handle(img, col, 4, 13, 8, 8)
+    for x in range(3, 13):
+        P(img, x, 4, dark)
+    for x in range(4, 12):
+        P(img, x, 5, col)
+    P(img, 3, 5, dark); P(img, 12, 5, dark)
+    P(img, 3, 6, dark); P(img, 12, 6, dark)
+    P(img, 4, 4, acc); P(img, 11, 4, acc)
+
+
+def draw_axe(img, col, acc, seed):
+    dark = outline(col)
+    _tool_handle(img, col, 4, 13, 9, 7)
+    poly(img, [(8, 3), (12, 4), (12, 8), (8, 9), (7, 6)], dark)
+    poly(img, [(9, 4), (11, 5), (11, 7), (8, 8), (8, 6)], col)
+    P(img, 10, 5, acc); P(img, 9, 4, acc)
+
+
+def draw_shovel(img, col, acc, seed):
+    dark = outline(col)
+    _tool_handle(img, col, 7, 8, 7, 13)
+    poly(img, [(5, 3), (9, 3), (10, 6), (7, 8), (4, 6)], dark)
+    poly(img, [(6, 4), (8, 4), (9, 6), (7, 7), (5, 6)], col)
+    P(img, 7, 4, acc)
+
+
+def draw_hoe(img, col, acc, seed):
+    dark = outline(col)
+    _tool_handle(img, col, 7, 7, 7, 13)
+    for x in range(3, 12):
+        P(img, x, 4, dark)
+    for x in range(4, 11):
+        P(img, x, 5, col)
+    P(img, 3, 5, dark); P(img, 11, 5, dark)
+    P(img, 5, 4, acc); P(img, 9, 4, acc)
+
+
+def draw_sword(img, col, acc, seed):
+    dark = outline(col)
+    _tool_handle(img, col, 7, 10, 7, 13)
+    poly(img, [(7, 2), (8, 2), (8, 9), (7, 9)], dark)
+    P(img, 7, 3, col); P(img, 7, 5, col); P(img, 7, 7, col)
+    P(img, 7, 3, acc)
+    rect(img, 5, 9, 9, 10, dark)
+    P(img, 5, 9, shade(col, -0.3)); P(img, 9, 9, shade(col, -0.3))
+
+
 def draw_carrier(img, col, acc, seed):
     dark = outline(col)
     rect(img, 2, 6, 13, 12, dark)
@@ -475,6 +530,7 @@ KIND_FUNCS = {
     'rail': draw_rail, 'pump': draw_pump, 'gauge': draw_gauge, 'pipe': draw_pipe, 'filter': draw_filter,
     'arm': draw_arm, 'target': draw_target, 'pcb_blank': draw_pcb_blank, 'pcb': draw_pcb,
     'book': draw_book, 'meter': draw_meter, 'tweezers': draw_tweezers, 'carrier': draw_carrier, 'pod': draw_pod,
+    'pickaxe': draw_pickaxe, 'axe': draw_axe, 'shovel': draw_shovel, 'hoe': draw_hoe, 'sword': draw_sword,
 }
 
 
@@ -871,7 +927,7 @@ def generate_assets():
     lang_en['itemGroup.ae2lithography'] = 'AE2 Lithography'
 
     for iid, d in ITEMS.items():
-        img = item_texture_ae2(d)
+        img = item_texture(d) if d.get('special') == 'tool' else item_texture_ae2(d)
         img.save(ASSETS / f'textures/item/{iid}.png')
         write_json(ASSETS / f'models/item/{iid}.json', {'parent': 'minecraft:item/generated', 'textures': {'layer0': f'{NS}:item/{iid}'}})
         lang_zh[f'item.{NS}.{iid}'] = d['zh']
@@ -1141,8 +1197,10 @@ def gen_items_java():
     lines = []
     lines.append('package com.ae2lithography.registry;\n')
     lines.append('import java.util.Collections;\nimport java.util.LinkedHashMap;\nimport java.util.Map;\n')
-    lines.append('import com.ae2lithography.AE2Lithography;\nimport com.ae2lithography.item.BoardFamily;\nimport com.ae2lithography.item.BoardItem;\nimport com.ae2lithography.item.CalibratorItem;\nimport com.ae2lithography.item.GuideBookItem;\nimport com.ae2lithography.item.UpgradeModuleItem;\n')
-    lines.append('import net.minecraft.world.item.Item;\nimport net.minecraft.world.item.ItemStack;\nimport net.minecraft.world.item.Rarity;\nimport net.neoforged.bus.api.IEventBus;\nimport net.neoforged.neoforge.registries.DeferredItem;\nimport net.neoforged.neoforge.registries.DeferredRegister;\n')
+    lines.append('import com.ae2lithography.AE2Lithography;\nimport com.ae2lithography.item.BoardFamily;\nimport com.ae2lithography.item.BoardItem;\nimport com.ae2lithography.item.CalibratorItem;\nimport com.ae2lithography.item.GuideBookItem;\nimport com.ae2lithography.item.LithoniteTier;\nimport com.ae2lithography.item.UpgradeModuleItem;\n')
+    lines.append('import net.minecraft.world.item.Item;\nimport net.minecraft.world.item.ItemStack;\nimport net.minecraft.world.item.Rarity;\n')
+    lines.append('import net.minecraft.world.item.AxeItem;\nimport net.minecraft.world.item.HoeItem;\nimport net.minecraft.world.item.PickaxeItem;\nimport net.minecraft.world.item.ShovelItem;\nimport net.minecraft.world.item.SwordItem;\n')
+    lines.append('import net.neoforged.bus.api.IEventBus;\nimport net.neoforged.neoforge.registries.DeferredItem;\nimport net.neoforged.neoforge.registries.DeferredRegister;\n')
     lines.append('public final class ModItems {')
     lines.append('    public static final DeferredRegister.Items ITEMS = DeferredRegister.createItems(AE2Lithography.MODID);')
     lines.append('    public static final Map<String, DeferredItem<? extends Item>> ALL = new LinkedHashMap<>();\n')
@@ -1160,6 +1218,12 @@ def gen_items_java():
             lvl = d['level']
             expr = f'registerBoard("{iid}", BoardFamily.{fam}, {lvl})'
             typ = 'DeferredItem<BoardItem>'
+        elif d['special'] == 'tool':
+            tcls = {'pickaxe': 'PickaxeItem', 'axe': 'AxeItem', 'shovel': 'ShovelItem',
+                    'hoe': 'HoeItem', 'sword': 'SwordItem'}[d['tool_type']]
+            expr = (f'register("{iid}", () -> new {tcls}(LithoniteTier.INSTANCE, '
+                    'new Item.Properties().stacksTo(1)))')
+            typ = f'DeferredItem<{tcls}>'
         elif d['special'] == 'bucket':
             continue
         elif d['kind'] in ('upgrade', 'upgrade_creative'):
