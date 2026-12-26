@@ -166,7 +166,7 @@ public class LithographyGuideScreen extends Screen {
         }
         RecipePage p = pages.get(Math.min(page, pages.size() - 1));
         if (p.infoKey() != null) {
-            if ("objective".equals(p.infoKey())) {
+            if ("screen.ae2lithography.objective".equals(p.infoKey())) {
                 drawObjectiveTree(gg, left, top);
             } else {
                 drawInfoPage(gg, left, top, p.infoKey());
