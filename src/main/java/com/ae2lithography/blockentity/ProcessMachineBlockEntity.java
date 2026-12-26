@@ -56,7 +56,7 @@ import net.minecraft.world.entity.player.Inventory;
 import net.minecraft.world.inventory.AbstractContainerMenu;
 
 public class ProcessMachineBlockEntity extends BlockEntity implements IUpgradeableObject, MenuProvider {
-    public static final int INPUT_SLOTS = 36;
+    public static final int INPUT_SLOTS = 30;
     public static final int OUTPUT_SLOT = INPUT_SLOTS;
     public static final int TANK_CAPACITY = 16000;
     public static final int TANK_COUNT = 6;

@@ -1722,8 +1722,8 @@ def write_gui_texture():
     _fill(img, 2, 2, GUI_W - 2, 3, '#d6dae0')
 
     # machine body plate
-    _fill(img, 6, 24, 138, 64, '#c1c6cd')
-    for row in range(2):
+    _fill(img, 6, 24, 138, 110, '#c1c6cd')
+    for row in range(5):
         for col in range(6):
             _slot(img, 16 + col * 20, 24 + row * 20)
     _slot(img, 150, 34)
@@ -1740,11 +1740,11 @@ def write_gui_texture():
     # fluid troughs
     for i in range(7):
         x = 16 + i * 14
-        _well(img, x, 74, x + 8, 106)
-    # upgrade rail plate
-    _fill(img, 6, 104, 166, 136, '#c1c6cd')
+        _well(img, x, 114, x + 8, 146)
+    # upgrade rail plate (right column)
+    _fill(img, 144, 52, 166, 196, '#c1c6cd')
     for i in range(8):
-        _slot(img, 16 + i * 18, 112)
+        _slot(img, 150, 58 + i * 18)
     # player inventory plate
     _fill(img, 6, 152, 194, 240, '#c1c6cd')
     for row in range(3):

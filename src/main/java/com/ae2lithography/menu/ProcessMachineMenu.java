@@ -75,8 +75,8 @@ public class ProcessMachineMenu extends AbstractContainerMenu {
             return be == null ? null : be.upgrades().toItemHandler();
         });
 
-        // 6 x 6 manual input grid
-        for (int row = 0; row < 6; row++) {
+        // 6 x 5 manual input grid
+        for (int row = 0; row < 5; row++) {
             for (int col = 0; col < 6; col++) {
                 addSlot(new SlotItemHandler(items, row * 6 + col, 16 + col * 20, 24 + row * 20));
             }

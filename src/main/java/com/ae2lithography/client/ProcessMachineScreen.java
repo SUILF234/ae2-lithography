@@ -35,7 +35,7 @@ public class ProcessMachineScreen extends AbstractContainerScreen<ProcessMachine
     private static final int ENERGY_H = 52;
 
     private static final int TANK_X = 16;
-    private static final int TANK_Y = 74;
+    private static final int TANK_Y = 114;
     private static final int TANK_STEP = 14;
     private static final int TANK_W = 8;
     private static final int TANK_H = 32;
