@@ -762,27 +762,50 @@ GUI_LANG = [
 ]
 
 ORE_DEFS = {
-    'lithonite_ore': dict(base='#8c8c8c', crystal='#8a6cf0', hi='#e6dcff', seed=11),
-    'deepslate_lithonite_ore': dict(base='#5e5e66', crystal='#8a6cf0', hi='#e6dcff', seed=23),
-    'nether_lithonite_ore': dict(base='#8c3b2e', crystal='#f07a3c', hi='#ffd8a8', seed=37),
-    'abyssal_lithonite_ore': dict(base='#56565e', crystal='#3fd0e0', hi='#d6f6ff', seed=41),
-    'ender_lithonite_ore': dict(base='#c9c2a8', crystal='#b07ce8', hi='#f0e6ff', seed=53),
+    'lithonite_ore': dict(tpl='iron_ore', base='#8c8c8c', crystal='#8a6cf0', hi='#e6dcff', seed=11),
+    'deepslate_lithonite_ore': dict(tpl='deepslate_diamond_ore', base='#5e5e66', crystal='#8a6cf0', hi='#e6dcff', seed=23),
+    'nether_lithonite_ore': dict(tpl='iron_ore', base='#8c3b2e', crystal='#f07a3c', hi='#ffd8a8', seed=37),
+    'abyssal_lithonite_ore': dict(tpl='deepslate_diamond_ore', base='#56565e', crystal='#3fd0e0', hi='#d6f6ff', seed=41),
+    'ender_lithonite_ore': dict(tpl='diamond_ore', base='#c9c2a8', crystal='#b07ce8', hi='#f0e6ff', seed=53),
 }
+
+ORE_TPL_DIR = Path(__file__).resolve().parent / 'ore_templates'
+
+
+def _tint(rgb, f):
+    r, g, b = rgb
+    if f >= 0:
+        r, g, b = [int(c + (255 - c) * f) for c in (r, g, b)]
+    else:
+        r, g, b = [int(c * (1 + f)) for c in (r, g, b)]
+    return (max(0, min(255, r)), max(0, min(255, g)), max(0, min(255, b)))
 
 
 def draw_ore(odef):
-    rnd = random.Random(odef['seed'])
-    img = new_img()
+    """Recolor a vanilla iron/diamond ore layout: keep the spot shape and stone
+    texture, retint the base to our dimension hue and the ore spots to our crystal."""
+    im = Image.open(ORE_TPL_DIR / f"{odef['tpl']}.png").convert('RGB')
+    base_rgb = rgba(odef['base'])[:3]
+    cry_rgb = rgba(odef['crystal'])[:3]
+    hi_rgb = rgba(odef['hi'])[:3]
+    dark_rgb = _tint(cry_rgb, -0.55)
+    px = im.load()
     for y in range(16):
         for x in range(16):
-            P(img, x, y, shade(odef['base'], rnd.uniform(-0.12, 0.12)))
-    clusters = [(3, 4), (10, 3), (6, 10), (12, 11), (4, 13), (13, 6), (8, 6)]
-    cry, hi = odef['crystal'], odef['hi']
-    for cx, cy in clusters:
-        for dx, dy in ((0, 0), (1, 0), (0, 1), (-1, 0), (0, -1), (1, 1), (-1, -1)):
-            P(img, cx + dx, cy + dy, cry)
-        P(img, cx, cy, hi)
-    return img
+            r, g, b = px[x, y]
+            d = max(r, g, b) - min(r, g, b)
+            L = (r + g + b) / 3
+            if d <= 14:  # stone/deepslate base: carry template luminance onto our base hue
+                px[x, y] = _tint(base_rgb, (L / 255 - 0.5) * 0.35)
+                continue
+            if L < 100:
+                c = dark_rgb
+            elif L < 170:
+                c = cry_rgb
+            else:
+                c = hi_rgb
+            px[x, y] = c
+    return im.convert('RGBA')
 
 
 def generate_ore_assets():
