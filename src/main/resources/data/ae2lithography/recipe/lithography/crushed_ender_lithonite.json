@@ -1,0 +1,35 @@
+{
+  "type": "ae2lithography:lithography",
+  "station": "metrology_station",
+  "tier": 1,
+  "processing_time": 140,
+  "energy": 5000,
+  "ingredients": [
+    {
+      "item": "ae2lithography:raw_ender_lithonite",
+      "count": 2
+    },
+    {
+      "item": "ae2:quartz_glass",
+      "count": 2
+    },
+    {
+      "item": "ae2:fluix_pearl",
+      "count": 1
+    }
+  ],
+  "fluids": [
+    {
+      "fluid": "ae2lithography:argon_purge",
+      "amount": 300
+    },
+    {
+      "fluid": "ae2lithography:nitrogen_gas",
+      "amount": 300
+    }
+  ],
+  "result": {
+    "item": "ae2lithography:crushed_ender_lithonite",
+    "count": 1
+  }
+}

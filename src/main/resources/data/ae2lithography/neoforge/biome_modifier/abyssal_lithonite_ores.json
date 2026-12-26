@@ -1,0 +1,8 @@
+{
+  "type": "neoforge:add_features",
+  "biomes": "#minecraft:is_overworld",
+  "features": [
+    "ae2lithography:abyssal_lithonite_ore"
+  ],
+  "step": "underground_ores"
+}

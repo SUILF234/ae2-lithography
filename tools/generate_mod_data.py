@@ -765,6 +765,8 @@ ORE_DEFS = {
     'lithonite_ore': dict(base='#8c8c8c', crystal='#8a6cf0', hi='#e6dcff', seed=11),
     'deepslate_lithonite_ore': dict(base='#5e5e66', crystal='#8a6cf0', hi='#e6dcff', seed=23),
     'nether_lithonite_ore': dict(base='#8c3b2e', crystal='#f07a3c', hi='#ffd8a8', seed=37),
+    'abyssal_lithonite_ore': dict(base='#56565e', crystal='#3fd0e0', hi='#d6f6ff', seed=41),
+    'ender_lithonite_ore': dict(base='#c9c2a8', crystal='#b07ce8', hi='#f0e6ff', seed=53),
 }
 
 
@@ -870,6 +872,8 @@ def generate_assets():
         'lithonite_ore': 'raw_lithonite',
         'deepslate_lithonite_ore': 'raw_lithonite',
         'nether_lithonite_ore': 'raw_inferno_lithonite',
+        'abyssal_lithonite_ore': 'raw_abyssal_lithonite',
+        'ender_lithonite_ore': 'raw_ender_lithonite',
     }
     # drop loot tables left over from blocks that no longer exist
     for stale in (DATA / 'loot_table/blocks').glob('*.json'):

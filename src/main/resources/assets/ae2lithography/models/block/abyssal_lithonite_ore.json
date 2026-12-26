@@ -1,0 +1,6 @@
+{
+  "parent": "minecraft:block/cube_all",
+  "textures": {
+    "all": "ae2lithography:block/abyssal_lithonite_ore"
+  }
+}

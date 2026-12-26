@@ -1,0 +1,35 @@
+{
+  "type": "ae2lithography:lithography",
+  "station": "crystal_grower",
+  "tier": 1,
+  "processing_time": 220,
+  "energy": 9000,
+  "ingredients": [
+    {
+      "item": "ae2lithography:crushed_ender_lithonite",
+      "count": 2
+    },
+    {
+      "item": "ae2:fluix_pearl",
+      "count": 2
+    },
+    {
+      "item": "minecraft:amethyst_block",
+      "count": 1
+    }
+  ],
+  "fluids": [
+    {
+      "fluid": "ae2lithography:argon_purge",
+      "amount": 400
+    },
+    {
+      "fluid": "ae2lithography:hydrogen_gas",
+      "amount": 300
+    }
+  ],
+  "result": {
+    "item": "ae2lithography:refined_ender_ingot",
+    "count": 1
+  }
+}

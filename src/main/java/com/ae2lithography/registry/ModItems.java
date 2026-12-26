@@ -185,6 +185,14 @@ public final class ModItems {
     public static final DeferredItem<Item> INFERNO_LITHONITE_SHARD = register("inferno_lithonite_shard", () -> new Item(new Item.Properties()));
     public static final DeferredItem<Item> INFERNO_LITHONITE_ALLOY = register("inferno_lithonite_alloy", () -> new Item(new Item.Properties()));
     public static final DeferredItem<Item> LITHONITE_COMPONENT = register("lithonite_component", () -> new Item(new Item.Properties()));
+    public static final DeferredItem<Item> RAW_ABYSSAL_LITHONITE = register("raw_abyssal_lithonite", () -> new Item(new Item.Properties()));
+    public static final DeferredItem<Item> CRUSHED_ABYSSAL_LITHONITE = register("crushed_abyssal_lithonite", () -> new Item(new Item.Properties()));
+    public static final DeferredItem<Item> REFINED_ABYSSAL_INGOT = register("refined_abyssal_ingot", () -> new Item(new Item.Properties()));
+    public static final DeferredItem<Item> ABYSSAL_COMPONENT = register("abyssal_component", () -> new Item(new Item.Properties()));
+    public static final DeferredItem<Item> RAW_ENDER_LITHONITE = register("raw_ender_lithonite", () -> new Item(new Item.Properties()));
+    public static final DeferredItem<Item> CRUSHED_ENDER_LITHONITE = register("crushed_ender_lithonite", () -> new Item(new Item.Properties()));
+    public static final DeferredItem<Item> REFINED_ENDER_INGOT = register("refined_ender_ingot", () -> new Item(new Item.Properties()));
+    public static final DeferredItem<Item> ENDER_COMPONENT = register("ender_component", () -> new Item(new Item.Properties()));
     public static final DeferredItem<UpgradeModuleItem> UPGRADE_OVERCLOCK = register("upgrade_overclock", () -> new UpgradeModuleItem(new Item.Properties().stacksTo(1), "tooltip.ae2lithography.upgrade_overclock"));
     public static final DeferredItem<UpgradeModuleItem> UPGRADE_PARALLEL = register("upgrade_parallel", () -> new UpgradeModuleItem(new Item.Properties().stacksTo(1), "tooltip.ae2lithography.upgrade_parallel"));
     public static final DeferredItem<UpgradeModuleItem> UPGRADE_EFFICIENCY = register("upgrade_efficiency", () -> new UpgradeModuleItem(new Item.Properties().stacksTo(1), "tooltip.ae2lithography.upgrade_efficiency"));

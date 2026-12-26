@@ -201,6 +201,18 @@ item('inferno_lithonite_shard', '熔光晶石碎片', 'Inferno Lithonite Shard',
 item('inferno_lithonite_alloy', '熔光合金锭', 'Inferno Alloy Ingot', 'ingot', '#c96a4a', '#ffc8a8')
 item('lithonite_component', '晶石精密构件', 'Lithonite Precision Component', 'component', '#9a7ae8', '#e6d6ff')
 
+# 8b. Deep-abyss crystal (overworld deepslate, rarer)
+item('raw_abyssal_lithonite', '粗深渊晶石', 'Raw Abyssal Lithonite', 'chunk', '#3f7d96', '#cfeeff')
+item('crushed_abyssal_lithonite', '破碎深渊晶石', 'Crushed Abyssal Lithonite', 'powder', '#4a96b0', '#d6f0ff')
+item('refined_abyssal_ingot', '精炼深渊晶石锭', 'Refined Abyssal Ingot', 'ingot', '#5fa8c4', '#e6f6ff')
+item('abyssal_component', '深渊精密构件', 'Abyssal Precision Component', 'component', '#4a96c4', '#d6f0ff')
+
+# 8c. Ender crystal (the End, rarest)
+item('raw_ender_lithonite', '粗末影晶石', 'Raw Ender Lithonite', 'chunk', '#8a5cd6', '#e6d2ff')
+item('crushed_ender_lithonite', '破碎末影晶石', 'Crushed Ender Lithonite', 'powder', '#9a6ce0', '#e6d6ff')
+item('refined_ender_ingot', '精炼末影晶石锭', 'Refined Ender Ingot', 'ingot', '#a87ce8', '#f2e8ff')
+item('ender_component', '末影精密构件', 'Ender Precision Component', 'component', '#b07ce8', '#f0e6ff')
+
 # ---------------------------------------------------------------------------
 # Fluids
 # ---------------------------------------------------------------------------
@@ -507,6 +519,12 @@ STATION_OF = {
     'inferno_lithonite_shard': 'metrology_station',
     'inferno_lithonite_alloy': 'diffusion_furnace',
     'lithonite_component': 'assembly_bench',
+    'crushed_abyssal_lithonite': 'metrology_station',
+    'refined_abyssal_ingot': 'crystal_grower',
+    'abyssal_component': 'assembly_bench',
+    'crushed_ender_lithonite': 'metrology_station',
+    'refined_ender_ingot': 'crystal_grower',
+    'ender_component': 'assembly_bench',
 }
 
 
@@ -554,6 +572,8 @@ block('euv_projection_column', 'EUV 投影镜筒', 'EUV Projection Column')
 block('lithonite_ore', '光刻晶石矿', 'Lithonite Ore', 'ore')
 block('deepslate_lithonite_ore', '深板岩光刻晶石矿', 'Deepslate Lithonite Ore', 'ore')
 block('nether_lithonite_ore', '熔光晶石矿', 'Inferno Lithonite Ore', 'ore')
+block('abyssal_lithonite_ore', '深渊晶石矿', 'Abyssal Lithonite Ore', 'ore')
+block('ender_lithonite_ore', '末影晶石矿', 'Ender Lithonite Ore', 'ore')
 
 # standalone lithography crafting CPU (upper tier replacement for the AE2 crafting CPU)
 block('lithography_cpu_core_mk1', '光刻合成核心 Mk.I', 'Lithography Crafting Core Mk.I', 'cpu')
@@ -756,7 +776,7 @@ litho('euv_source_vessel', 2, 380, 20000,
       ['euv_drive_laser:2', 'euv_tin_source:4', 'cryogenic_pump:4', 'vacuum_chamber:2', 'minecraft:end_crystal', 'minecraft:nether_star', 'minecraft:crying_obsidian:2', 'minecraft:netherite_ingot:2', 'minecraft:wind_charge:2', 'minecraft:diamond', 'minecraft:diamond_block'],
       [('tin_plasma', 800), ('hydrogen_gas', 600), ('argon_purge', 600)])
 litho('euv_collector_assembly', 2, 340, 18000,
-      ['euv_collector_mirror:4', 'fused_silica_glass:4', 'vibration_isolator:2', 'minecraft:end_crystal', 'minecraft:netherite_scrap:2', 'minecraft:amethyst_shard:2', 'minecraft:crying_obsidian:2', 'minecraft:netherite_ingot:2', 'minecraft:ender_pearl:2', 'minecraft:diamond', 'minecraft:diamond_block'],
+      ['euv_collector_mirror:4', 'fused_silica_glass:4', 'vibration_isolator:2', 'abyssal_component', 'minecraft:end_crystal', 'minecraft:netherite_scrap:2', 'minecraft:amethyst_shard:2', 'minecraft:crying_obsidian:2', 'minecraft:netherite_ingot:2', 'minecraft:ender_pearl:2', 'minecraft:diamond', 'minecraft:diamond_block'],
       [('supercritical_co2', 600), ('nitrogen_gas', 400), ('cleaning_solution', 400)])
 litho('euv_projection_column', 2, 360, 19000,
       ['euv_projection_lens:4', 'precision_rail:4', 'vibration_isolator:4', 'minecraft:end_crystal:2', 'minecraft:nether_star', 'minecraft:amethyst_block:2', 'minecraft:netherite_ingot:2', 'minecraft:obsidian:2', 'minecraft:diamond', 'minecraft:diamond_block'],
@@ -791,6 +811,30 @@ litho('inferno_lithonite_alloy', 1, 190, 7500,
 litho('lithonite_component', 1, 240, 10000,
       ['refined_lithonite_ingot:2', 'inferno_lithonite_alloy:2', 'precision_rail', 'steel_frame'],
       [('cleaning_solution', 400), ('nitrogen_gas', 300)])
+
+# Abyss crystal fallback source (also dropped by its ore)
+shapeless('raw_abyssal_lithonite', 'raw_abyssal_lithonite', ['ae2:fluix_dust:2', 'minecraft:cobbled_deepslate:2', 'minecraft:quartz', 'minecraft:amethyst_shard', 'minecraft:tuff', 'minecraft:andesite'], 2)
+litho('crushed_abyssal_lithonite', 1, 130, 4500,
+      ['raw_abyssal_lithonite:2', 'minecraft:cobbled_deepslate:2', 'minecraft:quartz'],
+      [('ultrapure_water', 400), ('argon_purge', 300)])
+litho('refined_abyssal_ingot', 1, 210, 8500,
+      ['crushed_abyssal_lithonite:2', 'minecraft:amethyst_block', 'minecraft:quartz_block'],
+      [('ultrapure_water', 400), ('nitrogen_gas', 300)])
+litho('abyssal_component', 1, 230, 9500,
+      ['refined_abyssal_ingot:2', 'precision_rail', 'steel_frame'],
+      [('cleaning_solution', 400), ('nitrogen_gas', 300)])
+
+# Ender crystal fallback source (also dropped by its ore)
+shapeless('raw_ender_lithonite', 'raw_ender_lithonite', ['ae2:fluix_pearl', 'minecraft:ender_pearl:2', 'minecraft:end_stone:2', 'minecraft:chorus_fruit', 'minecraft:echo_shard'], 2)
+litho('crushed_ender_lithonite', 1, 140, 5000,
+      ['raw_ender_lithonite:2', 'minecraft:end_stone:2', 'minecraft:chorus_fruit'],
+      [('argon_purge', 300), ('nitrogen_gas', 300)])
+litho('refined_ender_ingot', 1, 220, 9000,
+      ['crushed_ender_lithonite:2', 'minecraft:ender_pearl:2', 'minecraft:amethyst_block'],
+      [('argon_purge', 400), ('hydrogen_gas', 300)])
+litho('ender_component', 1, 250, 10500,
+      ['refined_ender_ingot:2', 'precision_rail', 'steel_frame'],
+      [('cleaning_solution', 400), ('argon_purge', 300)])
 
 # Tools
 shapeless('lithography_manual', 'lithography_manual', ['minecraft:book', 'ae2:logic_processor', 'fused_silica_glass', 'ae2:certus_quartz_dust', 'organics:2', 'minecraft:slime_ball', 'minecraft:nether_wart', 'minecraft:diamond', 'minecraft:diamond_block'], 1)
@@ -904,7 +948,7 @@ litho('photonic_die', 3, 300, 25000,
       ['good_die:2', 'fused_silica_glass:2', 'lens_element', 'gold_powder:2', 'minecraft:end_crystal', 'minecraft:nether_star', 'minecraft:amethyst_block', 'minecraft:ender_pearl', 'minecraft:diamond', 'minecraft:diamond_block'],
       [('immersion_fluid', 500), ('topcoat_polymer', 300), ('euv_release_agent', 200)], 2)
 litho('quantum_die', 3, 360, 31000,
-      ['good_die:2', 'tin_droplet:2', 'ruthenium_powder', 'fused_silica_glass:2', 'minecraft:end_crystal', 'minecraft:nether_star', 'minecraft:chorus_fruit', 'minecraft:echo_shard', 'minecraft:diamond', 'minecraft:diamond_block'],
+      ['good_die:2', 'tin_droplet:2', 'ruthenium_powder', 'fused_silica_glass:2', 'ender_component', 'minecraft:end_crystal', 'minecraft:nether_star', 'minecraft:chorus_fruit', 'minecraft:echo_shard', 'minecraft:diamond', 'minecraft:diamond_block'],
       [('euv_photoresist', 300), ('tin_plasma', 200), ('supercritical_co2', 300), ('argon_purge', 300)], 2)
 litho('accelerator_die', 3, 480, 44000,
       ['quantum_die', 'logic_die', 'memory_die', 'copper_powder:2', 'titanium_powder', 'lithonite_component:2', 'minecraft:nether_star', 'minecraft:netherite_ingot', 'minecraft:echo_shard', 'minecraft:diamond', 'minecraft:diamond_block'],

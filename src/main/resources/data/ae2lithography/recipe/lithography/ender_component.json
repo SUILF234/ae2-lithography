@@ -1,0 +1,35 @@
+{
+  "type": "ae2lithography:lithography",
+  "station": "assembly_bench",
+  "tier": 1,
+  "processing_time": 250,
+  "energy": 10500,
+  "ingredients": [
+    {
+      "item": "ae2lithography:refined_ender_ingot",
+      "count": 2
+    },
+    {
+      "item": "ae2lithography:precision_rail",
+      "count": 1
+    },
+    {
+      "item": "ae2lithography:steel_frame",
+      "count": 1
+    }
+  ],
+  "fluids": [
+    {
+      "fluid": "ae2lithography:cleaning_solution",
+      "amount": 400
+    },
+    {
+      "fluid": "ae2lithography:argon_purge",
+      "amount": 300
+    }
+  ],
+  "result": {
+    "item": "ae2lithography:ender_component",
+    "count": 1
+  }
+}

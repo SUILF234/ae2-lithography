@@ -3,6 +3,8 @@
   "values": [
     "ae2lithography:lithonite_ore",
     "ae2lithography:deepslate_lithonite_ore",
-    "ae2lithography:nether_lithonite_ore"
+    "ae2lithography:nether_lithonite_ore",
+    "ae2lithography:abyssal_lithonite_ore",
+    "ae2lithography:ender_lithonite_ore"
   ]
 }
