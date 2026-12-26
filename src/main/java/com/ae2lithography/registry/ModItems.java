@@ -206,6 +206,7 @@ public final class ModItems {
     public static final DeferredItem<Item> CRUSHED_ENDER_LITHONITE = register("crushed_ender_lithonite", () -> new Item(new Item.Properties()));
     public static final DeferredItem<Item> REFINED_ENDER_INGOT = register("refined_ender_ingot", () -> new Item(new Item.Properties()));
     public static final DeferredItem<Item> ENDER_COMPONENT = register("ender_component", () -> new Item(new Item.Properties()));
+    public static final DeferredItem<Item> CREATIVE_ELEMENT = register("creative_element", () -> new Item(new Item.Properties().stacksTo(1).rarity(Rarity.EPIC)));
     public static final DeferredItem<UpgradeModuleItem> UPGRADE_OVERCLOCK = register("upgrade_overclock", () -> new UpgradeModuleItem(new Item.Properties().stacksTo(1), "tooltip.ae2lithography.upgrade_overclock"));
     public static final DeferredItem<UpgradeModuleItem> UPGRADE_PARALLEL = register("upgrade_parallel", () -> new UpgradeModuleItem(new Item.Properties().stacksTo(1), "tooltip.ae2lithography.upgrade_parallel"));
     public static final DeferredItem<UpgradeModuleItem> UPGRADE_EFFICIENCY = register("upgrade_efficiency", () -> new UpgradeModuleItem(new Item.Properties().stacksTo(1), "tooltip.ae2lithography.upgrade_efficiency"));

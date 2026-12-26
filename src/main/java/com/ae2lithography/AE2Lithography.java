@@ -1,6 +1,7 @@
 package com.ae2lithography;
 
 import com.ae2lithography.capability.SidedHandlers;
+import com.ae2lithography.event.StarterGuideEvents;
 import com.ae2lithography.event.UpgradeEvents;
 import com.ae2lithography.network.MachineSyncPayload;
 import com.ae2lithography.network.SideConfigPayload;
@@ -39,6 +40,7 @@ public class AE2Lithography {
         modBus.addListener(this::commonSetup);
         modBus.addListener(this::registerPayloads);
         NeoForge.EVENT_BUS.register(UpgradeEvents.class);
+        NeoForge.EVENT_BUS.register(StarterGuideEvents.class);
         LOGGER.info("AE2 Lithography loaded: lithography machines, 30 fluids and 45 AE2 machine boards.");
     }
 

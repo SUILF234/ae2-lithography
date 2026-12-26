@@ -1,6 +1,6 @@
 # AE2 光刻工艺 —— 机器结构与配方总览（自动生成）
 
-共 264 个物品（213 个常规物品含 30 个流体桶 + 51 个方块物品）、30 种流体、265 条配方。
+共 265 个物品（214 个常规物品含 30 个流体桶 + 51 个方块物品）、30 种流体、266 条配方。
 
 ## 流程速览
 
@@ -35,7 +35,7 @@
 - **主板贴片机**（`board_assembler`）：16 条配方
 - **主板层压机**（`board_laminator`）：16 条配方
 - **主板封测机**（`board_sealer`）：15 条配方
-- **精密装配台**（`assembly_bench`）：24 条配方
+- **精密装配台**（`assembly_bench`）：25 条配方
 
 接口方块固定为四种：`晶圆装载口`（物品输入）、`化学品注入口`（流体输入）、`能量输入口`（FE 输入）、`成品输出口`（物品/流体输出）。
 控制器本体不提供任何自动化接口，所有输入输出必须经由这四个接口方块。
@@ -188,6 +188,7 @@
 - **1× 合成存储阵列 Mk.II（T2 / 380 刻 / 24000 FE）** ← 精密装配台：2× 高密度互连板 + 4× 存储裸片 + 1× 16k ME存储组件 + 1× 下界合金碎片 + 1× 钻石 ｜ 流体：ArF光刻胶 500 mB + 电镀铜液 400 mB + 介质抛光液 400 mB + 超纯清洗液 400 mB + 超纯水 500 mB
 - **1× 合成存储阵列 Mk.III（T3 / 540 刻 / 48000 FE）** ← 精密装配台：2× 硅中介层 + 6× 存储裸片 + 1× 64k ME存储组件 + 1× 奇点 + 1× 钻石 ｜ 流体：EUV光刻胶 300 mB + 铜籽晶液 500 mB + 超临界二氧化碳 300 mB + EUV释放剂 200 mB + 浸没液 300 mB + 超纯水 400 mB
 - **1× 工艺监视器（T2 / 200 刻 / 12000 FE）** ← 精密装配台：1× 基础电路板 + 2× 先进逻辑裸片 + 2× 石英玻璃 + 1× 荧石 + 1× 钻石 ｜ 流体：ArF光刻胶 400 mB + 显影液 300 mB + 超纯水 400 mB + 超纯清洗液 300 mB
+- **1× 创造元件（T3 / 1200 刻 / 200000 FE）** ← 精密装配台：1× 控制器主板 Mk.III + 1× ME驱动器主板 Mk.III + 1× 合成CPU主板 Mk.III + 1× 样板供应器主板 Mk.III + 1× ME接口主板 Mk.III + 1× 分子装配室主板 Mk.III + 1× 压印器主板 Mk.III + 1× 充能器主板 Mk.III + 1× 能源元件主板 Mk.III + 1× IO端口主板 Mk.III + 1× 空间IO端口主板 Mk.III + 1× 无线接入点主板 Mk.III + 1× 生长加速器主板 Mk.III + 1× 物质冷凝器主板 Mk.III + 1× 晶体谐振发电机主板 Mk.III + 1× 创造升级 + 1× 并行处理阵列 Mk.III + 1× 合成存储阵列 Mk.III ｜ 流体：EUV光刻胶 400 mB + 显影液 300 mB + 浸没液 300 mB + 超纯水 400 mB
 - **1× 光刻合成核心 Mk.II（T2 / 200 刻 / 12000 FE）** ← 精密装配台：1× 光刻合成核心 Mk.I + 1× 高密度互连板 + 2× 算力加速裸片 + 1× 钻石 ｜ 流体：ArF光刻胶 400 mB + 电镀铜液 300 mB + 介质抛光液 300 mB + 超纯清洗液 300 mB
 - **1× 光刻合成核心 Mk.III（T3 / 380 刻 / 32000 FE）** ← 精密装配台：1× 光刻合成核心 Mk.II + 1× 硅中介层 + 2× 算力加速裸片 + 1× 奇点 + 1× 钻石 ｜ 流体：EUV光刻胶 300 mB + 铜籽晶液 400 mB + 超临界二氧化碳 300 mB + EUV释放剂 200 mB + 超纯水 400 mB
 - **1× 并行处理阵列 Mk.II（T2 / 220 刻 / 13000 FE）** ← 精密装配台：1× 并行处理阵列 Mk.I + 2× 算力加速裸片 + 1× 高密度互连板 + 1× 钻石 ｜ 流体：ArF光刻胶 400 mB + 电镀铜液 400 mB + 超纯清洗液 300 mB + 超纯水 400 mB
@@ -496,6 +497,7 @@
 | `crushed_ender_lithonite` | 破碎末影晶石 | Crushed Ender Lithonite |
 | `refined_ender_ingot` | 精炼末影晶石锭 | Refined Ender Ingot |
 | `ender_component` | 末影精密构件 | Ender Precision Component |
+| `creative_element` | 创造元件 | Creative Element |
 | `ultrapure_water_bucket` | 超纯水桶 | Ultrapure Water Bucket |
 | `positive_photoresist_bucket` | 正性光刻胶桶 | Positive Photoresist Bucket |
 | `negative_photoresist_bucket` | 负性光刻胶桶 | Negative Photoresist Bucket |

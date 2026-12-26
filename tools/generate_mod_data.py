@@ -285,6 +285,17 @@ def draw_generic_module(img, col, acc, seed):
     P(img, 3, 4, shade(col, 0.45))
 
 
+def draw_gem(img, col, acc, seed):
+    dark = outline(col)
+    poly(img, [(8, 2), (13, 8), (8, 13), (3, 8)], dark)
+    poly(img, [(8, 3), (12, 8), (8, 12), (4, 8)], col)
+    poly(img, [(8, 3), (12, 8), (8, 8), (4, 8)], shade(col, -0.25))
+    poly(img, [(8, 8), (12, 8), (8, 12), (4, 8)], shade(col, 0.15))
+    P(img, 7, 5, acc); P(img, 6, 6, acc); P(img, 8, 6, acc); P(img, 8, 8, acc)
+    P(img, 8, 10, shade(col, 0.35))
+    P(img, 3, 8, dark); P(img, 13, 8, dark); P(img, 8, 2, dark); P(img, 8, 13, dark)
+
+
 def draw_pump(img, col, acc, seed):
     dark = outline(col)
     ellipse(img, 3, 3, 12, 12, dark)
@@ -531,6 +542,7 @@ KIND_FUNCS = {
     'arm': draw_arm, 'target': draw_target, 'pcb_blank': draw_pcb_blank, 'pcb': draw_pcb,
     'book': draw_book, 'meter': draw_meter, 'tweezers': draw_tweezers, 'carrier': draw_carrier, 'pod': draw_pod,
     'pickaxe': draw_pickaxe, 'axe': draw_axe, 'shovel': draw_shovel, 'hoe': draw_hoe, 'sword': draw_sword,
+    'gem': draw_gem,
 }
 
 
@@ -927,7 +939,7 @@ def generate_assets():
     lang_en['itemGroup.ae2lithography'] = 'AE2 Lithography'
 
     for iid, d in ITEMS.items():
-        img = item_texture(d) if d.get('special') == 'tool' else item_texture_ae2(d)
+        img = item_texture(d) if d.get('special') in ('tool', 'creative_element') else item_texture_ae2(d)
         img.save(ASSETS / f'textures/item/{iid}.png')
         write_json(ASSETS / f'models/item/{iid}.json', {'parent': 'minecraft:item/generated', 'textures': {'layer0': f'{NS}:item/{iid}'}})
         lang_zh[f'item.{NS}.{iid}'] = d['zh']
@@ -1163,6 +1175,26 @@ TOOLTIP_TRANSLATIONS = [
     ('message.ae2lithography.autobuild.complete', '%s 已经搭好了', '%s is already complete'),
     ('message.ae2lithography.autobuild.missing', '材料不足，还缺：%s', 'Not enough materials, missing: %s'),
     ('message.ae2lithography.autobuild.blocked', '自动搭建失败：%s 处位置被占用（首个 %s）', 'Auto-build blocked: %s positions are occupied (first %s)'),
+    ('screen.ae2lithography.objective.title', '终极目标：创造元件', 'Ultimate Goal: Creative Element'),
+    ('screen.ae2lithography.objective.body',
+     '本模组的终极目标：合成【创造元件】。\n'
+     '\n'
+     '合成路线：\n'
+     '1. 开采四种稀有晶石矿；粗矿经破碎→精矿→精炼→构件进入产线。\n'
+     '2. 硅料拉长成晶圆，经光刻制成各类裸片与电路板。\n'
+     '3. 为 15 类 AE2 机器升级主板 Mk.I → Mk.II → Mk.III。\n'
+     '4. 搭建光刻合成核心、并行处理阵列、合成存储阵列，逐级升到 Mk.III。\n'
+     '5. 集齐六种模块合成【创造升级】。\n'
+     '6. 在 T3 光刻机上，用全部 Mk.III 主板 + 创造升级 + 并行/存储 Mk.III 合成创造元件。',
+     'The ultimate goal of this mod: craft the Creative Element.\n'
+     '\n'
+     'Progression:\n'
+     '1. Mine the four rare crystal ores; raw ore goes through crushing -> concentrate -> refining -> components.\n'
+     '2. Grow silicon into wafers, then lithograph them into dies and circuit boards.\n'
+     '3. Upgrade boards for the 15 AE2 machine families from Mk.I to Mk.II to Mk.III.\n'
+     '4. Build the crafting core, parallel array and memory array, upgrading each to Mk.III.\n'
+     '5. Combine the six modules into the Creative Upgrade.\n'
+     '6. On the tier-3 lithography machine, fuse every Mk.III board + Creative Upgrade + Mk.III parallel and memory arrays into the Creative Element.'),
     ('screen.ae2lithography.cpu_intro.title', '光刻合成 CPU', 'Lithography Crafting CPU'),
     ('screen.ae2lithography.cpu_intro.body',
      'AE2 合成 CPU 的独立上位方块，自成一整套，可单独搭建。\n'
@@ -1224,6 +1256,10 @@ def gen_items_java():
             expr = (f'register("{iid}", () -> new {tcls}(LithoniteTier.INSTANCE, '
                     'new Item.Properties().stacksTo(1)))')
             typ = f'DeferredItem<{tcls}>'
+        elif d['special'] == 'creative_element':
+            expr = ('register("creative_element", () -> new Item(new Item.Properties()'
+                    '.stacksTo(1).rarity(Rarity.EPIC)))')
+            typ = 'DeferredItem<Item>'
         elif d['special'] == 'bucket':
             continue
         elif d['kind'] in ('upgrade', 'upgrade_creative'):

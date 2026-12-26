@@ -226,6 +226,11 @@ item('crushed_ender_lithonite', '破碎末影晶石', 'Crushed Ender Lithonite',
 item('refined_ender_ingot', '精炼末影晶石锭', 'Refined Ender Ingot', 'ingot', '#a87ce8', '#f2e8ff')
 item('ender_component', '末影精密构件', 'Ender Precision Component', 'component', '#b07ce8', '#f0e6ff')
 
+# 8d. Ultimate goal: the Creative Element, assembled from every Mk.III board, the
+# creative upgrade, and the top-tier parallel and memory arrays.
+item('creative_element', '创造元件', 'Creative Element', 'gem', '#f3e7ff', '#ffffff')
+ITEMS['creative_element']['special'] = 'creative_element'
+
 # Raw minerals drop only from their ore blocks (loot table); they are NOT craftable
 # and must go through the processing line before becoming machine-grade material.
 ORE_DROP_ITEMS = ['raw_lithonite', 'raw_inferno_lithonite', 'raw_abyssal_lithonite', 'raw_ender_lithonite']
@@ -544,6 +549,7 @@ STATION_OF = {
     'crushed_ender_lithonite': 'metrology_station',
     'refined_ender_ingot': 'crystal_grower',
     'ender_component': 'assembly_bench',
+    'creative_element': 'assembly_bench',
 }
 
 
@@ -1117,6 +1123,13 @@ litho('lithography_cpu_memory_mk3', 3, 540, 48000,
 litho('lithography_cpu_monitor', 2, 200, 12000,
       ['base_circuit_board', 'logic_die:2', 'ae2:quartz_glass:2', 'minecraft:glowstone', 'minecraft:diamond'],
       [('arf_photoresist', 400), ('developer', 300), ('ultrapure_water', 400), ('cleaning_solution', 300)], 1)
+
+# Ultimate goal: fuse every Mk.III board, the creative upgrade, and the top-tier
+# parallel + memory arrays into the Creative Element on the tier-3 lithography line.
+_MK3_BOARDS = [f'{fam}_board_mk3' for fam, *_ in FAMILIES]
+litho('creative_element', 3, 1200, 200000,
+      _MK3_BOARDS + ['upgrade_creative', 'lithography_cpu_parallel_mk3', 'lithography_cpu_memory_mk3'],
+      [('euv_photoresist', 400), ('developer', 300), ('immersion_fluid', 300), ('ultrapure_water', 400)], 1)
 
 # Field upgrades: keep the lower tier unit and re-flow it, so a Mk.I CPU can be
 # raised to Mk.II / Mk.III without rebuilding the whole multiblock.

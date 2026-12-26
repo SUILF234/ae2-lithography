@@ -1,0 +1,103 @@
+{
+  "type": "ae2lithography:lithography",
+  "station": "assembly_bench",
+  "tier": 3,
+  "processing_time": 1200,
+  "energy": 200000,
+  "ingredients": [
+    {
+      "item": "ae2lithography:controller_board_mk3",
+      "count": 1
+    },
+    {
+      "item": "ae2lithography:drive_board_mk3",
+      "count": 1
+    },
+    {
+      "item": "ae2lithography:crafting_board_mk3",
+      "count": 1
+    },
+    {
+      "item": "ae2lithography:pattern_provider_board_mk3",
+      "count": 1
+    },
+    {
+      "item": "ae2lithography:interface_board_mk3",
+      "count": 1
+    },
+    {
+      "item": "ae2lithography:molecular_assembler_board_mk3",
+      "count": 1
+    },
+    {
+      "item": "ae2lithography:inscriber_board_mk3",
+      "count": 1
+    },
+    {
+      "item": "ae2lithography:charger_board_mk3",
+      "count": 1
+    },
+    {
+      "item": "ae2lithography:energy_board_mk3",
+      "count": 1
+    },
+    {
+      "item": "ae2lithography:io_port_board_mk3",
+      "count": 1
+    },
+    {
+      "item": "ae2lithography:spatial_io_board_mk3",
+      "count": 1
+    },
+    {
+      "item": "ae2lithography:wireless_board_mk3",
+      "count": 1
+    },
+    {
+      "item": "ae2lithography:growth_accelerator_board_mk3",
+      "count": 1
+    },
+    {
+      "item": "ae2lithography:condenser_board_mk3",
+      "count": 1
+    },
+    {
+      "item": "ae2lithography:crystal_resonance_board_mk3",
+      "count": 1
+    },
+    {
+      "item": "ae2lithography:upgrade_creative",
+      "count": 1
+    },
+    {
+      "item": "ae2lithography:lithography_cpu_parallel_mk3",
+      "count": 1
+    },
+    {
+      "item": "ae2lithography:lithography_cpu_memory_mk3",
+      "count": 1
+    }
+  ],
+  "fluids": [
+    {
+      "fluid": "ae2lithography:euv_photoresist",
+      "amount": 400
+    },
+    {
+      "fluid": "ae2lithography:developer",
+      "amount": 300
+    },
+    {
+      "fluid": "ae2lithography:immersion_fluid",
+      "amount": 300
+    },
+    {
+      "fluid": "ae2lithography:ultrapure_water",
+      "amount": 400
+    }
+  ],
+  "result": {
+    "item": "ae2lithography:creative_element",
+    "count": 1
+  }
+}

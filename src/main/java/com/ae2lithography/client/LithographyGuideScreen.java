@@ -45,7 +45,9 @@ public class LithographyGuideScreen extends Screen {
 
     private void buildPages() {
         pages.clear();
-        // Intro page for the standalone crafting CPU, always first.
+        // Objective roadmap first, then the standalone crafting CPU intro.
+        pages.add(new RecipePage(false, 0, 0, 0, List.of(), List.of(), null, null,
+                "screen.ae2lithography.objective"));
         pages.add(new RecipePage(false, 0, 0, 0, List.of(), List.of(), null, null,
                 "screen.ae2lithography.cpu_intro"));
         Level level = Minecraft.getInstance().level;
