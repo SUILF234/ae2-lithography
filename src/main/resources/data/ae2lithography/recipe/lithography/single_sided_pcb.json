@@ -7,15 +7,15 @@
   "ingredients": [
     {
       "item": "ae2lithography:base_circuit_board",
-      "count": 2
+      "count": 16
     },
     {
       "item": "ae2lithography:copper_powder",
-      "count": 2
+      "count": 16
     },
     {
       "item": "ae2lithography:gold_powder",
-      "count": 1
+      "count": 16
     },
     {
       "item": "ae2:certus_quartz_dust",
@@ -23,7 +23,7 @@
     },
     {
       "item": "ae2lithography:organics",
-      "count": 1
+      "count": 16
     },
     {
       "item": "minecraft:amethyst_shard",

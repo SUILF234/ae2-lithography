@@ -7,19 +7,19 @@
   "ingredients": [
     {
       "item": "ae2lithography:etched_wafer",
-      "count": 2
+      "count": 32
     },
     {
       "item": "ae2lithography:phosphorus_source",
-      "count": 1
+      "count": 32
     },
     {
       "item": "ae2lithography:boron_source",
-      "count": 1
+      "count": 32
     },
     {
       "item": "ae2lithography:arsenic_source",
-      "count": 1
+      "count": 32
     },
     {
       "item": "ae2:quartz_glass",

@@ -6,19 +6,19 @@
   "ingredients": [
     {
       "item": "ae2lithography:phosphorus_source",
-      "count": 2
+      "count": 16
     },
     {
       "item": "ae2lithography:arsenic_source",
-      "count": 1
+      "count": 16
     },
     {
       "item": "ae2lithography:boron_source",
-      "count": 1
+      "count": 16
     },
     {
       "item": "ae2lithography:gallium_source",
-      "count": 1
+      "count": 16
     },
     {
       "item": "minecraft:netherite_scrap",

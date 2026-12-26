@@ -7,11 +7,11 @@
   "ingredients": [
     {
       "item": "ae2lithography:polysilicon_chunk",
-      "count": 4
+      "count": 16
     },
     {
       "item": "ae2lithography:boron_source",
-      "count": 1
+      "count": 16
     },
     {
       "item": "ae2lithography:quartz_crucible",
@@ -19,7 +19,7 @@
     },
     {
       "item": "ae2lithography:gallium_source",
-      "count": 1
+      "count": 16
     },
     {
       "item": "ae2:quartz_glass",

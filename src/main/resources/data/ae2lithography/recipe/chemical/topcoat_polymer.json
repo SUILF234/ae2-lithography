@@ -6,15 +6,15 @@
   "ingredients": [
     {
       "item": "ae2lithography:photoresist_resin",
-      "count": 2
+      "count": 16
     },
     {
       "item": "ae2lithography:quencher_molecule",
-      "count": 1
+      "count": 16
     },
     {
       "item": "ae2lithography:organics",
-      "count": 2
+      "count": 16
     },
     {
       "item": "minecraft:slime_ball",

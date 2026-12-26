@@ -6,15 +6,15 @@
   "ingredients": [
     {
       "item": "ae2lithography:cerium_oxide_powder",
-      "count": 1
+      "count": 16
     },
     {
       "item": "ae2lithography:silica_nanopowder",
-      "count": 2
+      "count": 16
     },
     {
       "item": "ae2lithography:ultrapure_quartz_sand",
-      "count": 1
+      "count": 16
     },
     {
       "item": "minecraft:netherite_scrap",

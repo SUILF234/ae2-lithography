@@ -6,11 +6,11 @@
   "ingredients": [
     {
       "item": "ae2lithography:fused_silica_glass",
-      "count": 1
+      "count": 16
     },
     {
       "item": "ae2lithography:sensitizer_dye",
-      "count": 1
+      "count": 16
     },
     {
       "item": "ae2lithography:quartz_crucible",

@@ -7,19 +7,19 @@
   "ingredients": [
     {
       "item": "ae2lithography:annealed_wafer",
-      "count": 2
+      "count": 32
     },
     {
       "item": "ae2lithography:cobalt_powder",
-      "count": 1
+      "count": 32
     },
     {
       "item": "ae2lithography:ruthenium_powder",
-      "count": 1
+      "count": 32
     },
     {
       "item": "ae2lithography:tungsten_powder",
-      "count": 1
+      "count": 32
     },
     {
       "item": "minecraft:netherite_scrap",

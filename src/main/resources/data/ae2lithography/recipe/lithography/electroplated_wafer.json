@@ -7,15 +7,15 @@
   "ingredients": [
     {
       "item": "ae2lithography:copper_seed_wafer",
-      "count": 2
+      "count": 32
     },
     {
       "item": "ae2lithography:copper_powder",
-      "count": 2
+      "count": 32
     },
     {
       "item": "ae2lithography:titanium_powder",
-      "count": 1
+      "count": 32
     },
     {
       "item": "minecraft:netherite_scrap",

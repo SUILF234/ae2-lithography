@@ -6,19 +6,19 @@
   "ingredients": [
     {
       "item": "ae2lithography:photoresist_resin",
-      "count": 2
+      "count": 16
     },
     {
       "item": "ae2lithography:sensitizer_dye",
-      "count": 1
+      "count": 16
     },
     {
       "item": "ae2lithography:adhesion_promoter",
-      "count": 1
+      "count": 16
     },
     {
       "item": "ae2lithography:organics",
-      "count": 2
+      "count": 16
     },
     {
       "item": "minecraft:slime_ball",

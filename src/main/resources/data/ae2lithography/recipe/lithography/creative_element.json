@@ -115,15 +115,15 @@
     },
     {
       "item": "ae2lithography:silicon_interposer",
-      "count": 8
+      "count": 64
     },
     {
       "item": "ae2lithography:hdi_pcb",
-      "count": 4
+      "count": 64
     },
     {
       "item": "ae2lithography:ic_substrate",
-      "count": 4
+      "count": 64
     }
   ],
   "fluids": [

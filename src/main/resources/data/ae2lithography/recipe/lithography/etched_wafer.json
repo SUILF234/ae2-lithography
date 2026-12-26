@@ -7,11 +7,11 @@
   "ingredients": [
     {
       "item": "ae2lithography:developed_wafer",
-      "count": 2
+      "count": 16
     },
     {
       "item": "ae2lithography:fused_silica_glass",
-      "count": 1
+      "count": 16
     },
     {
       "item": "ae2lithography:steel_frame",

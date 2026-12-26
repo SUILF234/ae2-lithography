@@ -7,7 +7,7 @@
   "ingredients": [
     {
       "item": "ae2lithography:doped_wafer",
-      "count": 2
+      "count": 32
     },
     {
       "item": "ae2lithography:quartz_crucible",
@@ -15,7 +15,7 @@
     },
     {
       "item": "ae2lithography:fused_silica_glass",
-      "count": 1
+      "count": 32
     },
     {
       "item": "ae2:fluix_dust",

@@ -7,19 +7,19 @@
   "ingredients": [
     {
       "item": "ae2lithography:ceramic_pcb",
-      "count": 1
+      "count": 32
     },
     {
       "item": "ae2lithography:silicon_interposer",
-      "count": 1
+      "count": 32
     },
     {
       "item": "ae2lithography:hdi_pcb",
-      "count": 1
+      "count": 32
     },
     {
       "item": "ae2lithography:gold_powder",
-      "count": 2
+      "count": 32
     },
     {
       "item": "minecraft:netherite_scrap",

@@ -7,15 +7,15 @@
   "ingredients": [
     {
       "item": "ae2lithography:single_sided_pcb",
-      "count": 2
+      "count": 16
     },
     {
       "item": "ae2lithography:copper_clad_laminate",
-      "count": 1
+      "count": 16
     },
     {
       "item": "ae2lithography:adhesion_promoter",
-      "count": 1
+      "count": 16
     },
     {
       "item": "ae2:fluix_dust",

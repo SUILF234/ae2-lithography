@@ -7,7 +7,7 @@
   "ingredients": [
     {
       "item": "ae2lithography:base_circuit_board",
-      "count": 1
+      "count": 32
     },
     {
       "item": "ae2lithography:logic_die",

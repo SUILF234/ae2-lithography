@@ -7,7 +7,7 @@
   "ingredients": [
     {
       "item": "ae2lithography:base_circuit_board",
-      "count": 1
+      "count": 32
     },
     {
       "item": "ae2lithography:accelerator_die",
@@ -19,7 +19,7 @@
     },
     {
       "item": "ae2lithography:hdi_pcb",
-      "count": 1
+      "count": 32
     },
     {
       "item": "ae2:charged_certus_quartz_crystal",

@@ -6,15 +6,15 @@
   "ingredients": [
     {
       "item": "ae2lithography:tungsten_powder",
-      "count": 2
+      "count": 16
     },
     {
       "item": "ae2lithography:silica_nanopowder",
-      "count": 2
+      "count": 16
     },
     {
       "item": "ae2lithography:adhesion_promoter",
-      "count": 1
+      "count": 16
     },
     {
       "item": "ae2:quartz_glass",

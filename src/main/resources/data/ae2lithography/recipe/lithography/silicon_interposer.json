@@ -7,15 +7,15 @@
   "ingredients": [
     {
       "item": "ae2lithography:polished_silicon_wafer",
-      "count": 2
+      "count": 32
     },
     {
       "item": "ae2lithography:copper_powder",
-      "count": 2
+      "count": 32
     },
     {
       "item": "ae2lithography:tungsten_powder",
-      "count": 1
+      "count": 32
     },
     {
       "item": "minecraft:amethyst_shard",

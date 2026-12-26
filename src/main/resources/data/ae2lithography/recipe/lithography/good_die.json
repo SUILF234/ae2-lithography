@@ -7,7 +7,7 @@
   "ingredients": [
     {
       "item": "ae2lithography:test_wafer",
-      "count": 2
+      "count": 32
     },
     {
       "item": "minecraft:diamond",
@@ -15,7 +15,7 @@
     },
     {
       "item": "ae2lithography:copper_powder",
-      "count": 1
+      "count": 32
     },
     {
       "item": "minecraft:amethyst_shard",

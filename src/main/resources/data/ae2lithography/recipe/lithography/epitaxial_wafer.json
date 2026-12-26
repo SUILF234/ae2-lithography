@@ -7,7 +7,7 @@
   "ingredients": [
     {
       "item": "ae2lithography:polished_silicon_wafer",
-      "count": 2
+      "count": 32
     },
     {
       "item": "ae2lithography:silane_cylinder",
@@ -15,11 +15,11 @@
     },
     {
       "item": "ae2lithography:boron_source",
-      "count": 1
+      "count": 32
     },
     {
       "item": "ae2lithography:gallium_source",
-      "count": 1
+      "count": 32
     },
     {
       "item": "ae2:quartz_glass",

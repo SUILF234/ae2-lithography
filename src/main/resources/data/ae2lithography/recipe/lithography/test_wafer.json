@@ -7,7 +7,7 @@
   "ingredients": [
     {
       "item": "ae2lithography:cmp_wafer",
-      "count": 2
+      "count": 32
     },
     {
       "item": "ae2:logic_processor",
@@ -15,7 +15,7 @@
     },
     {
       "item": "ae2lithography:gold_powder",
-      "count": 2
+      "count": 32
     },
     {
       "item": "minecraft:netherite_scrap",

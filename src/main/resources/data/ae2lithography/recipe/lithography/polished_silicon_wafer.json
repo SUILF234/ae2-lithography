@@ -7,15 +7,15 @@
   "ingredients": [
     {
       "item": "ae2lithography:silicon_wafer",
-      "count": 2
+      "count": 16
     },
     {
       "item": "ae2lithography:cerium_oxide_powder",
-      "count": 1
+      "count": 16
     },
     {
       "item": "ae2lithography:silica_nanopowder",
-      "count": 1
+      "count": 16
     },
     {
       "item": "minecraft:amethyst_shard",

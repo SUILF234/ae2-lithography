@@ -7,11 +7,11 @@
   "ingredients": [
     {
       "item": "ae2lithography:lithonite_sulfate",
-      "count": 2
+      "count": 16
     },
     {
       "item": "ae2lithography:copper_powder",
-      "count": 1
+      "count": 16
     },
     {
       "item": "minecraft:redstone",

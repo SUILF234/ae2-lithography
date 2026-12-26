@@ -7,19 +7,19 @@
   "ingredients": [
     {
       "item": "ae2lithography:multilayer_pcb",
-      "count": 2
+      "count": 32
     },
     {
       "item": "ae2lithography:copper_powder",
-      "count": 2
+      "count": 32
     },
     {
       "item": "ae2lithography:silicon_interposer",
-      "count": 1
+      "count": 32
     },
     {
       "item": "ae2lithography:gold_powder",
-      "count": 1
+      "count": 32
     },
     {
       "item": "minecraft:amethyst_shard",

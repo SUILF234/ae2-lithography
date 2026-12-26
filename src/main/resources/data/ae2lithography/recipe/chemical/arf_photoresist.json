@@ -6,23 +6,23 @@
   "ingredients": [
     {
       "item": "ae2lithography:photoacid_generator",
-      "count": 2
+      "count": 16
     },
     {
       "item": "ae2lithography:quencher_molecule",
-      "count": 1
+      "count": 16
     },
     {
       "item": "ae2lithography:sensitizer_dye",
-      "count": 1
+      "count": 16
     },
     {
       "item": "ae2lithography:photoresist_resin",
-      "count": 1
+      "count": 16
     },
     {
       "item": "ae2lithography:organics",
-      "count": 4
+      "count": 16
     },
     {
       "item": "ae2:certus_quartz_dust",

@@ -1295,6 +1295,51 @@ for _r in RECIPES.values():
 
 
 # ---------------------------------------------------------------------------
+# Consumable bulk scaling: custom consumables are consumed in big batches,
+# tiered T1=16 / T2=32 / T3=64. Device frames, vessels, gas cylinders and the
+# loot-dependent ore chain stay single so mining and reaction hardware do not
+# explode. Shaped (workbench) recipes keep their original grid and are untouched.
+# ---------------------------------------------------------------------------
+# Bulk-scaled bulk consumables only (powders, chunks, wafers, PCBs, droplets,
+# glass, sheets). Assembled parts (boards, dies, components, modules, lenses,
+# masks, chambers, pumps, ingots, upgrades, tools, ...) keep their hand-written
+# amounts so end-game recipes do not chain-scale into hundreds of pieces.
+SCALE_KINDS = {'powder', 'chunk', 'wafer', 'pcb', 'pcb_blank', 'droplet', 'glass', 'sheet'}
+SCALE_EXEMPT_PREFIX = ('raw_', 'crushed_', 'concentrate', 'sulfate', 'crude')
+SCALE_EXEMPT_SUFFIX = ('_cylinder', '_shard', '_alloy')
+
+
+def _scale_amount(tier):
+    return {1: 16, 2: 32, 3: 64}.get(tier, 16)
+
+
+def _scale_consumables(r):
+    if 'key' in r:
+        return  # shaped: keep original grid
+    tier = _recipe_tier(r, _result_id(r))
+    amt = _scale_amount(tier)
+
+    def scale(it):
+        item = it.get('item')
+        if not item or not item.startswith(f'{NS}:'):
+            return it
+        sid = item.split(':', 1)[1]
+        if sid.endswith(SCALE_EXEMPT_SUFFIX) or sid.startswith(SCALE_EXEMPT_PREFIX):
+            return it
+        if ITEMS.get(sid, {}).get('kind') not in SCALE_KINDS:
+            return it
+        repl = dict(it)
+        repl['count'] = amt
+        return repl
+
+    r['ingredients'] = [scale(i) for i in r['ingredients']]
+
+
+for _r in RECIPES.values():
+    _scale_consumables(_r)
+
+
+# ---------------------------------------------------------------------------
 # Validation
 # ---------------------------------------------------------------------------
 VANILLA = {

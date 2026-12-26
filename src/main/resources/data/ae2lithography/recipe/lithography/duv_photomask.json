@@ -11,11 +11,11 @@
     },
     {
       "item": "ae2lithography:photoresist_resin",
-      "count": 1
+      "count": 16
     },
     {
       "item": "ae2lithography:adhesion_promoter",
-      "count": 1
+      "count": 16
     },
     {
       "item": "ae2lithography:quartz_crucible",
@@ -27,7 +27,7 @@
     },
     {
       "item": "ae2lithography:organics",
-      "count": 1
+      "count": 16
     },
     {
       "item": "minecraft:quartz_block",

@@ -7,15 +7,15 @@
   "ingredients": [
     {
       "item": "ae2lithography:double_sided_pcb",
-      "count": 2
+      "count": 32
     },
     {
       "item": "ae2lithography:base_circuit_board",
-      "count": 1
+      "count": 32
     },
     {
       "item": "ae2lithography:copper_powder",
-      "count": 2
+      "count": 32
     },
     {
       "item": "minecraft:netherite_scrap",
@@ -23,7 +23,7 @@
     },
     {
       "item": "ae2lithography:organics",
-      "count": 2
+      "count": 32
     },
     {
       "item": "minecraft:iron_ingot",

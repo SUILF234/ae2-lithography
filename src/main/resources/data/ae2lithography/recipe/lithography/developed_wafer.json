@@ -7,11 +7,11 @@
   "ingredients": [
     {
       "item": "ae2lithography:exposed_wafer",
-      "count": 2
+      "count": 16
     },
     {
       "item": "ae2lithography:quencher_molecule",
-      "count": 1
+      "count": 16
     },
     {
       "item": "ae2lithography:cleanroom_filter",
@@ -19,7 +19,7 @@
     },
     {
       "item": "ae2lithography:organics",
-      "count": 1
+      "count": 16
     },
     {
       "item": "ae2:fluix_dust",
