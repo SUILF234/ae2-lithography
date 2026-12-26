@@ -26,11 +26,13 @@
 
 | Item / 项目 | Count / 数量 |
 |---|---|
-| Items / 物品 | **206** (183 regular + 23 block items, incl. 30 fluid buckets) / 183 常规 + 23 方块物品，含 30 流体桶 |
+| Items / 物品 | **214** regular + **51** block items / 214 常规 + 51 方块物品 |
 | Custom fluids / 自定义流体 | **30** |
-| Recipes / 配方 | **206** (88 lithography · 30 chemical · 88 crafting) / 88 光刻 · 30 化学品合成 · 88 工作台 |
-| Multi-block machines / 多方块机器 | **4** (60 / 60 / 84 / 84 blocks) |
+| Recipes / 配方 | **266** (123 lithography · 30 chemical · 113 crafting) / 123 光刻 · 30 化学品合成 · 113 工作台 |
+| Process benches / 工序工艺站 | **13** single-block / 13 台单方块 |
+| Multi-block machines / 多方块机器 | **4** |
 | AE2 lithography boards / 光刻主板 | **45** (15 families × Mk.I/II/III) / 15 家族 × Mk.I/II/III |
+| Ores / 矿石 **5** · Tools / 工具 **5** · CPU blocks / 合成 CPU 方块 **10** |
 
 Except for base resources (water, ores, AE2 basics), every item and fluid has a crafting recipe. The full list is in `docs/RECIPE_BOOK.md`.
 

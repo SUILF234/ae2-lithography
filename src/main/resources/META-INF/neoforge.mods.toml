@@ -6,7 +6,7 @@ modId="ae2lithography"
 version="${file.jarVersion}"
 displayName="AE2 Lithography"
 logoFile="ae2lithography_logo.png"
-description="A photolithography production line for Applied Energistics 2: 30 custom fluids, 13 single-block process benches, 4 assembleable multiblocks and 45 lithography boards that upgrade AE2 crafting CPUs."
+description="A full photolithography line for Applied Energistics 2: rare ores and a long refining chain, wafers and dies, 15 families of Mk.I-III boards, a standalone crafting CPU, tools and modules, ending in the Crafting Element."
 authors="AE2 Lithography Team"
 
 [[dependencies.ae2lithography]]
