@@ -330,16 +330,16 @@ def chem(fluid_out, time, energy, items, fluids, amount=1000, name=None):
 # Crafting recipes
 # ---------------------------------------------------------------------------
 # Basic resources and early game components (no custom fluids required)
-shapeless('raw_silicon', 'raw_silicon', ['minecraft:sand:2', 'minecraft:cobblestone', 'ae2:certus_quartz_dust:2', 'minecraft:soul_sand', 'minecraft:diamond'], 2)
-shapeless('organics', 'organics', ['#minecraft:leaves', '#minecraft:leaves', 'minecraft:kelp:3', 'minecraft:slime_ball', 'minecraft:nether_wart', 'minecraft:chorus_fruit', 'minecraft:diamond', 'minecraft:diamond_block'], 4)
-shaped('steel_frame', 'steel_frame', 'ISI/CRC/ATA', {'I': {'item': 'minecraft:iron_ingot'}, 'S': {'item': 'minecraft:cobblestone'}, 'C': {'item': 'minecraft:copper_ingot'}, 'R': {'item': 'minecraft:redstone'}, 'A': {'item': 'minecraft:andesite'}, 'T': {'item': 'minecraft:terracotta'}}, 3)
+shapeless('raw_silicon', 'raw_silicon', ['minecraft:sand:2', 'minecraft:cobblestone', 'ae2:certus_quartz_dust:2', 'minecraft:soul_sand', 'minecraft:quartz'], 2)
+shapeless('organics', 'organics', ['#minecraft:leaves', '#minecraft:leaves', 'minecraft:kelp:3', 'minecraft:slime_ball', 'minecraft:nether_wart', 'minecraft:chorus_fruit', 'minecraft:honeycomb', 'minecraft:bone_meal'], 4)
+shaped('steel_frame', 'steel_frame', 'ISI/CRC/ATA', {'I': {'item': 'minecraft:iron_ingot'}, 'S': {'item': 'minecraft:cobblestone'}, 'C': {'item': 'minecraft:copper_ingot'}, 'R': {'item': 'minecraft:redstone'}, 'A': {'item': 'minecraft:andesite'}, 'T': {'item': 'minecraft:iron_ingot'}}, 3)
 shaped('precision_rail', 'precision_rail', 'IGI/ARA/OGO', {'I': {'item': 'minecraft:iron_ingot'}, 'G': {'item': 'minecraft:gold_ingot'}, 'A': {'item': 'minecraft:andesite'}, 'R': {'item': 'minecraft:redstone'}, 'O': {'item': 'minecraft:obsidian'}}, 2)
-shapeless('vibration_isolator', 'vibration_isolator', ['minecraft:iron_ingot', 'minecraft:white_wool:2', 'minecraft:cobbled_deepslate:2', 'minecraft:andesite', 'minecraft:redstone', 'minecraft:slime_ball', 'minecraft:terracotta', 'minecraft:diamond', 'minecraft:diamond_block'], 2)
-shaped('wafer_stage', 'wafer_stage', 'TFT/RPR/TDT', {'T': {'item': 'minecraft:tuff'}, 'F': {'item': 'ae2lithography:steel_frame'}, 'R': {'item': 'ae2lithography:precision_rail'}, 'P': {'item': 'minecraft:piston'}, 'D': {'item': 'minecraft:diamond'}}, 1)
-shaped('mask_stage', 'mask_stage', 'DFD/RCR/DXD', {'D': {'item': 'minecraft:cobbled_deepslate'}, 'F': {'item': 'ae2lithography:steel_frame'}, 'R': {'item': 'ae2lithography:precision_rail'}, 'C': {'item': 'minecraft:comparator'}, 'X': {'item': 'minecraft:diamond_block'}}, 1)
+shapeless('vibration_isolator', 'vibration_isolator', ['minecraft:iron_ingot', 'minecraft:white_wool:2', 'minecraft:cobbled_deepslate:2', 'minecraft:andesite', 'minecraft:redstone', 'minecraft:slime_ball', 'minecraft:obsidian', 'minecraft:iron_nugget'], 2)
+shaped('wafer_stage', 'wafer_stage', 'TFT/RPR/TDT', {'T': {'item': 'minecraft:tuff'}, 'F': {'item': 'ae2lithography:steel_frame'}, 'R': {'item': 'ae2lithography:precision_rail'}, 'P': {'item': 'minecraft:piston'}, 'D': {'item': 'minecraft:quartz'}}, 1)
+shaped('mask_stage', 'mask_stage', 'DFD/RCR/DXD', {'D': {'item': 'minecraft:cobbled_deepslate'}, 'F': {'item': 'ae2lithography:steel_frame'}, 'R': {'item': 'ae2lithography:precision_rail'}, 'C': {'item': 'minecraft:comparator'}, 'X': {'item': 'minecraft:quartz_block'}}, 1)
 shaped('vacuum_chamber', 'vacuum_chamber', 'FGF/DQD/FOF', {'F': {'item': 'ae2lithography:steel_frame'}, 'G': {'item': 'minecraft:glass'}, 'D': {'item': 'minecraft:cobbled_deepslate'}, 'Q': {'item': 'ae2:quartz_glass'}, 'O': {'item': 'minecraft:obsidian'}}, 1)
-shapeless('turbomolecular_pump', 'turbomolecular_pump', ['steel_frame:2', 'minecraft:cobbled_deepslate:2', 'minecraft:iron_ingot', 'minecraft:gold_ingot', 'minecraft:piston', 'minecraft:redstone', 'minecraft:andesite', 'minecraft:terracotta', 'minecraft:diamond_block'], 1)
-shapeless('cryogenic_pump', 'cryogenic_pump', ['turbomolecular_pump', 'minecraft:diamond', 'minecraft:cobbled_deepslate', 'minecraft:netherite_scrap', 'minecraft:tuff', 'minecraft:ice:2', 'steel_frame', 'minecraft:obsidian', 'minecraft:diamond_block'], 1)
+shapeless('turbomolecular_pump', 'turbomolecular_pump', ['steel_frame:2', 'minecraft:cobbled_deepslate:2', 'minecraft:iron_ingot', 'minecraft:gold_ingot', 'minecraft:piston', 'minecraft:redstone', 'minecraft:andesite', 'minecraft:iron_ingot:2'], 1)
+shapeless('cryogenic_pump', 'cryogenic_pump', ['turbomolecular_pump', 'minecraft:diamond', 'minecraft:cobbled_deepslate', 'minecraft:netherite_scrap', 'minecraft:tuff', 'minecraft:ice:2', 'steel_frame', 'minecraft:obsidian'], 1)
 shapeless('mass_flow_controller', 'mass_flow_controller', ['steel_frame', 'minecraft:gold_ingot:2', 'minecraft:comparator', 'minecraft:redstone', 'minecraft:copper_ingot:2', 'minecraft:cobbled_deepslate', 'minecraft:tuff', 'minecraft:quartz', 'minecraft:emerald'], 2)
 shapeless('vacuum_gauge', 'vacuum_gauge', ['minecraft:glass:2', 'minecraft:comparator', 'minecraft:copper_ingot', 'minecraft:redstone', 'steel_frame', 'minecraft:cobbled_deepslate', 'minecraft:amethyst_shard', 'minecraft:emerald', 'minecraft:quartz'], 1)
 shapeless('temperature_controller', 'temperature_controller', ['steel_frame', 'minecraft:comparator', 'minecraft:redstone', 'minecraft:gold_ingot:2', 'ae2:certus_quartz_crystal', 'minecraft:amethyst_shard', 'minecraft:andesite', 'minecraft:magma_cream', 'minecraft:blaze_rod'], 1)
@@ -1008,6 +1008,91 @@ litho('lithography_cpu_memory_mk3', 3, 380, 32000,
        'minecraft:diamond'],
       [('euv_photoresist', 300), ('copper_seed_solution', 400), ('supercritical_co2', 300),
        ('euv_release_agent', 200), ('ultrapure_water', 400)], 1, name='lithography_cpu_memory_mk3_upgrade')
+
+
+# ---------------------------------------------------------------------------
+# Balance retier: the diamond gate follows the production line progression.
+#
+# T1 recipes (raw materials, basic chemicals, gases, early wafers, Mk.I boards)
+# use common materials only: the diamond slot becomes quartz.
+# T2 recipes keep a single diamond but never a diamond block.
+# T3 recipes and the listed high-end optics/dies keep diamond and diamond block.
+# Terracotta is a decorative clay block and is never a machine part: it is
+# replaced with iron everywhere it appears.
+# ---------------------------------------------------------------------------
+
+# Results that may keep a diamond block (top-tier EUV optics, dies and Mk.III parts).
+DB_ALLOWED = {
+    'euv_source_vessel', 'euv_collector_assembly', 'euv_projection_column',
+    'euv_collector_mirror', 'euv_projection_lens', 'euv_mask_blank', 'euv_photomask',
+    'euv_pellicle', 'photonic_die', 'quantum_die', 'accelerator_die',
+    'lithography_cpu_core_mk3', 'lithography_cpu_parallel_mk3', 'lithography_cpu_memory_mk3',
+    'lithography_cpu_core_mk3_upgrade', 'lithography_cpu_parallel_mk3_upgrade',
+    'lithography_cpu_memory_mk3_upgrade',
+}
+for _fam in FAMILIES:
+    DB_ALLOWED.add(f'{_fam}_board_mk3')
+
+# Chemicals that sit on the T2 line (keep a diamond); everything else is T1.
+CHEM_T2 = {
+    'arf_photoresist', 'euv_photoresist', 'electroplating_barrier', 'dielectric_slurry',
+    'immersion_fluid', 'tungsten_slurry', 'euv_release_agent', 'cobalt_powder',
+    'ruthenium_powder', 'titanium_powder', 'tungsten_powder',
+}
+# Crafted parts that sit on the T2 line; everything else is T1.
+CRAFT_T2 = {
+    'cryogenic_pump', 'lens_element', 'polished_lens', 'mirror_coating', 'duv_laser_module',
+    'duv_projection_lens', 'euv_collector_mirror', 'euv_projection_lens', 'euv_tin_source', 'pellicle_frame',
+    'cerium_oxide_powder', 'tin_droplet', 'metallurgical_silicon',
+}
+
+
+def _result_id(r):
+    return (r.get('result', {}).get('id') or '').split(':', 1)[-1]
+
+
+def _recipe_tier(r, rid):
+    if r['type'] == f'{NS}:lithography':
+        return int(r.get('tier', 1))
+    if r['type'] == f'{NS}:chemical_synthesis':
+        return 2 if rid in CHEM_T2 else 1
+    return 2 if rid in CRAFT_T2 else 1
+
+
+def _retier_recipe(r):
+    rid = _result_id(r)
+    tier = _recipe_tier(r, rid)
+    keep_db = rid in DB_ALLOWED
+    keep_diamond = tier >= 2
+
+    def fix(it):
+        item = it.get('item')
+        if item == 'minecraft:terracotta':
+            repl = dict(it)
+            repl['item'] = 'minecraft:iron_ingot'
+            return repl
+        if item == 'minecraft:diamond_block':
+            if keep_db:
+                return it
+            repl = dict(it)
+            repl['item'] = 'minecraft:quartz_block'
+            return repl
+        if item == 'minecraft:diamond':
+            if keep_diamond:
+                return it
+            repl = dict(it)
+            repl['item'] = 'minecraft:quartz'
+            return repl
+        return it
+
+    if 'key' in r:
+        r['key'] = {k: fix(v) for k, v in r['key'].items()}
+    else:
+        r['ingredients'] = [fix(it) for it in r['ingredients']]
+
+
+for _r in RECIPES.values():
+    _retier_recipe(_r)
 
 
 # ---------------------------------------------------------------------------

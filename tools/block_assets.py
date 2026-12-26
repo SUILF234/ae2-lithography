@@ -155,19 +155,20 @@ def flat_panel(pal_key, base='mid', light=0.06, dark=-0.10, inset=False, edge=Tr
         c = tuple(int(top[i] + (bot[i] - top[i]) * t) for i in range(3))
         d.line([(0, y), (31, y)], fill=c + (255,))
     if edge:
-        # outer bevel: dark frame all round, lit top/left, shaded bottom/right
-        d.rectangle([0, 0, 31, 31], outline=shade(pal['dark'], -0.42) + (110,))
-        d.line([(1, 1), (30, 1)], fill=shade(pal['light'], 0.16) + (150,))
-        d.line([(1, 1), (1, 30)], fill=shade(pal['light'], 0.10) + (120,))
+        # outer bevel: lit top/left, shaded bottom/right, no heavy full outline
+        d.line([(0, 0), (31, 0)], fill=shade(pal['light'], 0.16) + (150,))
+        d.line([(0, 0), (0, 31)], fill=shade(pal['light'], 0.10) + (120,))
         d.line([(0, 31), (31, 31)], fill=shade(pal['dark'], -0.38) + (170,))
         d.line([(30, 2), (30, 30)], fill=shade(pal['dark'], -0.30) + (120,))
     if seam:
         d.rectangle([3, 3, 28, 28], outline=shade(pal['dark'], -0.22) + (78,))
         d.line([(4, 4), (27, 4)], fill=shade(pal['light'], 0.10) + (70,))
+    # corner fasteners on machined panels
+    for cx, cy in ((4, 4), (27, 4), (4, 27), (27, 27)):
+        d.rectangle([cx, cy, cx + 1, cy + 1], fill=shade(pal['dark'], -0.30) + (150,))
+        d.point((cx, cy), fill=shade(pal['light'], 0.2) + (180,))
     if lid:
         d.rectangle([6, 6, 25, 25], outline=shade(pal['dark'], -0.18) + (60,))
-        for (cx, cy) in ((4, 4), (27, 4), (4, 27), (27, 27)):
-            d.rectangle([cx, cy, cx + 1, cy + 1], fill=shade(pal['dark'], -0.30) + (120,))
     if inset:
         d.rectangle([2, 2, 29, 29], outline=shade(pal['dark'], -0.28) + (110,))
         d.line([(2, 2), (29, 2)], fill=shade(pal['dark'], -0.42) + (90,))
@@ -175,18 +176,24 @@ def flat_panel(pal_key, base='mid', light=0.06, dark=-0.10, inset=False, edge=Tr
 
 
 def machine_side(pal_key, accent_key):
-    """Cabinet wall: white plate, service seam, three vent slots, one accent hairline."""
+    """Cabinet wall: white plate, service seam, recessed vent bank, one accent hairline."""
     pal = PALETTES[pal_key]
     acc = PALETTES[accent_key]
-    img = flat_panel(pal_key, seam=True).convert('RGB')
+    img = pure_panel(251).convert('RGB')
     d = ImageDraw.Draw(img, 'RGBA')
+    # service seam across the lower third
     d.line([(3, 20), (28, 20)], fill=shade(pal['dark'], -0.30) + (120,))
     d.line([(3, 21), (28, 21)], fill=shade(pal['light'], 0.12) + (90,))
+    # recessed vent bank: framed, three louvres with top highlight
+    d.rectangle([17, 7, 28, 19], outline=shade(pal['dark'], -0.22) + (90,))
     for y in (9, 13, 17):
-        d.rectangle([18, y, 27, y + 1], fill=shade(pal['dark'], -0.52) + (150,))
+        d.rectangle([18, y, 27, y + 1], fill=shade(pal['dark'], -0.55) + (165,))
         d.line([(18, y + 2), (27, y + 2)], fill=shade(pal['light'], 0.10) + (60,))
+    # cabinet fasteners beside the vent bank
+    _rivet(d, 5, 9)
+    _rivet(d, 5, 16)
+    # accent hairline near the bottom
     d.line([(4, 25), (27, 25)], fill=acc['glow'] + (165,))
-    # cyan angle marks in two corners only, so a wall of machines stays readable
     for cx, cy, sx, sy in ((3, 3, 1, 1), (28, 28, -1, -1)):
         d.line([(cx, cy), (cx + sx * 5, cy)], fill=ICON_CYAN_DIM + (200,))
         d.line([(cx, cy), (cx, cy + sy * 5)], fill=ICON_CYAN_DIM + (200,))
@@ -195,13 +202,18 @@ def machine_side(pal_key, accent_key):
 
 
 def machine_top(pal_key, accent_key):
-    """Cabinet lid: bright plate, lid frame, and the icon's projection-lens ring."""
+    """Cabinet lid: bright plate, lid seam, and a concentric projection-lens ring."""
     pal = PALETTES[pal_key]
     acc = PALETTES[accent_key]
-    img = flat_panel(pal_key, light=0.15, seam=True, lid=True).convert('RGB')
+    img = pure_panel(255, plate=True).convert('RGB')
     d = ImageDraw.Draw(img, 'RGBA')
-    d.ellipse([7, 10, 24, 22], outline=ICON_CYAN + (230,), width=2)
-    d.ellipse([13, 14, 18, 18], fill=ICON_CYAN + (240,))
+    # lid seam inset 6px
+    d.rectangle([6, 6, 25, 25], outline=shade(pal['dark'], -0.18) + (60,))
+    # concentric lens: outer bezel, accent ring, dark lens with a lit glint
+    d.ellipse([7, 9, 24, 23], outline=shade(pal['dark'], -0.25) + (220,), width=2)
+    d.ellipse([10, 12, 21, 20], outline=acc['glow'] + (230,), width=2)
+    d.ellipse([13, 14, 18, 18], fill=shade(pal['dark'], -0.35) + (255,))
+    d.point((15, 15), fill=acc['glow'] + (240,))
     d.line([(3, 16), (5, 16)], fill=ICON_CYAN_DIM + (190,))
     d.line([(26, 16), (28, 16)], fill=ICON_CYAN_DIM + (190,))
     d.line([(6, 6), (25, 6)], fill=acc['glow'] + (70,))
@@ -243,12 +255,21 @@ def flat_cavity():
 
 
 def flat_face(pal_key):
+    """Port socket: recessed well, accent locating ring, one connector slot."""
     pal = PALETTES[pal_key]
-    img = flat_panel(pal_key, light=0.05, dark=-0.12).convert('RGB')
+    img = pure_panel(250).convert('RGB')
     d = ImageDraw.Draw(img, 'RGBA')
-    d.rectangle([6, 6, 25, 25], outline=shade(pal['dark'], -0.3) + (170,))
-    d.rectangle([8, 8, 23, 23], fill=shade(pal['dark'], 0.05) + (200,))
-    d.rectangle([10, 10, 21, 21], outline=shade(pal['glow'], -0.1) + (140,))
+    # outer bezel, recessed well
+    d.rectangle([5, 5, 26, 26], fill=shade(pal['dark'], -0.08) + (255,))
+    d.rectangle([7, 7, 24, 24], fill=shade(pal['dark'], -0.45) + (255,))
+    # accent locating ring
+    d.rectangle([10, 10, 21, 21], outline=pal['glow'] + (180,))
+    # connector slot
+    d.rectangle([12, 14, 19, 17], fill=pal['glow'] + (220,))
+    d.rectangle([13, 15, 18, 16], fill=shade(pal['dark'], -0.2) + (255,))
+    # bezel screws
+    for cx, cy in ((7, 7), (24, 7), (7, 24), (24, 24)):
+        _rivet(d, cx, cy, tone=120, alpha=200)
     return img.convert('RGBA')
 
 
@@ -257,39 +278,74 @@ ICON_CYAN_DIM = (34, 150, 168)
 ICON_NAVY = (13, 20, 29)
 
 
-def pure_panel(value=252, plate=False, edge=30):
-    """Hull plate: flat white slab with a faint edge and cyan angle marks.
+def _rivet(d, x, y, tone=176, alpha=210):
+    """One machined fastener: 2x2 dark head with a single lit pixel, on a 32px tile."""
+    d.rectangle([x, y, x + 1, y + 1], fill=(tone, tone + 6, tone + 12, alpha))
+    d.point((x, y), fill=(236, 240, 245, min(235, alpha + 20)))
 
-    A hard bevel or inset frame per tile turned a wall of casings into a grid of picture
-    frames, so the plate stays flat: only a faint brushed sheen plus two cyan angle marks
-    per tile, which line up into a quiet technical rhythm instead of a border.
+
+def pure_panel(value=252, plate=False, edge=30):
+    """Hull plate: matte white slab with a soft bevel, inset seam, corner rivets.
+
+    The wall stays one continuous surface: no hard full outline per tile (that
+    turned a wall of casings into a grid of picture frames). Depth comes from a
+    faint brushed sheen, a recessed seam line and four small corner fasteners.
     """
-    img = opaque(color=(value, value, min(255, value + 3)))
+    top = min(255, value + 3)
+    mid = value
+    bot = max(218, value - 16)
+    img = opaque(color=(mid, mid, min(255, mid + 3)))
     d = ImageDraw.Draw(img, 'RGBA')
-    for y in (11, 12, 19, 20):
-        d.line([(0, y), (31, y)], fill=(206, 212, 220, 14))
-    d.rectangle([0, 0, 31, 31], outline=(212, 218, 225, max(24, min(edge, 34))))
+    # vertical gradient: bright top, calm bottom
+    for y in range(32):
+        t = y / 31.0
+        c = top + (bot - top) * t
+        d.line([(0, y), (31, y)], fill=(int(c), int(c), min(255, int(c) + 3), 255))
+    # faint brushed horizontal sheen
+    for y in (7, 15, 23):
+        d.line([(0, y), (31, y)], fill=(255, 255, 255, 10))
+        d.line([(0, y + 1), (31, y + 1)], fill=(190, 198, 208, 8))
+    # soft continuous bevel: lit top/left, shaded bottom/right, no rectangle outline
+    d.line([(0, 0), (31, 0)], fill=(255, 255, 255, 110))
+    d.line([(0, 0), (0, 31)], fill=(255, 255, 255, 80))
+    d.line([(0, 31), (31, 31)], fill=(176, 184, 194, 80))
+    d.line([(31, 0), (31, 31)], fill=(176, 184, 194, 55))
+    # recessed seam, inset 4px
+    seam = (188, 196, 206, max(34, min(edge, 58)))
+    d.rectangle([4, 4, 27, 27], outline=seam)
+    d.line([(5, 5), (26, 5)], fill=(255, 255, 255, 70))
+    d.line([(5, 5), (5, 26)], fill=(255, 255, 255, 50))
+    # corner rivets
+    for cx, cy in ((3, 3), (28, 3), (3, 28), (28, 28)):
+        _rivet(d, cx, cy)
+    # quiet technical ticks: two opposite corners on plain plates, four on lid plates
     if plate:
-        for cx, cy, sx, sy in ((2, 2, 1, 1), (29, 2, -1, 1), (2, 29, 1, -1), (29, 29, -1, -1)):
-            d.line([(cx, cy), (cx + sx * 5, cy)], fill=ICON_CYAN_DIM + (120,))
-            d.line([(cx, cy), (cx, cy + sy * 5)], fill=ICON_CYAN_DIM + (120,))
+        corners = ((2, 2, 1, 1), (29, 2, -1, 1), (2, 29, 1, -1), (29, 29, -1, -1))
     else:
-        for cx, cy, sx, sy in ((2, 2, 1, 1), (29, 29, -1, -1)):
-            d.line([(cx, cy), (cx + sx * 4, cy)], fill=ICON_CYAN_DIM + (165,))
-            d.line([(cx, cy), (cx, cy + sy * 4)], fill=ICON_CYAN_DIM + (165,))
+        corners = ((2, 2, 1, 1), (29, 29, -1, -1))
+    for cx, cy, sx, sy in corners:
+        d.line([(cx, cy), (cx + sx * 5, cy)], fill=ICON_CYAN_DIM + (120,))
+        d.line([(cx, cy), (cx, cy + sy * 5)], fill=ICON_CYAN_DIM + (120,))
+        d.point((cx, cy), fill=ICON_CYAN + (150,))
     return img.convert('RGBA')
 
 
 def flat_viewport(pal_key='glass', alpha=38):
-    """Observation window built like the icon: navy mullions, cyan panes, no gaps in the hull."""
+    """Observation window: navy mullions over a softly tinted glass, two panes per side."""
     base = Image.new('RGBA', (32, 32), (16, 26, 37, 170))
 
     def panes(d):
+        # glass gradient: lighter at the top, deeper at the bottom
+        for y in range(32):
+            t = y / 31.0
+            c = (int(70 + 30 * t), int(160 + 30 * t), int(178 + 30 * t))
+            d.line([(0, y), (31, y)], fill=(c[0], c[1], c[2], 120))
         for x0, y0, x1, y1 in ((2, 2, 14, 14), (17, 2, 29, 14),
                                (2, 17, 14, 29), (17, 17, 29, 29)):
-            d.rectangle([x0, y0, x1, y1], fill=(88, 198, 216, 150))
+            d.rectangle([x0, y0, x1, y1], fill=(96, 208, 224, 120))
+        # diagonal glints across the panes
         for off in (3, 11):
-            d.line([(3 + off, 29), (29, 3 + off)], fill=(255, 255, 255, 26))
+            d.line([(3 + off, 29), (29, 3 + off)], fill=(255, 255, 255, 30))
         for x0, x1 in ((2, 14), (17, 29)):
             d.line([(x0, 2), (x1, 2)], fill=(104, 228, 244, 120))
             d.line([(x0, 17), (x1, 17)], fill=(104, 228, 244, 90))
@@ -303,6 +359,9 @@ def flat_viewport(pal_key='glass', alpha=38):
         d.rectangle([30, 0, 31, 31], fill=ICON_NAVY + (255,))
         d.rectangle([15, 0, 16, 31], fill=ICON_NAVY + (255,))
         d.rectangle([0, 15, 31, 16], fill=ICON_NAVY + (255,))
+        # frame fasteners
+        for cx, cy in ((2, 2), (29, 2), (2, 29), (29, 29)):
+            d.point((cx, cy), fill=(150, 190, 205, 220))
 
     return overlay(img, frame)
 
@@ -475,14 +534,17 @@ def controller_display(pal_key, accent_key):
     acc = PALETTES[accent_key]
     img = opaque(color=(15, 23, 33))
     d = ImageDraw.Draw(img, 'RGBA')
+    # faint scan-lines
     for y in (7, 11, 15, 19, 23):
         d.line([(4, y), (27, y)], fill=acc['glow'] + (46,))
-    d.line([(4, 9), (13, 9)], fill=acc['glow'] + (205,))
-    d.line([(4, 13), (21, 13)], fill=acc['glow'] + (165,))
-    d.line([(4, 17), (17, 17)], fill=acc['glow'] + (130,))
-    d.line([(4, 21), (23, 21)], fill=acc['glow'] + (95,))
+    # read-out rows, header bar on top
+    d.rectangle([4, 5, 27, 6], fill=acc['glow'] + (205,))
+    for y, w in ((9, 19), (13, 23), (17, 17), (21, 21)):
+        d.rectangle([4, y, 4 + w, y + 1], fill=acc['glow'] + (165,))
+    # bezel edge and a soft top glint
     d.rectangle([0, 0, 31, 31], outline=(9, 14, 21, 255))
     d.line([(1, 1), (30, 1)], fill=(96, 224, 242, 60))
+    d.line([(1, 1), (1, 30)], fill=(96, 224, 242, 40))
     return img.convert('RGBA')
 
 
@@ -492,22 +554,27 @@ def station_screen(pal_key, accent_key, lit=False):
     acc = PALETTES[accent_key]
     img = pure_panel(250).convert('RGB')
     d = ImageDraw.Draw(img, 'RGBA')
-    # bezel
+    # bezel: light frame around the recessed dark screen
     d.rectangle([4, 4, 27, 27], fill=shade(pal['dark'], -0.05) + (255,))
     d.rectangle([5, 5, 26, 26], fill=(18, 22, 28, 255) if not lit else shade(acc['mid'], -0.2) + (255,))
+    # bezel corner screws
+    for cx, cy in ((6, 6), (25, 6), (6, 25), (25, 25)):
+        _rivet(d, cx, cy, tone=120, alpha=200)
     if lit:
-        # live read-out: accent bars and a sweeping trace
-        for i, y in enumerate((9, 13, 17, 21)):
-            width = (26 - 9) if i < 3 else (26 - 15)
-            d.rectangle([9, y, 9 + width, y + 1], fill=shade(acc['glow'], 0.15 if i % 2 else -0.15) + (230,))
-        d.line([(9, 23), (14, 21), (19, 22), (24, 18)], fill=acc['glow'] + (255,))
-        d.rectangle([9, 6, 24, 7], fill=acc['glow'] + (200,))
+        # live read-out: header bar, stacked accent lines, sweeping trace
+        d.rectangle([8, 7, 23, 8], fill=acc['glow'] + (200,))
+        for i, y in enumerate((11, 15, 19)):
+            width = 16 - i * 3
+            d.rectangle([8, y, 8 + width, y + 1], fill=shade(acc['glow'], 0.15 if i % 2 else -0.15) + (230,))
+        d.line([(8, 23), (13, 21), (18, 22), (23, 18)], fill=acc['glow'] + (255,))
+        d.rectangle([24, 7, 25, 8], fill=acc['glow'] + (255,))
     else:
-        d.line([(9, 22), (14, 19), (19, 21), (24, 17)], fill=shade(acc['dark'], 0.1) + (150,))
-        for y in (9, 13, 17):
-            d.line([(9, y), (24, y)], fill=shade(acc['dark'], 0.05) + (120,))
-    # status lamp
-    d.rectangle([25, 6, 26, 7], fill=acc['glow'] + (255,) if lit else shade(acc['dark'], 0.1) + (255,))
+        d.line([(8, 22), (13, 19), (18, 21), (23, 17)], fill=shade(acc['dark'], 0.1) + (150,))
+        for y in (11, 15, 19):
+            d.line([(8, y), (23, y)], fill=shade(acc['dark'], 0.05) + (120,))
+        d.rectangle([24, 7, 25, 8], fill=shade(acc['dark'], 0.1) + (255,))
+    # accent strip under the screen
+    d.line([(6, 29), (25, 29)], fill=acc['glow'] + (150,))
     return img.convert('RGBA')
 
 

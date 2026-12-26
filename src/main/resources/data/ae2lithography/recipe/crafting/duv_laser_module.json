@@ -23,7 +23,7 @@
       "item": "minecraft:quartz_block"
     },
     "D": {
-      "item": "minecraft:diamond_block"
+      "item": "minecraft:quartz_block"
     },
     "R": {
       "item": "ae2lithography:rf_generator"

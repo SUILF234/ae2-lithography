@@ -27,15 +27,11 @@
       "count": 1
     },
     {
-      "item": "minecraft:terracotta",
+      "item": "minecraft:obsidian",
       "count": 1
     },
     {
-      "item": "minecraft:diamond",
-      "count": 1
-    },
-    {
-      "item": "minecraft:diamond_block",
+      "item": "minecraft:iron_nugget",
       "count": 1
     }
   ],
