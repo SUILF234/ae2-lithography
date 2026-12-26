@@ -558,8 +558,34 @@ def recolor_icon(base, color, accent):
     return out
 
 
+def item_texture_certus(d):
+    """Dropped raw mineral icon: the AE2 certus quartz crystal cluster silhouette, recolored
+    along a dark->crystal->highlight ramp in the mineral's own colour; transparent kept."""
+    src = Image.open(CERTUS_TPL).convert('RGBA')
+    out = new_img()
+    spx, opx = src.load(), out.load()
+    cry = rgba(d['color'])[:3]
+    hi = rgba(d['accent'])[:3]
+    dark = _tint(cry, -0.55)
+    spots = [(x, y) for y in range(16) for x in range(16) if spx[x, y][3] > 20]
+    ls = [sum(spx[x, y][:3]) / 3 for x, y in spots]
+    lo, hiL = (min(ls), max(ls)) if ls else (0, 1)
+    for x, y in spots:
+        r, g, b = spx[x, y][:3]
+        L = (r + g + b) / 3
+        t = (L - lo) / (hiL - lo) if hiL > lo else 0.5
+        if t < 0.5:
+            c = _lerp(dark, cry, t / 0.5)
+        else:
+            c = _lerp(cry, hi, (t - 0.5) / 0.5)
+        opx[x, y] = (c[0], c[1], c[2], 255)
+    return out
+
+
 def item_texture_ae2(d):
     kind = d['kind']
+    if d.get('special') == 'ore_drop':
+        return item_texture_certus(d)
     if kind == 'bucket':
         img = new_img()
         draw_bucket(img, '#c2ccd6', '#f3f8fc', sum(ord(c) for c in d['id']), FLUIDS[d['fluid']]['color'])
@@ -761,14 +787,15 @@ GUI_LANG = [
     ('gui.ae2lithography.config.eject.hint', '开启后每 20 刻把产物推入相邻容器/储罐', 'Pushes products into neighbours every 20 ticks'),
 ]
 
-# Ore block: a clean vanilla base (stone / deepslate / netherrack / end stone) with the
-# AE2 certus quartz crystal cluster silhouette overlaid; crystal colour follows each ore.
+# Ore block: clean dimension base (stone / deepslate / netherrack / end stone) with the
+# spot layout borrowed from a vanilla ore template; only the spot pixels are recolored to
+# the crystal ramp. The certus crystal cluster is used only for the dropped raw item icon.
 ORE_DEFS = {
-    'lithonite_ore': dict(base='stone', crystal='#8a6cf0', hi='#e6dcff', seed=11),
-    'deepslate_lithonite_ore': dict(base='deepslate', crystal='#8a6cf0', hi='#e6dcff', seed=23),
-    'nether_lithonite_ore': dict(base='netherrack', crystal='#f07a3c', hi='#ffd8a8', seed=37),
-    'abyssal_lithonite_ore': dict(base='deepslate', crystal='#3fd0e0', hi='#d6f6ff', seed=41),
-    'ender_lithonite_ore': dict(base='end_stone', crystal='#b07ce8', hi='#f0e6ff', seed=53),
+    'lithonite_ore': dict(base='stone', spot='iron_ore', crystal='#8a6cf0', hi='#e6dcff', seed=11),
+    'deepslate_lithonite_ore': dict(base='deepslate', spot='deepslate_diamond_ore', crystal='#8a6cf0', hi='#e6dcff', seed=23),
+    'nether_lithonite_ore': dict(base='netherrack', spot='iron_ore', crystal='#f07a3c', hi='#ffd8a8', seed=37),
+    'abyssal_lithonite_ore': dict(base='deepslate', spot='deepslate_diamond_ore', crystal='#3fd0e0', hi='#d6f6ff', seed=41),
+    'ender_lithonite_ore': dict(base='end_stone', spot='diamond_ore', crystal='#b07ce8', hi='#f0e6ff', seed=53),
 }
 
 ORE_TPL_DIR = Path(__file__).resolve().parent / 'ore_templates'
@@ -789,20 +816,21 @@ def _lerp(a, b, t):
 
 
 def draw_ore(odef):
-    """Clean vanilla base block, with the AE2 certus quartz crystal cluster silhouette
-    overlaid. The crystal's own luminance drives a dark->crystal->highlight ramp in the
-    ore's own colour; base-block pixels are left untouched."""
+    """Clean dimension base block, with the spot layout borrowed from a vanilla ore template.
+    Base pixels are kept byte-for-byte; only spot pixels are recolored along a
+    dark->crystal->highlight ramp using the spot template's own luminance."""
     im = Image.open(ORE_TPL_DIR / f"{odef['base']}.png").convert('RGB')
-    cry = Image.open(CERTUS_TPL).convert('RGBA')
-    cpx, px = cry.load(), im.load()
+    spot = Image.open(ORE_TPL_DIR / f"{odef['spot']}.png").convert('RGB')
+    spx, px = spot.load(), im.load()
     cry_rgb = rgba(odef['crystal'])[:3]
     hi_rgb = rgba(odef['hi'])[:3]
     dark_rgb = _tint(cry_rgb, -0.55)
-    spots = [(x, y) for y in range(16) for x in range(16) if cpx[x, y][3] > 20]
-    ls = [sum(cpx[x, y][:3]) / 3 for x, y in spots]
+    spots = [(x, y) for y in range(16) for x in range(16)
+             if max(*spx[x, y]) - min(*spx[x, y]) > 14]
+    ls = [sum(spx[x, y][:3]) / 3 for x, y in spots]
     lo, hiL = (min(ls), max(ls)) if ls else (0, 1)
     for x, y in spots:
-        r, g, b = cpx[x, y][:3]
+        r, g, b = spx[x, y]
         L = (r + g + b) / 3
         t = (L - lo) / (hiL - lo) if hiL > lo else 0.5
         if t < 0.5:
