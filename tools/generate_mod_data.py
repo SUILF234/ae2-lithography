@@ -905,28 +905,39 @@ def generate_assets():
     for bid in block_ids:
         if bid in ORE_DROP:
             raw = ORE_DROP[bid]
+            silk_entry = {
+                'type': 'minecraft:item',
+                'conditions': [{
+                    'condition': 'minecraft:match_tool',
+                    'predicate': {
+                        'predicates': {
+                            'minecraft:enchantments': [
+                                {'enchantments': 'minecraft:silk_touch', 'levels': {'min': 1}}
+                            ]
+                        }
+                    }
+                }],
+                'name': f'{NS}:{bid}'
+            }
+            normal_entry = {
+                'type': 'minecraft:item',
+                'functions': [
+                    {'function': 'minecraft:apply_bonus', 'enchantment': 'minecraft:fortune',
+                     'formula': 'minecraft:ore_drops'},
+                    {'function': 'minecraft:explosion_decay'}
+                ],
+                'name': f'{NS}:{raw}'
+            }
             write_json(DATA / 'loot_table/blocks' / f'{bid}.json', {
                 'type': 'minecraft:block',
-                'pools': [
-                    {
-                        'rolls': 1,
-                        'entries': [{'type': 'minecraft:item', 'name': f'{NS}:{raw}',
-                            'functions': [
-                                {'function': 'minecraft:apply_bonus', 'enchantment': 'minecraft:fortune',
-                                 'formula': 'minecraft:ore_drops'},
-                                {'function': 'minecraft:explosion_decay'}]}],
-                        'conditions': [{'condition': 'minecraft:match_tool',
-                            'predicate': {'predicates': {'minecraft:enchantment': {
-                                'minecraft:silk_touch': {'levels': 0}}}}}]
-                    },
-                    {
-                        'rolls': 1,
-                        'entries': [{'type': 'minecraft:item', 'name': f'{NS}:{bid}'}],
-                        'conditions': [{'condition': 'minecraft:match_tool',
-                            'predicate': {'predicates': {'minecraft:enchantment': {
-                                'minecraft:silk_touch': {'levels': 1}}}}}]
-                    }
-                ]
+                'pools': [{
+                    'bonus_rolls': 0.0,
+                    'rolls': 1.0,
+                    'entries': [{
+                        'type': 'minecraft:alternatives',
+                        'children': [silk_entry, normal_entry]
+                    }]
+                }]
             })
             continue
         write_json(DATA / 'loot_table/blocks' / f'{bid}.json', {
