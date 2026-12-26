@@ -7,7 +7,7 @@
       "count": 1
     },
     {
-      "item": "ae2:certus_quartz_dust",
+      "item": "minecraft:clay_ball",
       "count": 2
     },
     {
@@ -27,11 +27,11 @@
       "count": 1
     },
     {
-      "item": "ae2:certus_quartz_dust",
+      "item": "minecraft:quartz",
       "count": 1
     },
     {
-      "item": "ae2:quartz_glass",
+      "item": "minecraft:quartz_block",
       "count": 1
     }
   ],

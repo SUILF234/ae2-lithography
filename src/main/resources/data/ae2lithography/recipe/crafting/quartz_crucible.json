@@ -11,7 +11,7 @@
       "item": "ae2lithography:fused_silica_glass"
     },
     "O": {
-      "item": "ae2:quartz_glass"
+      "item": "minecraft:obsidian"
     },
     "N": {
       "item": "ae2:fluix_dust"
@@ -20,7 +20,7 @@
       "item": "ae2:quartz_glass"
     },
     "D": {
-      "item": "ae2:quartz_glass"
+      "item": "minecraft:quartz_block"
     }
   },
   "result": {

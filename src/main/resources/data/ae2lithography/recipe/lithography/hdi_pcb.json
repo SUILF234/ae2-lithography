@@ -22,7 +22,7 @@
       "count": 1
     },
     {
-      "item": "ae2:certus_quartz_dust",
+      "item": "minecraft:amethyst_shard",
       "count": 1
     },
     {
@@ -30,7 +30,7 @@
       "count": 1
     },
     {
-      "item": "ae2:certus_quartz_crystal",
+      "item": "minecraft:quartz_block",
       "count": 1
     },
     {
@@ -42,7 +42,7 @@
       "count": 1
     },
     {
-      "item": "ae2:quartz_glass",
+      "item": "minecraft:quartz_block",
       "count": 1
     }
   ],

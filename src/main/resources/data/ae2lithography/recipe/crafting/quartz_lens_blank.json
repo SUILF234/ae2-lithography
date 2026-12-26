@@ -11,13 +11,13 @@
       "item": "ae2lithography:fused_silica_glass"
     },
     "A": {
-      "item": "ae2:certus_quartz_dust"
+      "item": "minecraft:amethyst_shard"
     },
     "Q": {
-      "item": "ae2:certus_quartz_crystal"
+      "item": "minecraft:quartz_block"
     },
     "D": {
-      "item": "ae2:quartz_glass"
+      "item": "minecraft:quartz_block"
     }
   },
   "result": {

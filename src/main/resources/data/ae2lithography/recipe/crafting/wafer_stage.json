@@ -17,10 +17,10 @@
       "item": "ae2lithography:precision_rail"
     },
     "P": {
-      "item": "ae2:certus_quartz_crystal"
+      "item": "minecraft:piston"
     },
     "D": {
-      "item": "ae2:certus_quartz_dust"
+      "item": "minecraft:quartz"
     }
   },
   "result": {
