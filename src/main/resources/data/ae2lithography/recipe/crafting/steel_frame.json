@@ -11,7 +11,7 @@
       "item": "minecraft:iron_ingot"
     },
     "S": {
-      "item": "minecraft:cobblestone"
+      "item": "ae2:certus_quartz_dust"
     },
     "C": {
       "item": "minecraft:copper_ingot"
@@ -20,7 +20,7 @@
       "item": "minecraft:redstone"
     },
     "A": {
-      "item": "minecraft:andesite"
+      "item": "ae2:fluix_dust"
     },
     "T": {
       "item": "minecraft:iron_ingot"

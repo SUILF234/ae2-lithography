@@ -1090,6 +1090,12 @@ VANILLA_TO_AE2 = {
     'minecraft:soul_sand': 'ae2:certus_quartz_dust',
     'minecraft:end_stone': 'ae2:quartz_glass',
     'minecraft:crying_obsidian': 'ae2:quartz_glass',
+    # The four vanilla "waste rocks" are pure filler and do not fit the AE2
+    # silicon/cleanroom theme: they are replaced with AE2 crystal / dust / glass.
+    'minecraft:cobblestone': 'ae2:certus_quartz_dust',
+    'minecraft:andesite': 'ae2:fluix_dust',
+    'minecraft:cobbled_deepslate': 'ae2:quartz_glass',
+    'minecraft:tuff': 'ae2:certus_quartz_crystal',
 }
 
 
