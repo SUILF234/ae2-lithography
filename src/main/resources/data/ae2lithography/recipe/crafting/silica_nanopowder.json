@@ -1,0 +1,38 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "ingredients": [
+    {
+      "item": "minecraft:sand",
+      "count": 3
+    },
+    {
+      "item": "ae2:certus_quartz_dust",
+      "count": 2
+    },
+    {
+      "item": "minecraft:tuff",
+      "count": 1
+    },
+    {
+      "item": "minecraft:quartz",
+      "count": 1
+    },
+    {
+      "item": "minecraft:soul_sand",
+      "count": 1
+    },
+    {
+      "item": "minecraft:diamond",
+      "count": 1
+    },
+    {
+      "item": "minecraft:diamond_block",
+      "count": 1
+    }
+  ],
+  "result": {
+    "id": "ae2lithography:silica_nanopowder",
+    "count": 4
+  }
+}

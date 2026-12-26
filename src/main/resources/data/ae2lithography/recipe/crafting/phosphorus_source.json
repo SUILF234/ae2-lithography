@@ -1,0 +1,42 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "ingredients": [
+    {
+      "item": "minecraft:bone_meal",
+      "count": 2
+    },
+    {
+      "item": "minecraft:redstone",
+      "count": 1
+    },
+    {
+      "item": "ae2:certus_quartz_dust",
+      "count": 2
+    },
+    {
+      "item": "minecraft:cobbled_deepslate",
+      "count": 1
+    },
+    {
+      "item": "minecraft:magma_cream",
+      "count": 1
+    },
+    {
+      "item": "minecraft:blaze_rod",
+      "count": 1
+    },
+    {
+      "item": "minecraft:diamond",
+      "count": 1
+    },
+    {
+      "item": "minecraft:diamond_block",
+      "count": 1
+    }
+  ],
+  "result": {
+    "id": "ae2lithography:phosphorus_source",
+    "count": 4
+  }
+}

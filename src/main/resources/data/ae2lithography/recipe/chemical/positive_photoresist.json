@@ -1,0 +1,46 @@
+{
+  "type": "ae2lithography:chemical_synthesis",
+  "tier": 1,
+  "processing_time": 80,
+  "energy": 2200,
+  "ingredients": [
+    {
+      "item": "ae2lithography:photoresist_resin",
+      "count": 2
+    },
+    {
+      "item": "ae2lithography:sensitizer_dye",
+      "count": 1
+    },
+    {
+      "item": "ae2lithography:adhesion_promoter",
+      "count": 1
+    },
+    {
+      "item": "ae2lithography:organics",
+      "count": 2
+    },
+    {
+      "item": "minecraft:slime_ball",
+      "count": 1
+    },
+    {
+      "item": "minecraft:nether_wart",
+      "count": 1
+    },
+    {
+      "item": "minecraft:diamond",
+      "count": 1
+    }
+  ],
+  "fluids": [
+    {
+      "fluid": "ae2lithography:ultrapure_water",
+      "amount": 500
+    }
+  ],
+  "result": {
+    "fluid": "ae2lithography:positive_photoresist",
+    "amount": 1000
+  }
+}

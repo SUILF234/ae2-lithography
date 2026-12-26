@@ -1,0 +1,42 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "ingredients": [
+    {
+      "item": "minecraft:sand",
+      "count": 4
+    },
+    {
+      "item": "ae2:certus_quartz_dust",
+      "count": 2
+    },
+    {
+      "item": "ae2lithography:fused_silica_glass",
+      "count": 1
+    },
+    {
+      "item": "minecraft:amethyst_shard",
+      "count": 1
+    },
+    {
+      "item": "minecraft:quartz_block",
+      "count": 1
+    },
+    {
+      "item": "minecraft:quartz",
+      "count": 1
+    },
+    {
+      "item": "minecraft:diamond",
+      "count": 1
+    },
+    {
+      "item": "minecraft:diamond_block",
+      "count": 1
+    }
+  ],
+  "result": {
+    "id": "ae2lithography:ultrapure_quartz_sand",
+    "count": 4
+  }
+}

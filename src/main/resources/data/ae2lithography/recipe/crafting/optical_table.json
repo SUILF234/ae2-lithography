@@ -1,0 +1,30 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "FTF",
+    "GSG",
+    "FOF"
+  ],
+  "key": {
+    "F": {
+      "item": "ae2lithography:steel_frame"
+    },
+    "T": {
+      "item": "minecraft:tuff"
+    },
+    "G": {
+      "item": "ae2lithography:fused_silica_glass"
+    },
+    "S": {
+      "item": "ae2lithography:vibration_isolator"
+    },
+    "O": {
+      "item": "minecraft:obsidian"
+    }
+  },
+  "result": {
+    "id": "ae2lithography:optical_table",
+    "count": 2
+  }
+}

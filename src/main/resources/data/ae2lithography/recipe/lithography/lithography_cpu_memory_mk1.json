@@ -1,0 +1,51 @@
+{
+  "type": "ae2lithography:lithography",
+  "station": "assembly_bench",
+  "tier": 2,
+  "processing_time": 220,
+  "energy": 13000,
+  "ingredients": [
+    {
+      "item": "ae2lithography:base_circuit_board",
+      "count": 1
+    },
+    {
+      "item": "ae2lithography:memory_die",
+      "count": 2
+    },
+    {
+      "item": "ae2lithography:hdi_pcb",
+      "count": 1
+    },
+    {
+      "item": "ae2:cell_component_4k",
+      "count": 1
+    },
+    {
+      "item": "minecraft:diamond",
+      "count": 1
+    }
+  ],
+  "fluids": [
+    {
+      "fluid": "ae2lithography:arf_photoresist",
+      "amount": 400
+    },
+    {
+      "fluid": "ae2lithography:developer",
+      "amount": 300
+    },
+    {
+      "fluid": "ae2lithography:ultrapure_water",
+      "amount": 500
+    },
+    {
+      "fluid": "ae2lithography:cleaning_solution",
+      "amount": 300
+    }
+  ],
+  "result": {
+    "item": "ae2lithography:lithography_cpu_memory_mk1",
+    "count": 1
+  }
+}

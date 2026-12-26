@@ -1,0 +1,46 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "ingredients": [
+    {
+      "item": "minecraft:iron_ingot",
+      "count": 2
+    },
+    {
+      "item": "minecraft:white_wool",
+      "count": 2
+    },
+    {
+      "item": "minecraft:charcoal",
+      "count": 1
+    },
+    {
+      "item": "minecraft:string",
+      "count": 2
+    },
+    {
+      "item": "minecraft:cobbled_deepslate",
+      "count": 1
+    },
+    {
+      "item": "minecraft:tuff",
+      "count": 1
+    },
+    {
+      "item": "minecraft:andesite",
+      "count": 1
+    },
+    {
+      "item": "minecraft:sea_lantern",
+      "count": 1
+    },
+    {
+      "item": "minecraft:prismarine_crystals",
+      "count": 1
+    }
+  ],
+  "result": {
+    "id": "ae2lithography:cleanroom_filter",
+    "count": 2
+  }
+}

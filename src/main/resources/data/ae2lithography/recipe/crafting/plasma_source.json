@@ -1,0 +1,46 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "ingredients": [
+    {
+      "item": "ae2lithography:vacuum_chamber",
+      "count": 1
+    },
+    {
+      "item": "ae2lithography:rf_generator",
+      "count": 1
+    },
+    {
+      "item": "ae2:fluix_crystal",
+      "count": 2
+    },
+    {
+      "item": "ae2:quartz_glass",
+      "count": 2
+    },
+    {
+      "item": "minecraft:copper_ingot",
+      "count": 2
+    },
+    {
+      "item": "minecraft:amethyst_shard",
+      "count": 1
+    },
+    {
+      "item": "minecraft:tuff",
+      "count": 1
+    },
+    {
+      "item": "minecraft:breeze_rod",
+      "count": 1
+    },
+    {
+      "item": "minecraft:wind_charge",
+      "count": 1
+    }
+  ],
+  "result": {
+    "id": "ae2lithography:plasma_source",
+    "count": 1
+  }
+}

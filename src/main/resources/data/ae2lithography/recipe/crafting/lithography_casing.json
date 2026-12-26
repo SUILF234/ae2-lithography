@@ -1,0 +1,30 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "FDF",
+    "GNG",
+    "FTF"
+  ],
+  "key": {
+    "F": {
+      "item": "ae2lithography:steel_frame"
+    },
+    "D": {
+      "item": "minecraft:diamond"
+    },
+    "G": {
+      "item": "ae2:quartz_glass"
+    },
+    "N": {
+      "item": "minecraft:cobbled_deepslate"
+    },
+    "T": {
+      "item": "ae2:fluix_crystal"
+    }
+  },
+  "result": {
+    "id": "ae2lithography:lithography_casing",
+    "count": 8
+  }
+}

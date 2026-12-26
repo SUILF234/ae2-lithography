@@ -1,0 +1,29 @@
+pluginManagement {
+    repositories {
+        mavenLocal()
+        gradlePluginPortal()
+        maven {
+            name = 'NeoForgedMirror'
+            url = 'https://mirror4.nyist.edu.cn/bmclapi'
+            metadataSources { mavenPom(); gradleMetadata(); artifact() }
+        }
+    }
+}
+
+dependencyResolutionManagement {
+    repositories {
+        maven {
+            name = 'NeoForgedMirror'
+            url = 'https://mirror4.nyist.edu.cn/bmclapi'
+            metadataSources { mavenPom(); gradleMetadata(); artifact() }
+        }
+        maven {
+            name = 'Modrinth'
+            url = 'https://api.modrinth.com/maven'
+            content { includeGroup 'maven.modrinth' }
+        }
+        mavenCentral()
+    }
+}
+
+rootProject.name = 'ae2-lithography'

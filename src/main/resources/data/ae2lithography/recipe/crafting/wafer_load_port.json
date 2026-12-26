@@ -1,0 +1,33 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "FAF",
+    "PWP",
+    "CTC"
+  ],
+  "key": {
+    "F": {
+      "item": "ae2lithography:steel_frame"
+    },
+    "A": {
+      "item": "minecraft:amethyst_shard"
+    },
+    "P": {
+      "item": "ae2lithography:precision_rail"
+    },
+    "W": {
+      "item": "ae2lithography:wafer_stage"
+    },
+    "C": {
+      "item": "minecraft:copper_ingot"
+    },
+    "T": {
+      "item": "minecraft:terracotta"
+    }
+  },
+  "result": {
+    "id": "ae2lithography:wafer_load_port",
+    "count": 2
+  }
+}

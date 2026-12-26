@@ -1,0 +1,22 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "ingredients": [
+    {
+      "item": "ae2:engineering_processor",
+      "count": 2
+    },
+    {
+      "item": "ae2lithography:precision_rail",
+      "count": 1
+    },
+    {
+      "item": "ae2lithography:cryogenic_pump",
+      "count": 1
+    }
+  ],
+  "result": {
+    "id": "ae2lithography:upgrade_parallel",
+    "count": 1
+  }
+}

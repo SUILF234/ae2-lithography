@@ -1,0 +1,59 @@
+{
+  "parent": "block/block",
+  "textures": {
+    "side": "ae2lithography:block/observation_window_side",
+    "top": "ae2lithography:block/observation_window_top",
+    "bottom": "ae2lithography:block/observation_window_bottom",
+    "plate": "ae2lithography:block/observation_window_plate",
+    "glow": "ae2lithography:block/observation_window_glow",
+    "lens": "ae2lithography:block/observation_window_lens",
+    "cavity": "ae2lithography:block/observation_window_cavity",
+    "face": "ae2lithography:block/observation_window_face",
+    "glass": "ae2lithography:block/observation_window_glass",
+    "particle": "ae2lithography:block/observation_window_particle",
+    "front": "ae2lithography:block/observation_window_front",
+    "front_on": "ae2lithography:block/observation_window_front_on"
+  },
+  "elements": [
+    {
+      "from": [
+        0,
+        0,
+        0
+      ],
+      "to": [
+        16,
+        16,
+        16
+      ],
+      "faces": {
+        "north": {
+          "texture": "#glass",
+          "cullface": "north"
+        },
+        "south": {
+          "texture": "#glass",
+          "cullface": "south"
+        },
+        "east": {
+          "texture": "#glass",
+          "cullface": "east"
+        },
+        "west": {
+          "texture": "#glass",
+          "cullface": "west"
+        },
+        "up": {
+          "texture": "#glass",
+          "cullface": "up"
+        },
+        "down": {
+          "texture": "#glass",
+          "cullface": "down"
+        }
+      }
+    }
+  ],
+  "render_type": "minecraft:translucent",
+  "ambientocclusion": false
+}

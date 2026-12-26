@@ -1,0 +1,46 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "ingredients": [
+    {
+      "item": "ae2lithography:photolithography_machine",
+      "count": 1
+    },
+    {
+      "item": "ae2lithography:duv_excimer_module",
+      "count": 1
+    },
+    {
+      "item": "ae2lithography:duv_projection_column",
+      "count": 1
+    },
+    {
+      "item": "ae2lithography:duv_laser_module",
+      "count": 1
+    },
+    {
+      "item": "ae2lithography:alignment_system",
+      "count": 1
+    },
+    {
+      "item": "ae2:engineering_processor",
+      "count": 1
+    },
+    {
+      "item": "minecraft:netherite_scrap",
+      "count": 2
+    },
+    {
+      "item": "minecraft:amethyst_shard",
+      "count": 4
+    },
+    {
+      "item": "ae2lithography:organics",
+      "count": 4
+    }
+  ],
+  "result": {
+    "id": "ae2lithography:duv_photolithography_machine",
+    "count": 1
+  }
+}

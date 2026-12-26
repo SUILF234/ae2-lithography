@@ -1,0 +1,24 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "Q Q",
+    "QAQ",
+    "QFQ"
+  ],
+  "key": {
+    "Q": {
+      "item": "ae2:quartz_glass"
+    },
+    "A": {
+      "item": "minecraft:amethyst_block"
+    },
+    "F": {
+      "item": "ae2lithography:steel_frame"
+    }
+  },
+  "result": {
+    "id": "ae2lithography:quartz_wafer_carrier",
+    "count": 1
+  }
+}

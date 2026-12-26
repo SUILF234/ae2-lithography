@@ -1,0 +1,30 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "GAG",
+    "QTQ",
+    "GBG"
+  ],
+  "key": {
+    "G": {
+      "item": "minecraft:glass"
+    },
+    "A": {
+      "item": "minecraft:amethyst_shard"
+    },
+    "Q": {
+      "item": "ae2:certus_quartz_dust"
+    },
+    "T": {
+      "item": "minecraft:tuff"
+    },
+    "B": {
+      "item": "minecraft:quartz_block"
+    }
+  },
+  "result": {
+    "id": "ae2lithography:fused_silica_glass",
+    "count": 4
+  }
+}

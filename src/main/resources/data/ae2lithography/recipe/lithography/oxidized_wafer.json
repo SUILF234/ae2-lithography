@@ -1,0 +1,51 @@
+{
+  "type": "ae2lithography:lithography",
+  "station": "diffusion_furnace",
+  "tier": 1,
+  "processing_time": 120,
+  "energy": 3200,
+  "ingredients": [
+    {
+      "item": "ae2lithography:polished_silicon_wafer",
+      "count": 2
+    },
+    {
+      "item": "ae2lithography:oxygen_cylinder",
+      "count": 1
+    },
+    {
+      "item": "minecraft:cobblestone",
+      "count": 2
+    },
+    {
+      "item": "minecraft:magma_cream",
+      "count": 1
+    },
+    {
+      "item": "minecraft:blaze_rod",
+      "count": 1
+    },
+    {
+      "item": "minecraft:diamond",
+      "count": 1
+    }
+  ],
+  "fluids": [
+    {
+      "fluid": "ae2lithography:oxygen_gas",
+      "amount": 600
+    },
+    {
+      "fluid": "ae2lithography:ultrapure_water",
+      "amount": 300
+    },
+    {
+      "fluid": "ae2lithography:hydrogen_gas",
+      "amount": 200
+    }
+  ],
+  "result": {
+    "item": "ae2lithography:oxidized_wafer",
+    "count": 2
+  }
+}

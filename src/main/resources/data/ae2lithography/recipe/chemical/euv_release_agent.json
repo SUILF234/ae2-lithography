@@ -1,0 +1,70 @@
+{
+  "type": "ae2lithography:chemical_synthesis",
+  "tier": 1,
+  "processing_time": 120,
+  "energy": 5000,
+  "ingredients": [
+    {
+      "item": "ae2lithography:adhesion_promoter",
+      "count": 1
+    },
+    {
+      "item": "ae2lithography:quencher_molecule",
+      "count": 2
+    },
+    {
+      "item": "ae2lithography:sensitizer_dye",
+      "count": 1
+    },
+    {
+      "item": "ae2lithography:organics",
+      "count": 2
+    },
+    {
+      "item": "minecraft:netherite_scrap",
+      "count": 1
+    },
+    {
+      "item": "minecraft:dragon_breath",
+      "count": 1
+    },
+    {
+      "item": "minecraft:ghast_tear",
+      "count": 1
+    },
+    {
+      "item": "minecraft:chorus_fruit",
+      "count": 1
+    },
+    {
+      "item": "minecraft:diamond",
+      "count": 1
+    },
+    {
+      "item": "minecraft:diamond_block",
+      "count": 1
+    }
+  ],
+  "fluids": [
+    {
+      "fluid": "ae2lithography:solvent_stripper",
+      "amount": 300
+    },
+    {
+      "fluid": "ae2lithography:topcoat_polymer",
+      "amount": 200
+    },
+    {
+      "fluid": "ae2lithography:nitrogen_gas",
+      "amount": 200
+    },
+    {
+      "fluid": "ae2lithography:ultrapure_water",
+      "amount": 300
+    }
+  ],
+  "result": {
+    "fluid": "ae2lithography:euv_release_agent",
+    "amount": 1000
+  }
+}

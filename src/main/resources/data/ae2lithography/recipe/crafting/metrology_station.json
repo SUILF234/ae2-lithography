@@ -1,0 +1,38 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "ingredients": [
+    {
+      "item": "ae2lithography:steel_frame",
+      "count": 2
+    },
+    {
+      "item": "ae2lithography:cleanroom_casing",
+      "count": 1
+    },
+    {
+      "item": "ae2lithography:wafer_stage",
+      "count": 1
+    },
+    {
+      "item": "ae2lithography:litho_multimeter",
+      "count": 1
+    },
+    {
+      "item": "ae2lithography:alignment_system",
+      "count": 1
+    },
+    {
+      "item": "ae2lithography:precision_rail",
+      "count": 2
+    },
+    {
+      "item": "minecraft:amethyst_shard",
+      "count": 2
+    }
+  ],
+  "result": {
+    "id": "ae2lithography:metrology_station",
+    "count": 1
+  }
+}

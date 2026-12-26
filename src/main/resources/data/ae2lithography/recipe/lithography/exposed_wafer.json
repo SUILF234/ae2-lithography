@@ -1,0 +1,55 @@
+{
+  "type": "ae2lithography:lithography",
+  "station": "litho",
+  "tier": 1,
+  "processing_time": 160,
+  "energy": 4400,
+  "ingredients": [
+    {
+      "item": "ae2lithography:photoresist_wafer",
+      "count": 2
+    },
+    {
+      "item": "ae2lithography:duv_photomask",
+      "count": 1
+    },
+    {
+      "item": "ae2lithography:lens_element",
+      "count": 1
+    },
+    {
+      "item": "minecraft:amethyst_shard",
+      "count": 1
+    },
+    {
+      "item": "minecraft:quartz",
+      "count": 1
+    },
+    {
+      "item": "minecraft:ghast_tear",
+      "count": 1
+    },
+    {
+      "item": "minecraft:diamond",
+      "count": 1
+    }
+  ],
+  "fluids": [
+    {
+      "fluid": "ae2lithography:immersion_fluid",
+      "amount": 300
+    },
+    {
+      "fluid": "ae2lithography:nitrogen_gas",
+      "amount": 300
+    },
+    {
+      "fluid": "ae2lithography:cleaning_solution",
+      "amount": 200
+    }
+  ],
+  "result": {
+    "item": "ae2lithography:exposed_wafer",
+    "count": 4
+  }
+}

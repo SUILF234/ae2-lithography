@@ -1,0 +1,6 @@
+{
+  "parent": "minecraft:item/generated",
+  "textures": {
+    "layer0": "ae2lithography:item/molecular_assembler_board_mk1"
+  }
+}

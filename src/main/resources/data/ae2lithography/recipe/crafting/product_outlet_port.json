@@ -1,0 +1,30 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "FQF",
+    "RPR",
+    "FEF"
+  ],
+  "key": {
+    "F": {
+      "item": "ae2lithography:steel_frame"
+    },
+    "Q": {
+      "item": "ae2:quartz_glass"
+    },
+    "R": {
+      "item": "ae2lithography:precision_rail"
+    },
+    "P": {
+      "item": "ae2:logic_processor"
+    },
+    "E": {
+      "item": "minecraft:emerald"
+    }
+  },
+  "result": {
+    "id": "ae2lithography:product_outlet_port",
+    "count": 2
+  }
+}

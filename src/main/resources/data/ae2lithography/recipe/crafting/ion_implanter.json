@@ -1,0 +1,38 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "ingredients": [
+    {
+      "item": "ae2lithography:steel_frame",
+      "count": 2
+    },
+    {
+      "item": "ae2lithography:cleanroom_casing",
+      "count": 1
+    },
+    {
+      "item": "ae2lithography:wafer_stage",
+      "count": 1
+    },
+    {
+      "item": "ae2lithography:power_supply",
+      "count": 2
+    },
+    {
+      "item": "ae2lithography:mass_flow_controller",
+      "count": 1
+    },
+    {
+      "item": "ae2lithography:vacuum_chamber",
+      "count": 1
+    },
+    {
+      "item": "minecraft:echo_shard",
+      "count": 1
+    }
+  ],
+  "result": {
+    "id": "ae2lithography:ion_implanter",
+    "count": 1
+  }
+}

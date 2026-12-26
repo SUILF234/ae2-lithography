@@ -1,0 +1,46 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "ingredients": [
+    {
+      "item": "ae2lithography:lens_element",
+      "count": 4
+    },
+    {
+      "item": "ae2lithography:precision_rail",
+      "count": 2
+    },
+    {
+      "item": "ae2lithography:steel_frame",
+      "count": 2
+    },
+    {
+      "item": "ae2lithography:fused_silica_glass",
+      "count": 2
+    },
+    {
+      "item": "minecraft:tuff",
+      "count": 4
+    },
+    {
+      "item": "minecraft:amethyst_shard",
+      "count": 2
+    },
+    {
+      "item": "minecraft:quartz",
+      "count": 1
+    },
+    {
+      "item": "minecraft:obsidian",
+      "count": 1
+    },
+    {
+      "item": "minecraft:amethyst_block",
+      "count": 1
+    }
+  ],
+  "result": {
+    "id": "ae2lithography:iline_projection_column",
+    "count": 1
+  }
+}

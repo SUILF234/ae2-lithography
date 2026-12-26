@@ -1,0 +1,30 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "FOF",
+    "GTG",
+    "FCF"
+  ],
+  "key": {
+    "F": {
+      "item": "ae2lithography:steel_frame"
+    },
+    "O": {
+      "item": "minecraft:obsidian"
+    },
+    "G": {
+      "item": "ae2lithography:fused_silica_glass"
+    },
+    "T": {
+      "item": "ae2lithography:temperature_controller"
+    },
+    "C": {
+      "item": "ae2lithography:quartz_crucible"
+    }
+  },
+  "result": {
+    "id": "ae2lithography:reaction_chamber",
+    "count": 1
+  }
+}

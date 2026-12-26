@@ -1,0 +1,50 @@
+{
+  "type": "ae2lithography:chemical_synthesis",
+  "tier": 1,
+  "processing_time": 60,
+  "energy": 1700,
+  "ingredients": [
+    {
+      "item": "ae2lithography:fluorine_cylinder",
+      "count": 1
+    },
+    {
+      "item": "ae2lithography:quartz_crucible",
+      "count": 1
+    },
+    {
+      "item": "ae2lithography:adhesion_promoter",
+      "count": 1
+    },
+    {
+      "item": "minecraft:tuff",
+      "count": 2
+    },
+    {
+      "item": "minecraft:prismarine_shard",
+      "count": 1
+    },
+    {
+      "item": "minecraft:quartz",
+      "count": 1
+    },
+    {
+      "item": "minecraft:diamond",
+      "count": 1
+    }
+  ],
+  "fluids": [
+    {
+      "fluid": "ae2lithography:ultrapure_water",
+      "amount": 800
+    },
+    {
+      "fluid": "ae2lithography:argon_purge",
+      "amount": 200
+    }
+  ],
+  "result": {
+    "fluid": "ae2lithography:buffered_hf",
+    "amount": 1000
+  }
+}

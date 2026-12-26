@@ -1,0 +1,54 @@
+{
+  "type": "ae2lithography:chemical_synthesis",
+  "tier": 1,
+  "processing_time": 110,
+  "energy": 3800,
+  "ingredients": [
+    {
+      "item": "ae2lithography:cobalt_powder",
+      "count": 2
+    },
+    {
+      "item": "ae2lithography:ruthenium_powder",
+      "count": 1
+    },
+    {
+      "item": "ae2lithography:photoacid_generator",
+      "count": 1
+    },
+    {
+      "item": "minecraft:netherite_scrap",
+      "count": 2
+    },
+    {
+      "item": "minecraft:obsidian",
+      "count": 1
+    },
+    {
+      "item": "minecraft:netherite_ingot",
+      "count": 1
+    },
+    {
+      "item": "minecraft:diamond",
+      "count": 1
+    },
+    {
+      "item": "minecraft:diamond_block",
+      "count": 1
+    }
+  ],
+  "fluids": [
+    {
+      "fluid": "ae2lithography:ultrapure_water",
+      "amount": 800
+    },
+    {
+      "fluid": "ae2lithography:nitrogen_gas",
+      "amount": 200
+    }
+  ],
+  "result": {
+    "fluid": "ae2lithography:electroplating_barrier",
+    "amount": 1000
+  }
+}

@@ -1,0 +1,30 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "GDG",
+    "AWF",
+    "GDG"
+  ],
+  "key": {
+    "G": {
+      "item": "ae2lithography:fused_silica_glass"
+    },
+    "D": {
+      "item": "minecraft:diamond_block"
+    },
+    "A": {
+      "item": "minecraft:amethyst_block"
+    },
+    "W": {
+      "item": "ae2lithography:cleanroom_filter"
+    },
+    "F": {
+      "item": "ae2lithography:steel_frame"
+    }
+  },
+  "result": {
+    "id": "ae2lithography:observation_window",
+    "count": 4
+  }
+}

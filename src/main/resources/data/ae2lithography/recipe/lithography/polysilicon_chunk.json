@@ -1,0 +1,51 @@
+{
+  "type": "ae2lithography:lithography",
+  "station": "crystal_grower",
+  "tier": 1,
+  "processing_time": 100,
+  "energy": 2200,
+  "ingredients": [
+    {
+      "item": "ae2lithography:metallurgical_silicon",
+      "count": 3
+    },
+    {
+      "item": "ae2lithography:hydrogen_cylinder",
+      "count": 1
+    },
+    {
+      "item": "ae2lithography:quartz_crucible",
+      "count": 1
+    },
+    {
+      "item": "minecraft:tuff",
+      "count": 2
+    },
+    {
+      "item": "minecraft:soul_sand",
+      "count": 2
+    },
+    {
+      "item": "minecraft:blaze_powder",
+      "count": 1
+    },
+    {
+      "item": "minecraft:diamond",
+      "count": 1
+    }
+  ],
+  "fluids": [
+    {
+      "fluid": "ae2lithography:hydrogen_gas",
+      "amount": 500
+    },
+    {
+      "fluid": "ae2lithography:ultrapure_water",
+      "amount": 500
+    }
+  ],
+  "result": {
+    "item": "ae2lithography:polysilicon_chunk",
+    "count": 2
+  }
+}

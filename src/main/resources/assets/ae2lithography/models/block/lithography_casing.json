@@ -1,0 +1,55 @@
+{
+  "parent": "block/block",
+  "textures": {
+    "side": "ae2lithography:block/lithography_casing_side",
+    "top": "ae2lithography:block/lithography_casing_top",
+    "bottom": "ae2lithography:block/lithography_casing_bottom",
+    "plate": "ae2lithography:block/lithography_casing_plate",
+    "glow": "ae2lithography:block/lithography_casing_glow",
+    "lens": "ae2lithography:block/lithography_casing_lens",
+    "cavity": "ae2lithography:block/lithography_casing_cavity",
+    "face": "ae2lithography:block/lithography_casing_face",
+    "front": "ae2lithography:block/lithography_casing_front",
+    "particle": "ae2lithography:block/lithography_casing_side"
+  },
+  "elements": [
+    {
+      "from": [
+        0,
+        0,
+        0
+      ],
+      "to": [
+        16,
+        16,
+        16
+      ],
+      "faces": {
+        "north": {
+          "texture": "#side",
+          "cullface": "north"
+        },
+        "south": {
+          "texture": "#side",
+          "cullface": "south"
+        },
+        "east": {
+          "texture": "#side",
+          "cullface": "east"
+        },
+        "west": {
+          "texture": "#side",
+          "cullface": "west"
+        },
+        "up": {
+          "texture": "#top",
+          "cullface": "up"
+        },
+        "down": {
+          "texture": "#bottom",
+          "cullface": "down"
+        }
+      }
+    }
+  ]
+}

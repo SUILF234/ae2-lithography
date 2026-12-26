@@ -1,0 +1,59 @@
+{
+  "type": "ae2lithography:lithography",
+  "station": "spin_coater",
+  "tier": 1,
+  "processing_time": 100,
+  "energy": 2800,
+  "ingredients": [
+    {
+      "item": "ae2lithography:fused_silica_glass",
+      "count": 2
+    },
+    {
+      "item": "ae2lithography:photoresist_resin",
+      "count": 2
+    },
+    {
+      "item": "ae2lithography:copper_powder",
+      "count": 2
+    },
+    {
+      "item": "ae2lithography:organics",
+      "count": 2
+    },
+    {
+      "item": "minecraft:tuff",
+      "count": 2
+    },
+    {
+      "item": "minecraft:slime_ball",
+      "count": 1
+    },
+    {
+      "item": "minecraft:quartz_block",
+      "count": 1
+    },
+    {
+      "item": "minecraft:diamond",
+      "count": 1
+    }
+  ],
+  "fluids": [
+    {
+      "fluid": "ae2lithography:positive_photoresist",
+      "amount": 300
+    },
+    {
+      "fluid": "ae2lithography:ultrapure_water",
+      "amount": 300
+    },
+    {
+      "fluid": "ae2lithography:cleaning_solution",
+      "amount": 200
+    }
+  ],
+  "result": {
+    "item": "ae2lithography:copper_clad_laminate",
+    "count": 2
+  }
+}

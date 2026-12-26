@@ -1,0 +1,16 @@
+{
+  "variants": {
+    "formed=false,powered=false": {
+      "model": "ae2lithography:block/lithography_cpu_parallel_mk2"
+    },
+    "formed=false,powered=true": {
+      "model": "ae2lithography:block/lithography_cpu_parallel_mk2_on"
+    },
+    "formed=true,powered=false": {
+      "model": "ae2lithography:block/lithography_cpu_parallel_mk2"
+    },
+    "formed=true,powered=true": {
+      "model": "ae2lithography:block/lithography_cpu_parallel_mk2_on"
+    }
+  }
+}

@@ -1,0 +1,41 @@
+modLoader="javafml"
+loaderVersion="[4,)"
+license="MIT"
+[[mods]]
+modId="ae2lithography"
+version="${file.jarVersion}"
+displayName="AE2 Lithography"
+logoFile="ae2lithography_logo.png"
+description="A photolithography production line for Applied Energistics 2: 30 custom fluids, 13 single-block process benches, 4 assembleable multiblocks and 45 lithography boards that upgrade AE2 crafting CPUs."
+authors="AE2 Lithography Team"
+
+[[dependencies.ae2lithography]]
+modId="neoforge"
+type="required"
+versionRange="[21.1.169,)"
+ordering="NONE"
+side="BOTH"
+
+[[dependencies.ae2lithography]]
+modId="minecraft"
+type="required"
+versionRange="[1.21.1,1.22)"
+ordering="NONE"
+side="BOTH"
+
+[[dependencies.ae2lithography]]
+modId="ae2"
+type="required"
+versionRange="[19.2.0,)"
+ordering="AFTER"
+side="BOTH"
+
+[[dependencies.ae2lithography]]
+modId="jei"
+type="optional"
+versionRange="[19,)"
+ordering="AFTER"
+side="CLIENT"
+
+[[mixins]]
+config="ae2lithography.mixins.json"

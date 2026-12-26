@@ -1,0 +1,54 @@
+{
+  "type": "ae2lithography:chemical_synthesis",
+  "tier": 1,
+  "processing_time": 80,
+  "energy": 2500,
+  "ingredients": [
+    {
+      "item": "ae2lithography:cerium_oxide_powder",
+      "count": 1
+    },
+    {
+      "item": "ae2lithography:silica_nanopowder",
+      "count": 2
+    },
+    {
+      "item": "ae2lithography:ultrapure_quartz_sand",
+      "count": 1
+    },
+    {
+      "item": "minecraft:netherite_scrap",
+      "count": 1
+    },
+    {
+      "item": "minecraft:quartz_block",
+      "count": 1
+    },
+    {
+      "item": "minecraft:amethyst_block",
+      "count": 1
+    },
+    {
+      "item": "minecraft:diamond",
+      "count": 1
+    },
+    {
+      "item": "minecraft:diamond_block",
+      "count": 1
+    }
+  ],
+  "fluids": [
+    {
+      "fluid": "ae2lithography:ultrapure_water",
+      "amount": 900
+    },
+    {
+      "fluid": "ae2lithography:oxygen_gas",
+      "amount": 100
+    }
+  ],
+  "result": {
+    "fluid": "ae2lithography:dielectric_slurry",
+    "amount": 1000
+  }
+}

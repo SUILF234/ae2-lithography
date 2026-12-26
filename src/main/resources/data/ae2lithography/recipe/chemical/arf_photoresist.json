@@ -1,0 +1,58 @@
+{
+  "type": "ae2lithography:chemical_synthesis",
+  "tier": 1,
+  "processing_time": 110,
+  "energy": 3800,
+  "ingredients": [
+    {
+      "item": "ae2lithography:photoacid_generator",
+      "count": 2
+    },
+    {
+      "item": "ae2lithography:quencher_molecule",
+      "count": 1
+    },
+    {
+      "item": "ae2lithography:sensitizer_dye",
+      "count": 1
+    },
+    {
+      "item": "ae2lithography:photoresist_resin",
+      "count": 1
+    },
+    {
+      "item": "ae2lithography:organics",
+      "count": 4
+    },
+    {
+      "item": "minecraft:nether_wart",
+      "count": 2
+    },
+    {
+      "item": "minecraft:chorus_fruit",
+      "count": 1
+    },
+    {
+      "item": "minecraft:diamond",
+      "count": 1
+    },
+    {
+      "item": "minecraft:diamond_block",
+      "count": 1
+    }
+  ],
+  "fluids": [
+    {
+      "fluid": "ae2lithography:positive_photoresist",
+      "amount": 400
+    },
+    {
+      "fluid": "ae2lithography:ultrapure_water",
+      "amount": 600
+    }
+  ],
+  "result": {
+    "fluid": "ae2lithography:arf_photoresist",
+    "amount": 1000
+  }
+}

@@ -1,0 +1,46 @@
+{
+  "type": "ae2lithography:chemical_synthesis",
+  "tier": 1,
+  "processing_time": 50,
+  "energy": 1500,
+  "ingredients": [
+    {
+      "item": "ae2lithography:hydrogen_cylinder",
+      "count": 1
+    },
+    {
+      "item": "ae2lithography:quartz_crucible",
+      "count": 1
+    },
+    {
+      "item": "minecraft:cobblestone",
+      "count": 1
+    },
+    {
+      "item": "minecraft:slime_ball",
+      "count": 1
+    },
+    {
+      "item": "minecraft:prismarine_shard",
+      "count": 1
+    },
+    {
+      "item": "minecraft:diamond",
+      "count": 1
+    }
+  ],
+  "fluids": [
+    {
+      "fluid": "minecraft:water",
+      "amount": 500
+    },
+    {
+      "fluid": "ae2lithography:nitrogen_gas",
+      "amount": 300
+    }
+  ],
+  "result": {
+    "fluid": "ae2lithography:hydrogen_gas",
+    "amount": 1000
+  }
+}

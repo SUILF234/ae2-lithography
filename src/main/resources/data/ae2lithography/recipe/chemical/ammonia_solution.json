@@ -1,0 +1,42 @@
+{
+  "type": "ae2lithography:chemical_synthesis",
+  "tier": 1,
+  "processing_time": 40,
+  "energy": 900,
+  "ingredients": [
+    {
+      "item": "ae2lithography:ammonia_cylinder",
+      "count": 1
+    },
+    {
+      "item": "ae2lithography:quartz_crucible",
+      "count": 1
+    },
+    {
+      "item": "minecraft:cobbled_deepslate",
+      "count": 1
+    },
+    {
+      "item": "minecraft:nether_wart",
+      "count": 1
+    },
+    {
+      "item": "minecraft:prismarine_shard",
+      "count": 1
+    },
+    {
+      "item": "minecraft:diamond",
+      "count": 1
+    }
+  ],
+  "fluids": [
+    {
+      "fluid": "ae2lithography:ultrapure_water",
+      "amount": 1000
+    }
+  ],
+  "result": {
+    "fluid": "ae2lithography:ammonia_solution",
+    "amount": 1000
+  }
+}

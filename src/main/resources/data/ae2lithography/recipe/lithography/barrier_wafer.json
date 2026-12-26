@@ -1,0 +1,59 @@
+{
+  "type": "ae2lithography:lithography",
+  "station": "plating_bath",
+  "tier": 2,
+  "processing_time": 220,
+  "energy": 10500,
+  "ingredients": [
+    {
+      "item": "ae2lithography:annealed_wafer",
+      "count": 2
+    },
+    {
+      "item": "ae2lithography:cobalt_powder",
+      "count": 1
+    },
+    {
+      "item": "ae2lithography:ruthenium_powder",
+      "count": 1
+    },
+    {
+      "item": "ae2lithography:tungsten_powder",
+      "count": 1
+    },
+    {
+      "item": "minecraft:netherite_scrap",
+      "count": 1
+    },
+    {
+      "item": "minecraft:obsidian",
+      "count": 1
+    },
+    {
+      "item": "minecraft:netherite_ingot",
+      "count": 1
+    },
+    {
+      "item": "minecraft:diamond",
+      "count": 1
+    }
+  ],
+  "fluids": [
+    {
+      "fluid": "ae2lithography:electroplating_barrier",
+      "amount": 500
+    },
+    {
+      "fluid": "ae2lithography:tungsten_slurry",
+      "amount": 300
+    },
+    {
+      "fluid": "ae2lithography:cleaning_solution",
+      "amount": 300
+    }
+  ],
+  "result": {
+    "item": "ae2lithography:barrier_wafer",
+    "count": 2
+  }
+}

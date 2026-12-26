@@ -1,0 +1,67 @@
+{
+  "type": "ae2lithography:lithography",
+  "station": "litho",
+  "tier": 3,
+  "processing_time": 300,
+  "energy": 25000,
+  "ingredients": [
+    {
+      "item": "ae2lithography:good_die",
+      "count": 2
+    },
+    {
+      "item": "ae2lithography:fused_silica_glass",
+      "count": 2
+    },
+    {
+      "item": "ae2lithography:lens_element",
+      "count": 1
+    },
+    {
+      "item": "ae2lithography:gold_powder",
+      "count": 2
+    },
+    {
+      "item": "minecraft:end_crystal",
+      "count": 1
+    },
+    {
+      "item": "minecraft:nether_star",
+      "count": 1
+    },
+    {
+      "item": "minecraft:amethyst_block",
+      "count": 1
+    },
+    {
+      "item": "minecraft:ender_pearl",
+      "count": 1
+    },
+    {
+      "item": "minecraft:diamond",
+      "count": 1
+    },
+    {
+      "item": "minecraft:diamond_block",
+      "count": 1
+    }
+  ],
+  "fluids": [
+    {
+      "fluid": "ae2lithography:immersion_fluid",
+      "amount": 500
+    },
+    {
+      "fluid": "ae2lithography:topcoat_polymer",
+      "amount": 300
+    },
+    {
+      "fluid": "ae2lithography:euv_release_agent",
+      "amount": 200
+    }
+  ],
+  "result": {
+    "item": "ae2lithography:photonic_die",
+    "count": 2
+  }
+}

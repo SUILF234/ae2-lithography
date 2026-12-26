@@ -1,0 +1,24 @@
+{
+  "variants": {
+    "facing=north": {
+      "model": "ae2lithography:block/wafer_stage_unit",
+      "y": 0,
+      "uvlock": true
+    },
+    "facing=east": {
+      "model": "ae2lithography:block/wafer_stage_unit",
+      "y": 90,
+      "uvlock": true
+    },
+    "facing=south": {
+      "model": "ae2lithography:block/wafer_stage_unit",
+      "y": 180,
+      "uvlock": true
+    },
+    "facing=west": {
+      "model": "ae2lithography:block/wafer_stage_unit",
+      "y": 270,
+      "uvlock": true
+    }
+  }
+}

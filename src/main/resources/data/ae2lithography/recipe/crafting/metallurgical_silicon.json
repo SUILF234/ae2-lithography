@@ -1,0 +1,46 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "ingredients": [
+    {
+      "item": "ae2lithography:raw_silicon",
+      "count": 4
+    },
+    {
+      "item": "minecraft:coal",
+      "count": 2
+    },
+    {
+      "item": "ae2lithography:quartz_crucible",
+      "count": 1
+    },
+    {
+      "item": "minecraft:cobblestone",
+      "count": 1
+    },
+    {
+      "item": "minecraft:soul_sand",
+      "count": 1
+    },
+    {
+      "item": "minecraft:blaze_powder",
+      "count": 1
+    },
+    {
+      "item": "minecraft:magma_cream",
+      "count": 1
+    },
+    {
+      "item": "minecraft:diamond",
+      "count": 1
+    },
+    {
+      "item": "minecraft:diamond_block",
+      "count": 1
+    }
+  ],
+  "result": {
+    "id": "ae2lithography:metallurgical_silicon",
+    "count": 2
+  }
+}

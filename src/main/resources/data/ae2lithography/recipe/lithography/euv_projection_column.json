@@ -1,0 +1,67 @@
+{
+  "type": "ae2lithography:lithography",
+  "station": "assembly_bench",
+  "tier": 2,
+  "processing_time": 360,
+  "energy": 19000,
+  "ingredients": [
+    {
+      "item": "ae2lithography:euv_projection_lens",
+      "count": 4
+    },
+    {
+      "item": "ae2lithography:precision_rail",
+      "count": 4
+    },
+    {
+      "item": "ae2lithography:vibration_isolator",
+      "count": 4
+    },
+    {
+      "item": "minecraft:end_crystal",
+      "count": 2
+    },
+    {
+      "item": "minecraft:nether_star",
+      "count": 1
+    },
+    {
+      "item": "minecraft:amethyst_block",
+      "count": 2
+    },
+    {
+      "item": "minecraft:netherite_ingot",
+      "count": 2
+    },
+    {
+      "item": "minecraft:obsidian",
+      "count": 2
+    },
+    {
+      "item": "minecraft:diamond",
+      "count": 1
+    },
+    {
+      "item": "minecraft:diamond_block",
+      "count": 1
+    }
+  ],
+  "fluids": [
+    {
+      "fluid": "ae2lithography:supercritical_co2",
+      "amount": 500
+    },
+    {
+      "fluid": "ae2lithography:argon_purge",
+      "amount": 500
+    },
+    {
+      "fluid": "ae2lithography:euv_release_agent",
+      "amount": 300
+    }
+  ],
+  "result": {
+    "item": "ae2lithography:euv_projection_column",
+    "count": 1
+  }
+}

@@ -1,0 +1,6 @@
+{
+  "parent": "minecraft:item/generated",
+  "textures": {
+    "layer0": "ae2lithography:item/monocrystalline_silicon_ingot"
+  }
+}

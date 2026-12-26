@@ -1,0 +1,50 @@
+{
+  "type": "ae2lithography:chemical_synthesis",
+  "tier": 1,
+  "processing_time": 50,
+  "energy": 1300,
+  "ingredients": [
+    {
+      "item": "ae2lithography:argon_cylinder",
+      "count": 1
+    },
+    {
+      "item": "ae2lithography:quartz_crucible",
+      "count": 1
+    },
+    {
+      "item": "ae2lithography:silica_nanopowder",
+      "count": 1
+    },
+    {
+      "item": "minecraft:amethyst_shard",
+      "count": 1
+    },
+    {
+      "item": "minecraft:end_stone",
+      "count": 1
+    },
+    {
+      "item": "minecraft:quartz",
+      "count": 1
+    },
+    {
+      "item": "minecraft:diamond",
+      "count": 1
+    }
+  ],
+  "fluids": [
+    {
+      "fluid": "minecraft:water",
+      "amount": 300
+    },
+    {
+      "fluid": "ae2lithography:oxygen_gas",
+      "amount": 200
+    }
+  ],
+  "result": {
+    "fluid": "ae2lithography:argon_purge",
+    "amount": 1000
+  }
+}

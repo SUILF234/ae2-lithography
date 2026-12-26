@@ -1,0 +1,71 @@
+{
+  "type": "ae2lithography:lithography",
+  "station": "assembly_bench",
+  "tier": 1,
+  "processing_time": 280,
+  "energy": 12000,
+  "ingredients": [
+    {
+      "item": "ae2lithography:duv_laser_module",
+      "count": 4
+    },
+    {
+      "item": "ae2lithography:fused_silica_glass",
+      "count": 6
+    },
+    {
+      "item": "ae2lithography:cryogenic_pump",
+      "count": 2
+    },
+    {
+      "item": "ae2lithography:power_supply",
+      "count": 2
+    },
+    {
+      "item": "minecraft:netherite_scrap",
+      "count": 2
+    },
+    {
+      "item": "minecraft:amethyst_shard",
+      "count": 4
+    },
+    {
+      "item": "minecraft:obsidian",
+      "count": 2
+    },
+    {
+      "item": "minecraft:blaze_powder",
+      "count": 2
+    },
+    {
+      "item": "minecraft:breeze_rod",
+      "count": 1
+    },
+    {
+      "item": "minecraft:diamond",
+      "count": 1
+    },
+    {
+      "item": "minecraft:diamond_block",
+      "count": 1
+    }
+  ],
+  "fluids": [
+    {
+      "fluid": "ae2lithography:immersion_fluid",
+      "amount": 500
+    },
+    {
+      "fluid": "ae2lithography:argon_purge",
+      "amount": 800
+    },
+    {
+      "fluid": "ae2lithography:ultrapure_water",
+      "amount": 500
+    }
+  ],
+  "result": {
+    "item": "ae2lithography:duv_excimer_module",
+    "count": 1
+  }
+}

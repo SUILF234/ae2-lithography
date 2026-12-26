@@ -1,0 +1,67 @@
+{
+  "type": "ae2lithography:lithography",
+  "station": "plasma_etcher",
+  "tier": 1,
+  "processing_time": 180,
+  "energy": 5400,
+  "ingredients": [
+    {
+      "item": "ae2lithography:copper_clad_laminate",
+      "count": 2
+    },
+    {
+      "item": "ae2:logic_processor",
+      "count": 1
+    },
+    {
+      "item": "ae2lithography:copper_powder",
+      "count": 2
+    },
+    {
+      "item": "ae2lithography:gold_powder",
+      "count": 1
+    },
+    {
+      "item": "minecraft:amethyst_shard",
+      "count": 1
+    },
+    {
+      "item": "ae2lithography:organics",
+      "count": 1
+    },
+    {
+      "item": "minecraft:terracotta",
+      "count": 1
+    },
+    {
+      "item": "minecraft:lapis_block",
+      "count": 1
+    },
+    {
+      "item": "minecraft:diamond",
+      "count": 1
+    }
+  ],
+  "fluids": [
+    {
+      "fluid": "ae2lithography:positive_photoresist",
+      "amount": 400
+    },
+    {
+      "fluid": "ae2lithography:developer",
+      "amount": 300
+    },
+    {
+      "fluid": "ae2lithography:buffered_hf",
+      "amount": 300
+    },
+    {
+      "fluid": "ae2lithography:cleaning_solution",
+      "amount": 300
+    }
+  ],
+  "result": {
+    "item": "ae2lithography:base_circuit_board",
+    "count": 2
+  }
+}

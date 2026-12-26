@@ -1,0 +1,59 @@
+{
+  "type": "ae2lithography:lithography",
+  "station": "litho",
+  "tier": 1,
+  "processing_time": 120,
+  "energy": 3200,
+  "ingredients": [
+    {
+      "item": "ae2lithography:oxidized_wafer",
+      "count": 2
+    },
+    {
+      "item": "ae2lithography:adhesion_promoter",
+      "count": 1
+    },
+    {
+      "item": "ae2lithography:sensitizer_dye",
+      "count": 1
+    },
+    {
+      "item": "ae2lithography:organics",
+      "count": 1
+    },
+    {
+      "item": "minecraft:andesite",
+      "count": 1
+    },
+    {
+      "item": "minecraft:slime_ball",
+      "count": 1
+    },
+    {
+      "item": "minecraft:nether_wart",
+      "count": 1
+    },
+    {
+      "item": "minecraft:diamond",
+      "count": 1
+    }
+  ],
+  "fluids": [
+    {
+      "fluid": "ae2lithography:underlayer_coat",
+      "amount": 300
+    },
+    {
+      "fluid": "ae2lithography:positive_photoresist",
+      "amount": 500
+    },
+    {
+      "fluid": "ae2lithography:topcoat_polymer",
+      "amount": 200
+    }
+  ],
+  "result": {
+    "item": "ae2lithography:photoresist_wafer",
+    "count": 2
+  }
+}

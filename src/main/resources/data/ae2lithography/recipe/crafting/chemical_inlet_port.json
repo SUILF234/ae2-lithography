@@ -1,0 +1,30 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "FMF",
+    "GLG",
+    "FOF"
+  ],
+  "key": {
+    "F": {
+      "item": "ae2lithography:steel_frame"
+    },
+    "M": {
+      "item": "ae2lithography:mass_flow_controller"
+    },
+    "G": {
+      "item": "ae2lithography:gas_manifold"
+    },
+    "L": {
+      "item": "ae2lithography:liquid_manifold"
+    },
+    "O": {
+      "item": "minecraft:obsidian"
+    }
+  },
+  "result": {
+    "id": "ae2lithography:chemical_inlet_port",
+    "count": 2
+  }
+}

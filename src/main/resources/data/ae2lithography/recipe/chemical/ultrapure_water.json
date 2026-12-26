@@ -1,0 +1,50 @@
+{
+  "type": "ae2lithography:chemical_synthesis",
+  "tier": 1,
+  "processing_time": 60,
+  "energy": 1400,
+  "ingredients": [
+    {
+      "item": "ae2lithography:ultrapure_quartz_sand",
+      "count": 1
+    },
+    {
+      "item": "ae2lithography:quartz_crucible",
+      "count": 1
+    },
+    {
+      "item": "ae2lithography:cleanroom_filter",
+      "count": 2
+    },
+    {
+      "item": "minecraft:tuff",
+      "count": 1
+    },
+    {
+      "item": "minecraft:prismarine_crystals",
+      "count": 1
+    },
+    {
+      "item": "minecraft:sea_lantern",
+      "count": 1
+    },
+    {
+      "item": "minecraft:diamond",
+      "count": 1
+    }
+  ],
+  "fluids": [
+    {
+      "fluid": "minecraft:water",
+      "amount": 1000
+    },
+    {
+      "fluid": "ae2lithography:oxygen_gas",
+      "amount": 200
+    }
+  ],
+  "result": {
+    "fluid": "ae2lithography:ultrapure_water",
+    "amount": 1000
+  }
+}

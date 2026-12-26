@@ -1,0 +1,22 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "ingredients": [
+    {
+      "item": "ae2lithography:quartz_wafer_carrier",
+      "count": 3
+    },
+    {
+      "item": "ae2lithography:steel_frame",
+      "count": 2
+    },
+    {
+      "item": "ae2lithography:fused_silica_glass",
+      "count": 2
+    }
+  ],
+  "result": {
+    "id": "ae2lithography:upgrade_capacity",
+    "count": 1
+  }
+}

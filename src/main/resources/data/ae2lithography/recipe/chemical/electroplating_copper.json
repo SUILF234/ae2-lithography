@@ -1,0 +1,50 @@
+{
+  "type": "ae2lithography:chemical_synthesis",
+  "tier": 1,
+  "processing_time": 100,
+  "energy": 3200,
+  "ingredients": [
+    {
+      "item": "ae2lithography:copper_powder",
+      "count": 3
+    },
+    {
+      "item": "ae2lithography:photoacid_generator",
+      "count": 1
+    },
+    {
+      "item": "ae2lithography:adhesion_promoter",
+      "count": 1
+    },
+    {
+      "item": "ae2lithography:organics",
+      "count": 2
+    },
+    {
+      "item": "minecraft:lapis_block",
+      "count": 1
+    },
+    {
+      "item": "minecraft:prismarine_crystals",
+      "count": 1
+    },
+    {
+      "item": "minecraft:diamond",
+      "count": 1
+    }
+  ],
+  "fluids": [
+    {
+      "fluid": "ae2lithography:ultrapure_water",
+      "amount": 800
+    },
+    {
+      "fluid": "ae2lithography:hydrogen_gas",
+      "amount": 200
+    }
+  ],
+  "result": {
+    "fluid": "ae2lithography:electroplating_copper",
+    "amount": 1000
+  }
+}

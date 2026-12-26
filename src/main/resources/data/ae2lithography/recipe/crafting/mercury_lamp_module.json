@@ -1,0 +1,30 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "FLF",
+    "UTU",
+    "FGF"
+  ],
+  "key": {
+    "F": {
+      "item": "ae2lithography:steel_frame"
+    },
+    "L": {
+      "item": "ae2lithography:lens_element"
+    },
+    "U": {
+      "item": "ae2lithography:uv_lamp_module"
+    },
+    "T": {
+      "item": "minecraft:tuff"
+    },
+    "G": {
+      "item": "minecraft:ghast_tear"
+    }
+  },
+  "result": {
+    "id": "ae2lithography:mercury_lamp_module",
+    "count": 1
+  }
+}

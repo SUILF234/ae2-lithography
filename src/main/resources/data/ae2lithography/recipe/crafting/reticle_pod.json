@@ -1,0 +1,27 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "FNF",
+    "FGF",
+    "FSF"
+  ],
+  "key": {
+    "F": {
+      "item": "ae2lithography:steel_frame"
+    },
+    "N": {
+      "item": "minecraft:netherite_scrap"
+    },
+    "G": {
+      "item": "ae2:quartz_glass"
+    },
+    "S": {
+      "item": "ae2:fluix_crystal"
+    }
+  },
+  "result": {
+    "id": "ae2lithography:reticle_pod",
+    "count": 1
+  }
+}

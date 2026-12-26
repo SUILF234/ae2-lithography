@@ -1,0 +1,71 @@
+{
+  "type": "ae2lithography:lithography",
+  "station": "assembly_bench",
+  "tier": 1,
+  "processing_time": 300,
+  "energy": 12800,
+  "ingredients": [
+    {
+      "item": "ae2lithography:duv_projection_lens",
+      "count": 4
+    },
+    {
+      "item": "ae2lithography:lens_element",
+      "count": 4
+    },
+    {
+      "item": "ae2lithography:precision_rail",
+      "count": 4
+    },
+    {
+      "item": "ae2lithography:vibration_isolator",
+      "count": 2
+    },
+    {
+      "item": "minecraft:netherite_scrap",
+      "count": 2
+    },
+    {
+      "item": "minecraft:amethyst_shard",
+      "count": 4
+    },
+    {
+      "item": "minecraft:obsidian",
+      "count": 2
+    },
+    {
+      "item": "minecraft:quartz_block",
+      "count": 2
+    },
+    {
+      "item": "minecraft:echo_shard",
+      "count": 1
+    },
+    {
+      "item": "minecraft:diamond",
+      "count": 1
+    },
+    {
+      "item": "minecraft:diamond_block",
+      "count": 1
+    }
+  ],
+  "fluids": [
+    {
+      "fluid": "ae2lithography:immersion_fluid",
+      "amount": 400
+    },
+    {
+      "fluid": "ae2lithography:cleaning_solution",
+      "amount": 400
+    },
+    {
+      "fluid": "ae2lithography:nitrogen_gas",
+      "amount": 400
+    }
+  ],
+  "result": {
+    "item": "ae2lithography:duv_projection_column",
+    "count": 1
+  }
+}

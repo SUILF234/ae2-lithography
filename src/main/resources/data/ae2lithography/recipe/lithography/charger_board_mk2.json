@@ -1,0 +1,75 @@
+{
+  "type": "ae2lithography:lithography",
+  "station": "board_laminator",
+  "tier": 2,
+  "processing_time": 300,
+  "energy": 17000,
+  "ingredients": [
+    {
+      "item": "ae2lithography:hdi_pcb",
+      "count": 2
+    },
+    {
+      "item": "ae2lithography:ic_substrate",
+      "count": 1
+    },
+    {
+      "item": "minecraft:netherite_scrap",
+      "count": 1
+    },
+    {
+      "item": "minecraft:prismarine_crystals",
+      "count": 1
+    },
+    {
+      "item": "minecraft:quartz_block",
+      "count": 1
+    },
+    {
+      "item": "minecraft:blaze_powder",
+      "count": 1
+    },
+    {
+      "item": "minecraft:emerald",
+      "count": 1
+    },
+    {
+      "item": "minecraft:diamond",
+      "count": 1
+    },
+    {
+      "item": "ae2lithography:logic_die",
+      "count": 1
+    },
+    {
+      "item": "ae2:energy_card",
+      "count": 1
+    }
+  ],
+  "fluids": [
+    {
+      "fluid": "ae2lithography:arf_photoresist",
+      "amount": 500
+    },
+    {
+      "fluid": "ae2lithography:electroplating_copper",
+      "amount": 500
+    },
+    {
+      "fluid": "ae2lithography:developer",
+      "amount": 500
+    },
+    {
+      "fluid": "ae2lithography:dielectric_slurry",
+      "amount": 300
+    },
+    {
+      "fluid": "ae2lithography:cleaning_solution",
+      "amount": 400
+    }
+  ],
+  "result": {
+    "item": "ae2lithography:charger_board_mk2",
+    "count": 1
+  }
+}

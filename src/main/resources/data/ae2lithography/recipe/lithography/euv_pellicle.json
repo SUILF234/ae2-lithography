@@ -1,0 +1,67 @@
+{
+  "type": "ae2lithography:lithography",
+  "station": "spin_coater",
+  "tier": 2,
+  "processing_time": 200,
+  "energy": 9500,
+  "ingredients": [
+    {
+      "item": "ae2lithography:fused_silica_glass",
+      "count": 2
+    },
+    {
+      "item": "ae2lithography:pellicle_frame",
+      "count": 1
+    },
+    {
+      "item": "ae2lithography:gold_powder",
+      "count": 1
+    },
+    {
+      "item": "ae2lithography:cleanroom_filter",
+      "count": 1
+    },
+    {
+      "item": "minecraft:netherite_scrap",
+      "count": 1
+    },
+    {
+      "item": "minecraft:amethyst_shard",
+      "count": 1
+    },
+    {
+      "item": "minecraft:ghast_tear",
+      "count": 1
+    },
+    {
+      "item": "minecraft:netherite_ingot",
+      "count": 1
+    },
+    {
+      "item": "minecraft:diamond",
+      "count": 1
+    },
+    {
+      "item": "minecraft:diamond_block",
+      "count": 1
+    }
+  ],
+  "fluids": [
+    {
+      "fluid": "ae2lithography:topcoat_polymer",
+      "amount": 300
+    },
+    {
+      "fluid": "ae2lithography:nitrogen_gas",
+      "amount": 300
+    },
+    {
+      "fluid": "ae2lithography:ultrapure_water",
+      "amount": 300
+    }
+  ],
+  "result": {
+    "item": "ae2lithography:euv_pellicle",
+    "count": 2
+  }
+}

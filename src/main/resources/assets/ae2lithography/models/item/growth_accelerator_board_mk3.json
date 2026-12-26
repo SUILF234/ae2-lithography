@@ -1,0 +1,6 @@
+{
+  "parent": "minecraft:item/generated",
+  "textures": {
+    "layer0": "ae2lithography:item/growth_accelerator_board_mk3"
+  }
+}

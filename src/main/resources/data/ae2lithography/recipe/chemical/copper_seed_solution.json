@@ -1,0 +1,50 @@
+{
+  "type": "ae2lithography:chemical_synthesis",
+  "tier": 1,
+  "processing_time": 90,
+  "energy": 2700,
+  "ingredients": [
+    {
+      "item": "ae2lithography:copper_powder",
+      "count": 2
+    },
+    {
+      "item": "ae2lithography:photoresist_resin",
+      "count": 1
+    },
+    {
+      "item": "ae2lithography:photoacid_generator",
+      "count": 1
+    },
+    {
+      "item": "minecraft:netherite_scrap",
+      "count": 1
+    },
+    {
+      "item": "minecraft:prismarine_crystals",
+      "count": 1
+    },
+    {
+      "item": "minecraft:quartz",
+      "count": 1
+    },
+    {
+      "item": "minecraft:diamond",
+      "count": 1
+    }
+  ],
+  "fluids": [
+    {
+      "fluid": "ae2lithography:ultrapure_water",
+      "amount": 700
+    },
+    {
+      "fluid": "ae2lithography:hydrogen_gas",
+      "amount": 300
+    }
+  ],
+  "result": {
+    "fluid": "ae2lithography:copper_seed_solution",
+    "amount": 1000
+  }
+}

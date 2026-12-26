@@ -1,0 +1,36 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "LNL",
+    "PEQ",
+    "DRD"
+  ],
+  "key": {
+    "L": {
+      "item": "ae2lithography:lens_element"
+    },
+    "N": {
+      "item": "minecraft:netherite_scrap"
+    },
+    "P": {
+      "item": "ae2lithography:power_supply"
+    },
+    "E": {
+      "item": "ae2:engineering_processor"
+    },
+    "Q": {
+      "item": "minecraft:quartz_block"
+    },
+    "D": {
+      "item": "minecraft:diamond_block"
+    },
+    "R": {
+      "item": "ae2lithography:rf_generator"
+    }
+  },
+  "result": {
+    "id": "ae2lithography:duv_laser_module",
+    "count": 1
+  }
+}

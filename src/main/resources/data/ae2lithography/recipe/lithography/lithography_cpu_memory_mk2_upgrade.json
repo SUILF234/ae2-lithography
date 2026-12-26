@@ -1,0 +1,47 @@
+{
+  "type": "ae2lithography:lithography",
+  "station": "assembly_bench",
+  "tier": 2,
+  "processing_time": 200,
+  "energy": 12000,
+  "ingredients": [
+    {
+      "item": "ae2lithography:lithography_cpu_memory_mk1",
+      "count": 1
+    },
+    {
+      "item": "ae2lithography:memory_die",
+      "count": 2
+    },
+    {
+      "item": "ae2:cell_component_16k",
+      "count": 1
+    },
+    {
+      "item": "minecraft:diamond",
+      "count": 1
+    }
+  ],
+  "fluids": [
+    {
+      "fluid": "ae2lithography:arf_photoresist",
+      "amount": 400
+    },
+    {
+      "fluid": "ae2lithography:developer",
+      "amount": 300
+    },
+    {
+      "fluid": "ae2lithography:dielectric_slurry",
+      "amount": 300
+    },
+    {
+      "fluid": "ae2lithography:ultrapure_water",
+      "amount": 400
+    }
+  ],
+  "result": {
+    "item": "ae2lithography:lithography_cpu_memory_mk2",
+    "count": 1
+  }
+}

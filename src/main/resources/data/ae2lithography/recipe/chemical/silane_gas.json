@@ -1,0 +1,46 @@
+{
+  "type": "ae2lithography:chemical_synthesis",
+  "tier": 1,
+  "processing_time": 60,
+  "energy": 1900,
+  "ingredients": [
+    {
+      "item": "ae2lithography:silane_cylinder",
+      "count": 1
+    },
+    {
+      "item": "ae2lithography:quartz_crucible",
+      "count": 1
+    },
+    {
+      "item": "minecraft:tuff",
+      "count": 1
+    },
+    {
+      "item": "minecraft:quartz",
+      "count": 1
+    },
+    {
+      "item": "minecraft:wind_charge",
+      "count": 1
+    },
+    {
+      "item": "minecraft:diamond",
+      "count": 1
+    }
+  ],
+  "fluids": [
+    {
+      "fluid": "ae2lithography:argon_purge",
+      "amount": 500
+    },
+    {
+      "fluid": "ae2lithography:hydrogen_gas",
+      "amount": 500
+    }
+  ],
+  "result": {
+    "fluid": "ae2lithography:silane_gas",
+    "amount": 1000
+  }
+}

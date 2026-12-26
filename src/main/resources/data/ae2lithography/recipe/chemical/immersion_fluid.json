@@ -1,0 +1,54 @@
+{
+  "type": "ae2lithography:chemical_synthesis",
+  "tier": 1,
+  "processing_time": 70,
+  "energy": 2300,
+  "ingredients": [
+    {
+      "item": "ae2lithography:fused_silica_glass",
+      "count": 1
+    },
+    {
+      "item": "ae2lithography:sensitizer_dye",
+      "count": 1
+    },
+    {
+      "item": "ae2lithography:quartz_crucible",
+      "count": 1
+    },
+    {
+      "item": "minecraft:amethyst_shard",
+      "count": 1
+    },
+    {
+      "item": "minecraft:quartz",
+      "count": 1
+    },
+    {
+      "item": "minecraft:ghast_tear",
+      "count": 1
+    },
+    {
+      "item": "minecraft:diamond",
+      "count": 1
+    },
+    {
+      "item": "minecraft:diamond_block",
+      "count": 1
+    }
+  ],
+  "fluids": [
+    {
+      "fluid": "ae2lithography:ultrapure_water",
+      "amount": 900
+    },
+    {
+      "fluid": "ae2lithography:argon_purge",
+      "amount": 100
+    }
+  ],
+  "result": {
+    "fluid": "ae2lithography:immersion_fluid",
+    "amount": 1000
+  }
+}

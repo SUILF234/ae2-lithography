@@ -1,0 +1,55 @@
+{
+  "type": "ae2lithography:lithography",
+  "station": "diffusion_furnace",
+  "tier": 2,
+  "processing_time": 180,
+  "energy": 8000,
+  "ingredients": [
+    {
+      "item": "ae2lithography:doped_wafer",
+      "count": 2
+    },
+    {
+      "item": "ae2lithography:quartz_crucible",
+      "count": 1
+    },
+    {
+      "item": "ae2lithography:fused_silica_glass",
+      "count": 1
+    },
+    {
+      "item": "minecraft:andesite",
+      "count": 2
+    },
+    {
+      "item": "minecraft:magma_cream",
+      "count": 1
+    },
+    {
+      "item": "minecraft:blaze_rod",
+      "count": 1
+    },
+    {
+      "item": "minecraft:diamond",
+      "count": 1
+    }
+  ],
+  "fluids": [
+    {
+      "fluid": "ae2lithography:argon_purge",
+      "amount": 500
+    },
+    {
+      "fluid": "ae2lithography:hydrogen_gas",
+      "amount": 300
+    },
+    {
+      "fluid": "ae2lithography:nitrogen_gas",
+      "amount": 300
+    }
+  ],
+  "result": {
+    "item": "ae2lithography:annealed_wafer",
+    "count": 2
+  }
+}

@@ -1,0 +1,55 @@
+{
+  "type": "ae2lithography:lithography",
+  "station": "metrology_station",
+  "tier": 2,
+  "processing_time": 200,
+  "energy": 10000,
+  "ingredients": [
+    {
+      "item": "ae2lithography:test_wafer",
+      "count": 2
+    },
+    {
+      "item": "minecraft:diamond",
+      "count": 1
+    },
+    {
+      "item": "ae2lithography:copper_powder",
+      "count": 1
+    },
+    {
+      "item": "minecraft:amethyst_shard",
+      "count": 1
+    },
+    {
+      "item": "minecraft:emerald",
+      "count": 1
+    },
+    {
+      "item": "minecraft:ender_pearl",
+      "count": 1
+    }
+  ],
+  "fluids": [
+    {
+      "fluid": "ae2lithography:cmp_slurry",
+      "amount": 300
+    },
+    {
+      "fluid": "ae2lithography:cleaning_solution",
+      "amount": 300
+    },
+    {
+      "fluid": "ae2lithography:nitrogen_gas",
+      "amount": 300
+    },
+    {
+      "fluid": "ae2lithography:ultrapure_water",
+      "amount": 300
+    }
+  ],
+  "result": {
+    "item": "ae2lithography:good_die",
+    "count": 6
+  }
+}

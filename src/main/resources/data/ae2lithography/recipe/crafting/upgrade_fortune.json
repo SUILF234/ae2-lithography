@@ -1,0 +1,22 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "ingredients": [
+    {
+      "item": "ae2:logic_processor",
+      "count": 2
+    },
+    {
+      "item": "ae2lithography:monocrystalline_silicon_ingot",
+      "count": 1
+    },
+    {
+      "item": "minecraft:diamond",
+      "count": 2
+    }
+  ],
+  "result": {
+    "id": "ae2lithography:upgrade_fortune",
+    "count": 1
+  }
+}

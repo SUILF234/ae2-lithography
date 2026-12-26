@@ -1,0 +1,42 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "ingredients": [
+    {
+      "item": "ae2lithography:upgrade_overclock",
+      "count": 1
+    },
+    {
+      "item": "ae2lithography:upgrade_parallel",
+      "count": 1
+    },
+    {
+      "item": "ae2lithography:upgrade_efficiency",
+      "count": 1
+    },
+    {
+      "item": "ae2lithography:upgrade_fluid_saver",
+      "count": 1
+    },
+    {
+      "item": "ae2lithography:upgrade_capacity",
+      "count": 1
+    },
+    {
+      "item": "ae2lithography:upgrade_fortune",
+      "count": 1
+    },
+    {
+      "item": "ae2:speed_card",
+      "count": 1
+    },
+    {
+      "item": "minecraft:nether_star",
+      "count": 1
+    }
+  ],
+  "result": {
+    "id": "ae2lithography:upgrade_creative",
+    "count": 1
+  }
+}

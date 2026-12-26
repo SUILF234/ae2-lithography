@@ -1,0 +1,71 @@
+{
+  "type": "ae2lithography:lithography",
+  "station": "assembly_bench",
+  "tier": 2,
+  "processing_time": 380,
+  "energy": 20000,
+  "ingredients": [
+    {
+      "item": "ae2lithography:euv_drive_laser",
+      "count": 2
+    },
+    {
+      "item": "ae2lithography:euv_tin_source",
+      "count": 4
+    },
+    {
+      "item": "ae2lithography:cryogenic_pump",
+      "count": 4
+    },
+    {
+      "item": "ae2lithography:vacuum_chamber",
+      "count": 2
+    },
+    {
+      "item": "minecraft:end_crystal",
+      "count": 1
+    },
+    {
+      "item": "minecraft:nether_star",
+      "count": 1
+    },
+    {
+      "item": "minecraft:crying_obsidian",
+      "count": 2
+    },
+    {
+      "item": "minecraft:netherite_ingot",
+      "count": 2
+    },
+    {
+      "item": "minecraft:wind_charge",
+      "count": 2
+    },
+    {
+      "item": "minecraft:diamond",
+      "count": 1
+    },
+    {
+      "item": "minecraft:diamond_block",
+      "count": 1
+    }
+  ],
+  "fluids": [
+    {
+      "fluid": "ae2lithography:tin_plasma",
+      "amount": 800
+    },
+    {
+      "fluid": "ae2lithography:hydrogen_gas",
+      "amount": 600
+    },
+    {
+      "fluid": "ae2lithography:argon_purge",
+      "amount": 600
+    }
+  ],
+  "result": {
+    "item": "ae2lithography:euv_source_vessel",
+    "count": 1
+  }
+}

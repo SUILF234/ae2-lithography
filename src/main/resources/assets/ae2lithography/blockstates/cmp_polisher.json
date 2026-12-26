@@ -1,0 +1,84 @@
+{
+  "variants": {
+    "facing=north,formed=false,lit=false": {
+      "model": "ae2lithography:block/cmp_polisher",
+      "y": 0,
+      "uvlock": true
+    },
+    "facing=north,formed=false,lit=true": {
+      "model": "ae2lithography:block/cmp_polisher_on",
+      "y": 0,
+      "uvlock": true
+    },
+    "facing=north,formed=true,lit=false": {
+      "model": "ae2lithography:block/cmp_polisher",
+      "y": 0,
+      "uvlock": true
+    },
+    "facing=north,formed=true,lit=true": {
+      "model": "ae2lithography:block/cmp_polisher_on",
+      "y": 0,
+      "uvlock": true
+    },
+    "facing=east,formed=false,lit=false": {
+      "model": "ae2lithography:block/cmp_polisher",
+      "y": 90,
+      "uvlock": true
+    },
+    "facing=east,formed=false,lit=true": {
+      "model": "ae2lithography:block/cmp_polisher_on",
+      "y": 90,
+      "uvlock": true
+    },
+    "facing=east,formed=true,lit=false": {
+      "model": "ae2lithography:block/cmp_polisher",
+      "y": 90,
+      "uvlock": true
+    },
+    "facing=east,formed=true,lit=true": {
+      "model": "ae2lithography:block/cmp_polisher_on",
+      "y": 90,
+      "uvlock": true
+    },
+    "facing=south,formed=false,lit=false": {
+      "model": "ae2lithography:block/cmp_polisher",
+      "y": 180,
+      "uvlock": true
+    },
+    "facing=south,formed=false,lit=true": {
+      "model": "ae2lithography:block/cmp_polisher_on",
+      "y": 180,
+      "uvlock": true
+    },
+    "facing=south,formed=true,lit=false": {
+      "model": "ae2lithography:block/cmp_polisher",
+      "y": 180,
+      "uvlock": true
+    },
+    "facing=south,formed=true,lit=true": {
+      "model": "ae2lithography:block/cmp_polisher_on",
+      "y": 180,
+      "uvlock": true
+    },
+    "facing=west,formed=false,lit=false": {
+      "model": "ae2lithography:block/cmp_polisher",
+      "y": 270,
+      "uvlock": true
+    },
+    "facing=west,formed=false,lit=true": {
+      "model": "ae2lithography:block/cmp_polisher_on",
+      "y": 270,
+      "uvlock": true
+    },
+    "facing=west,formed=true,lit=false": {
+      "model": "ae2lithography:block/cmp_polisher",
+      "y": 270,
+      "uvlock": true
+    },
+    "facing=west,formed=true,lit=true": {
+      "model": "ae2lithography:block/cmp_polisher_on",
+      "y": 270,
+      "uvlock": true
+    }
+  }
+}

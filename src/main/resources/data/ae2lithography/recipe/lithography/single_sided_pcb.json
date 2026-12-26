@@ -1,0 +1,67 @@
+{
+  "type": "ae2lithography:lithography",
+  "station": "pcb_line",
+  "tier": 1,
+  "processing_time": 200,
+  "energy": 6200,
+  "ingredients": [
+    {
+      "item": "ae2lithography:base_circuit_board",
+      "count": 2
+    },
+    {
+      "item": "ae2lithography:copper_powder",
+      "count": 2
+    },
+    {
+      "item": "ae2lithography:gold_powder",
+      "count": 1
+    },
+    {
+      "item": "minecraft:cobblestone",
+      "count": 1
+    },
+    {
+      "item": "ae2lithography:organics",
+      "count": 1
+    },
+    {
+      "item": "minecraft:amethyst_shard",
+      "count": 1
+    },
+    {
+      "item": "minecraft:terracotta",
+      "count": 1
+    },
+    {
+      "item": "minecraft:prismarine_shard",
+      "count": 1
+    },
+    {
+      "item": "minecraft:diamond",
+      "count": 1
+    }
+  ],
+  "fluids": [
+    {
+      "fluid": "ae2lithography:copper_seed_solution",
+      "amount": 300
+    },
+    {
+      "fluid": "ae2lithography:electroplating_copper",
+      "amount": 400
+    },
+    {
+      "fluid": "ae2lithography:developer",
+      "amount": 300
+    },
+    {
+      "fluid": "ae2lithography:cleaning_solution",
+      "amount": 200
+    }
+  ],
+  "result": {
+    "item": "ae2lithography:single_sided_pcb",
+    "count": 2
+  }
+}

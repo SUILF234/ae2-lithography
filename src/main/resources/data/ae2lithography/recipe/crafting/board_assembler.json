@@ -1,0 +1,38 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "ingredients": [
+    {
+      "item": "ae2lithography:steel_frame",
+      "count": 2
+    },
+    {
+      "item": "ae2lithography:cleanroom_casing",
+      "count": 1
+    },
+    {
+      "item": "ae2lithography:wafer_stage",
+      "count": 1
+    },
+    {
+      "item": "ae2lithography:precision_rail",
+      "count": 2
+    },
+    {
+      "item": "ae2lithography:gas_manifold",
+      "count": 1
+    },
+    {
+      "item": "ae2:calculation_processor",
+      "count": 1
+    },
+    {
+      "item": "minecraft:terracotta",
+      "count": 2
+    }
+  ],
+  "result": {
+    "id": "ae2lithography:board_assembler",
+    "count": 1
+  }
+}

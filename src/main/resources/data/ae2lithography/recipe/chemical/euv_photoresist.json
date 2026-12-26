@@ -1,0 +1,66 @@
+{
+  "type": "ae2lithography:chemical_synthesis",
+  "tier": 1,
+  "processing_time": 150,
+  "energy": 6400,
+  "ingredients": [
+    {
+      "item": "ae2lithography:photoacid_generator",
+      "count": 4
+    },
+    {
+      "item": "ae2lithography:quencher_molecule",
+      "count": 2
+    },
+    {
+      "item": "ae2lithography:sensitizer_dye",
+      "count": 2
+    },
+    {
+      "item": "ae2lithography:photoresist_resin",
+      "count": 2
+    },
+    {
+      "item": "ae2lithography:organics",
+      "count": 4
+    },
+    {
+      "item": "minecraft:netherite_scrap",
+      "count": 1
+    },
+    {
+      "item": "minecraft:dragon_breath",
+      "count": 1
+    },
+    {
+      "item": "minecraft:ghast_tear",
+      "count": 1
+    },
+    {
+      "item": "minecraft:diamond",
+      "count": 1
+    },
+    {
+      "item": "minecraft:diamond_block",
+      "count": 1
+    }
+  ],
+  "fluids": [
+    {
+      "fluid": "ae2lithography:arf_photoresist",
+      "amount": 300
+    },
+    {
+      "fluid": "ae2lithography:ultrapure_water",
+      "amount": 500
+    },
+    {
+      "fluid": "ae2lithography:nitrogen_gas",
+      "amount": 200
+    }
+  ],
+  "result": {
+    "fluid": "ae2lithography:euv_photoresist",
+    "amount": 1000
+  }
+}

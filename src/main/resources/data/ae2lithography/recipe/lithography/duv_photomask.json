@@ -1,0 +1,71 @@
+{
+  "type": "ae2lithography:lithography",
+  "station": "plasma_etcher",
+  "tier": 1,
+  "processing_time": 160,
+  "energy": 4400,
+  "ingredients": [
+    {
+      "item": "ae2lithography:mask_blank",
+      "count": 1
+    },
+    {
+      "item": "ae2lithography:photoresist_resin",
+      "count": 1
+    },
+    {
+      "item": "ae2lithography:adhesion_promoter",
+      "count": 1
+    },
+    {
+      "item": "ae2lithography:quartz_crucible",
+      "count": 1
+    },
+    {
+      "item": "minecraft:amethyst_shard",
+      "count": 1
+    },
+    {
+      "item": "ae2lithography:organics",
+      "count": 1
+    },
+    {
+      "item": "minecraft:quartz_block",
+      "count": 1
+    },
+    {
+      "item": "minecraft:obsidian",
+      "count": 1
+    },
+    {
+      "item": "minecraft:diamond",
+      "count": 1
+    },
+    {
+      "item": "minecraft:diamond_block",
+      "count": 1
+    }
+  ],
+  "fluids": [
+    {
+      "fluid": "ae2lithography:positive_photoresist",
+      "amount": 300
+    },
+    {
+      "fluid": "ae2lithography:developer",
+      "amount": 300
+    },
+    {
+      "fluid": "ae2lithography:buffered_hf",
+      "amount": 200
+    },
+    {
+      "fluid": "ae2lithography:cleaning_solution",
+      "amount": 200
+    }
+  ],
+  "result": {
+    "item": "ae2lithography:duv_photomask",
+    "count": 2
+  }
+}

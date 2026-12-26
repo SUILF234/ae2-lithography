@@ -1,0 +1,71 @@
+{
+  "type": "ae2lithography:lithography",
+  "station": "assembly_bench",
+  "tier": 2,
+  "processing_time": 340,
+  "energy": 18000,
+  "ingredients": [
+    {
+      "item": "ae2lithography:euv_collector_mirror",
+      "count": 4
+    },
+    {
+      "item": "ae2lithography:fused_silica_glass",
+      "count": 4
+    },
+    {
+      "item": "ae2lithography:vibration_isolator",
+      "count": 2
+    },
+    {
+      "item": "minecraft:end_crystal",
+      "count": 1
+    },
+    {
+      "item": "minecraft:netherite_scrap",
+      "count": 2
+    },
+    {
+      "item": "minecraft:amethyst_shard",
+      "count": 2
+    },
+    {
+      "item": "minecraft:crying_obsidian",
+      "count": 2
+    },
+    {
+      "item": "minecraft:netherite_ingot",
+      "count": 2
+    },
+    {
+      "item": "minecraft:ender_pearl",
+      "count": 2
+    },
+    {
+      "item": "minecraft:diamond",
+      "count": 1
+    },
+    {
+      "item": "minecraft:diamond_block",
+      "count": 1
+    }
+  ],
+  "fluids": [
+    {
+      "fluid": "ae2lithography:supercritical_co2",
+      "amount": 600
+    },
+    {
+      "fluid": "ae2lithography:nitrogen_gas",
+      "amount": 400
+    },
+    {
+      "fluid": "ae2lithography:cleaning_solution",
+      "amount": 400
+    }
+  ],
+  "result": {
+    "item": "ae2lithography:euv_collector_assembly",
+    "count": 1
+  }
+}

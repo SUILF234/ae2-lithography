@@ -1,0 +1,63 @@
+{
+  "type": "ae2lithography:lithography",
+  "station": "litho",
+  "tier": 2,
+  "processing_time": 220,
+  "energy": 11000,
+  "ingredients": [
+    {
+      "item": "ae2lithography:good_die",
+      "count": 2
+    },
+    {
+      "item": "ae2lithography:cobalt_powder",
+      "count": 1
+    },
+    {
+      "item": "ae2lithography:copper_powder",
+      "count": 1
+    },
+    {
+      "item": "ae2lithography:tungsten_powder",
+      "count": 1
+    },
+    {
+      "item": "minecraft:netherite_scrap",
+      "count": 1
+    },
+    {
+      "item": "minecraft:echo_shard",
+      "count": 1
+    },
+    {
+      "item": "minecraft:quartz_block",
+      "count": 1
+    },
+    {
+      "item": "minecraft:diamond",
+      "count": 1
+    }
+  ],
+  "fluids": [
+    {
+      "fluid": "ae2lithography:copper_seed_solution",
+      "amount": 300
+    },
+    {
+      "fluid": "ae2lithography:tungsten_slurry",
+      "amount": 300
+    },
+    {
+      "fluid": "ae2lithography:dielectric_slurry",
+      "amount": 300
+    },
+    {
+      "fluid": "ae2lithography:nitrogen_gas",
+      "amount": 300
+    }
+  ],
+  "result": {
+    "item": "ae2lithography:memory_die",
+    "count": 2
+  }
+}

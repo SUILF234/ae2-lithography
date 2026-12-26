@@ -1,0 +1,55 @@
+{
+  "type": "ae2lithography:lithography",
+  "station": "plasma_etcher",
+  "tier": 1,
+  "processing_time": 160,
+  "energy": 4400,
+  "ingredients": [
+    {
+      "item": "ae2lithography:developed_wafer",
+      "count": 2
+    },
+    {
+      "item": "ae2lithography:fused_silica_glass",
+      "count": 1
+    },
+    {
+      "item": "ae2lithography:steel_frame",
+      "count": 1
+    },
+    {
+      "item": "minecraft:tuff",
+      "count": 2
+    },
+    {
+      "item": "minecraft:prismarine_shard",
+      "count": 1
+    },
+    {
+      "item": "minecraft:wind_charge",
+      "count": 1
+    },
+    {
+      "item": "minecraft:diamond",
+      "count": 1
+    }
+  ],
+  "fluids": [
+    {
+      "fluid": "ae2lithography:plasma_etchant",
+      "amount": 500
+    },
+    {
+      "fluid": "ae2lithography:buffered_hf",
+      "amount": 300
+    },
+    {
+      "fluid": "ae2lithography:argon_purge",
+      "amount": 300
+    }
+  ],
+  "result": {
+    "item": "ae2lithography:etched_wafer",
+    "count": 2
+  }
+}

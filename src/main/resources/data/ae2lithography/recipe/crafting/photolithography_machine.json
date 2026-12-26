@@ -1,0 +1,46 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "ingredients": [
+    {
+      "item": "ae2lithography:lithography_frame",
+      "count": 2
+    },
+    {
+      "item": "ae2lithography:lithography_casing",
+      "count": 2
+    },
+    {
+      "item": "ae2lithography:wafer_load_port",
+      "count": 1
+    },
+    {
+      "item": "ae2lithography:energy_inlet_port",
+      "count": 1
+    },
+    {
+      "item": "ae2lithography:alignment_system",
+      "count": 1
+    },
+    {
+      "item": "ae2:engineering_processor",
+      "count": 1
+    },
+    {
+      "item": "ae2lithography:organics",
+      "count": 4
+    },
+    {
+      "item": "minecraft:amethyst_shard",
+      "count": 2
+    },
+    {
+      "item": "minecraft:netherite_scrap",
+      "count": 1
+    }
+  ],
+  "result": {
+    "id": "ae2lithography:photolithography_machine",
+    "count": 1
+  }
+}

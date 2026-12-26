@@ -1,0 +1,30 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "CDC",
+    "MLM",
+    "CEC"
+  ],
+  "key": {
+    "C": {
+      "item": "ae2lithography:euv_collector_mirror"
+    },
+    "D": {
+      "item": "minecraft:diamond_block"
+    },
+    "M": {
+      "item": "ae2lithography:mirror_coating"
+    },
+    "L": {
+      "item": "ae2lithography:duv_projection_lens"
+    },
+    "E": {
+      "item": "minecraft:end_crystal"
+    }
+  },
+  "result": {
+    "id": "ae2lithography:euv_projection_lens",
+    "count": 1
+  }
+}

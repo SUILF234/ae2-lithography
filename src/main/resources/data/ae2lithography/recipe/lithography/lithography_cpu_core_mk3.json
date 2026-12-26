@@ -1,0 +1,63 @@
+{
+  "type": "ae2lithography:lithography",
+  "station": "assembly_bench",
+  "tier": 3,
+  "processing_time": 520,
+  "energy": 46000,
+  "ingredients": [
+    {
+      "item": "ae2lithography:silicon_interposer",
+      "count": 2
+    },
+    {
+      "item": "ae2lithography:accelerator_die",
+      "count": 2
+    },
+    {
+      "item": "ae2lithography:quantum_die",
+      "count": 1
+    },
+    {
+      "item": "minecraft:nether_star",
+      "count": 1
+    },
+    {
+      "item": "minecraft:end_crystal",
+      "count": 1
+    },
+    {
+      "item": "minecraft:diamond",
+      "count": 1
+    }
+  ],
+  "fluids": [
+    {
+      "fluid": "ae2lithography:euv_photoresist",
+      "amount": 300
+    },
+    {
+      "fluid": "ae2lithography:copper_seed_solution",
+      "amount": 500
+    },
+    {
+      "fluid": "ae2lithography:supercritical_co2",
+      "amount": 300
+    },
+    {
+      "fluid": "ae2lithography:euv_release_agent",
+      "amount": 200
+    },
+    {
+      "fluid": "ae2lithography:immersion_fluid",
+      "amount": 300
+    },
+    {
+      "fluid": "ae2lithography:ultrapure_water",
+      "amount": 400
+    }
+  ],
+  "result": {
+    "item": "ae2lithography:lithography_cpu_core_mk3",
+    "count": 1
+  }
+}

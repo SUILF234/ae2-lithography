@@ -1,0 +1,71 @@
+{
+  "type": "ae2lithography:lithography",
+  "station": "pcb_line",
+  "tier": 2,
+  "processing_time": 320,
+  "energy": 16500,
+  "ingredients": [
+    {
+      "item": "ae2lithography:multilayer_pcb",
+      "count": 2
+    },
+    {
+      "item": "ae2lithography:copper_powder",
+      "count": 2
+    },
+    {
+      "item": "ae2lithography:silicon_interposer",
+      "count": 1
+    },
+    {
+      "item": "ae2lithography:gold_powder",
+      "count": 1
+    },
+    {
+      "item": "minecraft:amethyst_shard",
+      "count": 1
+    },
+    {
+      "item": "minecraft:netherite_scrap",
+      "count": 1
+    },
+    {
+      "item": "minecraft:quartz_block",
+      "count": 1
+    },
+    {
+      "item": "minecraft:prismarine_crystals",
+      "count": 1
+    },
+    {
+      "item": "minecraft:diamond",
+      "count": 1
+    },
+    {
+      "item": "minecraft:diamond_block",
+      "count": 1
+    }
+  ],
+  "fluids": [
+    {
+      "fluid": "ae2lithography:copper_seed_solution",
+      "amount": 500
+    },
+    {
+      "fluid": "ae2lithography:electroplating_copper",
+      "amount": 500
+    },
+    {
+      "fluid": "ae2lithography:developer",
+      "amount": 300
+    },
+    {
+      "fluid": "ae2lithography:dielectric_slurry",
+      "amount": 300
+    }
+  ],
+  "result": {
+    "item": "ae2lithography:hdi_pcb",
+    "count": 2
+  }
+}

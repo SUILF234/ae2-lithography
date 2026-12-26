@@ -1,0 +1,30 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "FOF",
+    "NGN",
+    "FDF"
+  ],
+  "key": {
+    "F": {
+      "item": "ae2lithography:fused_silica_glass"
+    },
+    "O": {
+      "item": "minecraft:obsidian"
+    },
+    "N": {
+      "item": "minecraft:andesite"
+    },
+    "G": {
+      "item": "ae2:quartz_glass"
+    },
+    "D": {
+      "item": "minecraft:diamond_block"
+    }
+  },
+  "result": {
+    "id": "ae2lithography:quartz_crucible",
+    "count": 1
+  }
+}

@@ -1,0 +1,34 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "ingredients": [
+    {
+      "item": "ae2lithography:steel_frame",
+      "count": 2
+    },
+    {
+      "item": "ae2lithography:cleanroom_casing",
+      "count": 1
+    },
+    {
+      "item": "ae2lithography:wafer_stage",
+      "count": 1
+    },
+    {
+      "item": "ae2lithography:quartz_crucible",
+      "count": 2
+    },
+    {
+      "item": "ae2lithography:temperature_controller",
+      "count": 2
+    },
+    {
+      "item": "ae2lithography:power_supply",
+      "count": 1
+    }
+  ],
+  "result": {
+    "id": "ae2lithography:crystal_grower",
+    "count": 1
+  }
+}

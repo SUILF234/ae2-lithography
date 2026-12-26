@@ -1,0 +1,30 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "FDF",
+    "GWG",
+    "FLF"
+  ],
+  "key": {
+    "F": {
+      "item": "ae2lithography:steel_frame"
+    },
+    "D": {
+      "item": "minecraft:diamond"
+    },
+    "G": {
+      "item": "ae2:quartz_glass"
+    },
+    "W": {
+      "item": "ae2lithography:cleanroom_filter"
+    },
+    "L": {
+      "item": "minecraft:sea_lantern"
+    }
+  },
+  "result": {
+    "id": "ae2lithography:cleanroom_casing",
+    "count": 6
+  }
+}

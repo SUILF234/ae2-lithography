@@ -1,0 +1,30 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "ingredients": [
+    {
+      "item": "minecraft:sand",
+      "count": 2
+    },
+    {
+      "item": "minecraft:cobblestone",
+      "count": 1
+    },
+    {
+      "item": "ae2:certus_quartz_dust",
+      "count": 2
+    },
+    {
+      "item": "minecraft:soul_sand",
+      "count": 1
+    },
+    {
+      "item": "minecraft:diamond",
+      "count": 1
+    }
+  ],
+  "result": {
+    "id": "ae2lithography:raw_silicon",
+    "count": 2
+  }
+}

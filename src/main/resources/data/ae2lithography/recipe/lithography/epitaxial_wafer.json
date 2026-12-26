@@ -1,0 +1,63 @@
+{
+  "type": "ae2lithography:lithography",
+  "station": "diffusion_furnace",
+  "tier": 2,
+  "processing_time": 200,
+  "energy": 9500,
+  "ingredients": [
+    {
+      "item": "ae2lithography:polished_silicon_wafer",
+      "count": 2
+    },
+    {
+      "item": "ae2lithography:silane_cylinder",
+      "count": 1
+    },
+    {
+      "item": "ae2lithography:boron_source",
+      "count": 1
+    },
+    {
+      "item": "ae2lithography:gallium_source",
+      "count": 1
+    },
+    {
+      "item": "minecraft:cobbled_deepslate",
+      "count": 1
+    },
+    {
+      "item": "minecraft:amethyst_shard",
+      "count": 1
+    },
+    {
+      "item": "minecraft:blaze_powder",
+      "count": 1
+    },
+    {
+      "item": "minecraft:quartz",
+      "count": 1
+    },
+    {
+      "item": "minecraft:diamond",
+      "count": 1
+    }
+  ],
+  "fluids": [
+    {
+      "fluid": "ae2lithography:silane_gas",
+      "amount": 500
+    },
+    {
+      "fluid": "ae2lithography:hydrogen_gas",
+      "amount": 500
+    },
+    {
+      "fluid": "ae2lithography:argon_purge",
+      "amount": 300
+    }
+  ],
+  "result": {
+    "item": "ae2lithography:epitaxial_wafer",
+    "count": 2
+  }
+}

@@ -1,0 +1,50 @@
+{
+  "type": "ae2lithography:chemical_synthesis",
+  "tier": 1,
+  "processing_time": 100,
+  "energy": 3800,
+  "ingredients": [
+    {
+      "item": "ae2lithography:tin_droplet",
+      "count": 4
+    },
+    {
+      "item": "ae2lithography:quartz_crucible",
+      "count": 1
+    },
+    {
+      "item": "minecraft:tuff",
+      "count": 1
+    },
+    {
+      "item": "minecraft:blaze_powder",
+      "count": 1
+    },
+    {
+      "item": "minecraft:wind_charge",
+      "count": 1
+    },
+    {
+      "item": "minecraft:diamond",
+      "count": 1
+    }
+  ],
+  "fluids": [
+    {
+      "fluid": "ae2lithography:argon_purge",
+      "amount": 500
+    },
+    {
+      "fluid": "ae2lithography:hydrogen_gas",
+      "amount": 300
+    },
+    {
+      "fluid": "ae2lithography:oxygen_gas",
+      "amount": 200
+    }
+  ],
+  "result": {
+    "fluid": "ae2lithography:tin_plasma",
+    "amount": 1000
+  }
+}

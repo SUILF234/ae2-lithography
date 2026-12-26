@@ -1,0 +1,27 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "GAG",
+    "QDQ",
+    "GAG"
+  ],
+  "key": {
+    "G": {
+      "item": "ae2lithography:fused_silica_glass"
+    },
+    "A": {
+      "item": "minecraft:amethyst_shard"
+    },
+    "Q": {
+      "item": "minecraft:quartz_block"
+    },
+    "D": {
+      "item": "minecraft:diamond_block"
+    }
+  },
+  "result": {
+    "id": "ae2lithography:quartz_lens_blank",
+    "count": 1
+  }
+}

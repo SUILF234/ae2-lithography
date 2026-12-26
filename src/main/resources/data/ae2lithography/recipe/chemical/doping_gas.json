@@ -1,0 +1,58 @@
+{
+  "type": "ae2lithography:chemical_synthesis",
+  "tier": 1,
+  "processing_time": 100,
+  "energy": 3300,
+  "ingredients": [
+    {
+      "item": "ae2lithography:phosphorus_source",
+      "count": 2
+    },
+    {
+      "item": "ae2lithography:arsenic_source",
+      "count": 1
+    },
+    {
+      "item": "ae2lithography:boron_source",
+      "count": 1
+    },
+    {
+      "item": "ae2lithography:gallium_source",
+      "count": 1
+    },
+    {
+      "item": "minecraft:netherite_scrap",
+      "count": 1
+    },
+    {
+      "item": "minecraft:andesite",
+      "count": 1
+    },
+    {
+      "item": "minecraft:lapis_block",
+      "count": 1
+    },
+    {
+      "item": "minecraft:blaze_powder",
+      "count": 1
+    },
+    {
+      "item": "minecraft:diamond",
+      "count": 1
+    }
+  ],
+  "fluids": [
+    {
+      "fluid": "ae2lithography:argon_purge",
+      "amount": 500
+    },
+    {
+      "fluid": "ae2lithography:nitrogen_gas",
+      "amount": 500
+    }
+  ],
+  "result": {
+    "fluid": "ae2lithography:doping_gas",
+    "amount": 1000
+  }
+}

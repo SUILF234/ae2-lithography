@@ -1,0 +1,59 @@
+{
+  "type": "ae2lithography:lithography",
+  "station": "crystal_grower",
+  "tier": 1,
+  "processing_time": 120,
+  "energy": 3000,
+  "ingredients": [
+    {
+      "item": "ae2lithography:monocrystalline_silicon_ingot",
+      "count": 1
+    },
+    {
+      "item": "ae2lithography:copper_powder",
+      "count": 1
+    },
+    {
+      "item": "ae2lithography:fused_silica_glass",
+      "count": 1
+    },
+    {
+      "item": "minecraft:andesite",
+      "count": 2
+    },
+    {
+      "item": "minecraft:tuff",
+      "count": 2
+    },
+    {
+      "item": "minecraft:quartz",
+      "count": 1
+    },
+    {
+      "item": "minecraft:obsidian",
+      "count": 1
+    },
+    {
+      "item": "minecraft:diamond",
+      "count": 1
+    }
+  ],
+  "fluids": [
+    {
+      "fluid": "ae2lithography:ultrapure_water",
+      "amount": 500
+    },
+    {
+      "fluid": "ae2lithography:cleaning_solution",
+      "amount": 300
+    },
+    {
+      "fluid": "ae2lithography:argon_purge",
+      "amount": 200
+    }
+  ],
+  "result": {
+    "item": "ae2lithography:silicon_wafer",
+    "count": 2
+  }
+}

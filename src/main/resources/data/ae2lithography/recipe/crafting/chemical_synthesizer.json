@@ -1,0 +1,46 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "ingredients": [
+    {
+      "item": "ae2lithography:steel_frame",
+      "count": 2
+    },
+    {
+      "item": "ae2lithography:lithography_casing",
+      "count": 1
+    },
+    {
+      "item": "ae2lithography:cleanroom_casing",
+      "count": 1
+    },
+    {
+      "item": "ae2lithography:chemical_inlet_port",
+      "count": 1
+    },
+    {
+      "item": "ae2lithography:product_outlet_port",
+      "count": 1
+    },
+    {
+      "item": "ae2lithography:temperature_controller",
+      "count": 1
+    },
+    {
+      "item": "ae2:engineering_processor",
+      "count": 1
+    },
+    {
+      "item": "ae2lithography:organics",
+      "count": 4
+    },
+    {
+      "item": "minecraft:amethyst_shard",
+      "count": 2
+    }
+  ],
+  "result": {
+    "id": "ae2lithography:chemical_synthesizer",
+    "count": 1
+  }
+}

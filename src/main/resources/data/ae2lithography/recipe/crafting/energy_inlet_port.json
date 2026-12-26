@@ -1,0 +1,30 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "FEF",
+    "RCR",
+    "FLF"
+  ],
+  "key": {
+    "F": {
+      "item": "ae2lithography:steel_frame"
+    },
+    "E": {
+      "item": "ae2:energy_cell"
+    },
+    "R": {
+      "item": "ae2lithography:power_supply"
+    },
+    "C": {
+      "item": "minecraft:copper_ingot"
+    },
+    "L": {
+      "item": "minecraft:lapis_block"
+    }
+  },
+  "result": {
+    "id": "ae2lithography:energy_inlet_port",
+    "count": 2
+  }
+}

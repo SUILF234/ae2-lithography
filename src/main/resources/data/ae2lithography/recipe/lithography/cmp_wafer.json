@@ -1,0 +1,59 @@
+{
+  "type": "ae2lithography:lithography",
+  "station": "cmp_polisher",
+  "tier": 2,
+  "processing_time": 200,
+  "energy": 9500,
+  "ingredients": [
+    {
+      "item": "ae2lithography:electroplated_wafer",
+      "count": 2
+    },
+    {
+      "item": "ae2lithography:cerium_oxide_powder",
+      "count": 1
+    },
+    {
+      "item": "ae2lithography:silica_nanopowder",
+      "count": 1
+    },
+    {
+      "item": "minecraft:tuff",
+      "count": 2
+    },
+    {
+      "item": "minecraft:andesite",
+      "count": 1
+    },
+    {
+      "item": "minecraft:prismarine_shard",
+      "count": 1
+    },
+    {
+      "item": "minecraft:prismarine_crystals",
+      "count": 1
+    },
+    {
+      "item": "minecraft:diamond",
+      "count": 1
+    }
+  ],
+  "fluids": [
+    {
+      "fluid": "ae2lithography:cmp_slurry",
+      "amount": 600
+    },
+    {
+      "fluid": "ae2lithography:dielectric_slurry",
+      "amount": 300
+    },
+    {
+      "fluid": "ae2lithography:ultrapure_water",
+      "amount": 500
+    }
+  ],
+  "result": {
+    "item": "ae2lithography:cmp_wafer",
+    "count": 2
+  }
+}

@@ -1,0 +1,96 @@
+{
+  "variants": {
+    "facing=north,formed=false,powered=false": {
+      "model": "ae2lithography:block/lithography_cpu_monitor"
+    },
+    "facing=north,formed=false,powered=true": {
+      "model": "ae2lithography:block/lithography_cpu_monitor_on"
+    },
+    "facing=north,formed=true,powered=false": {
+      "model": "ae2lithography:block/lithography_cpu_monitor"
+    },
+    "facing=north,formed=true,powered=true": {
+      "model": "ae2lithography:block/lithography_cpu_monitor_on"
+    },
+    "facing=east,formed=false,powered=false": {
+      "model": "ae2lithography:block/lithography_cpu_monitor",
+      "y": 90
+    },
+    "facing=east,formed=false,powered=true": {
+      "model": "ae2lithography:block/lithography_cpu_monitor_on",
+      "y": 90
+    },
+    "facing=east,formed=true,powered=false": {
+      "model": "ae2lithography:block/lithography_cpu_monitor",
+      "y": 90
+    },
+    "facing=east,formed=true,powered=true": {
+      "model": "ae2lithography:block/lithography_cpu_monitor_on",
+      "y": 90
+    },
+    "facing=south,formed=false,powered=false": {
+      "model": "ae2lithography:block/lithography_cpu_monitor",
+      "y": 180
+    },
+    "facing=south,formed=false,powered=true": {
+      "model": "ae2lithography:block/lithography_cpu_monitor_on",
+      "y": 180
+    },
+    "facing=south,formed=true,powered=false": {
+      "model": "ae2lithography:block/lithography_cpu_monitor",
+      "y": 180
+    },
+    "facing=south,formed=true,powered=true": {
+      "model": "ae2lithography:block/lithography_cpu_monitor_on",
+      "y": 180
+    },
+    "facing=west,formed=false,powered=false": {
+      "model": "ae2lithography:block/lithography_cpu_monitor",
+      "y": 270
+    },
+    "facing=west,formed=false,powered=true": {
+      "model": "ae2lithography:block/lithography_cpu_monitor_on",
+      "y": 270
+    },
+    "facing=west,formed=true,powered=false": {
+      "model": "ae2lithography:block/lithography_cpu_monitor",
+      "y": 270
+    },
+    "facing=west,formed=true,powered=true": {
+      "model": "ae2lithography:block/lithography_cpu_monitor_on",
+      "y": 270
+    },
+    "facing=up,formed=false,powered=false": {
+      "model": "ae2lithography:block/lithography_cpu_monitor",
+      "x": -90
+    },
+    "facing=up,formed=false,powered=true": {
+      "model": "ae2lithography:block/lithography_cpu_monitor_on",
+      "x": -90
+    },
+    "facing=up,formed=true,powered=false": {
+      "model": "ae2lithography:block/lithography_cpu_monitor",
+      "x": -90
+    },
+    "facing=up,formed=true,powered=true": {
+      "model": "ae2lithography:block/lithography_cpu_monitor_on",
+      "x": -90
+    },
+    "facing=down,formed=false,powered=false": {
+      "model": "ae2lithography:block/lithography_cpu_monitor",
+      "x": 90
+    },
+    "facing=down,formed=false,powered=true": {
+      "model": "ae2lithography:block/lithography_cpu_monitor_on",
+      "x": 90
+    },
+    "facing=down,formed=true,powered=false": {
+      "model": "ae2lithography:block/lithography_cpu_monitor",
+      "x": 90
+    },
+    "facing=down,formed=true,powered=true": {
+      "model": "ae2lithography:block/lithography_cpu_monitor_on",
+      "x": 90
+    }
+  }
+}

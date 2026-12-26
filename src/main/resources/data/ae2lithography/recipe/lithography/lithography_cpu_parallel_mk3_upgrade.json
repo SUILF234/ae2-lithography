@@ -1,0 +1,51 @@
+{
+  "type": "ae2lithography:lithography",
+  "station": "assembly_bench",
+  "tier": 3,
+  "processing_time": 400,
+  "energy": 34000,
+  "ingredients": [
+    {
+      "item": "ae2lithography:lithography_cpu_parallel_mk2",
+      "count": 1
+    },
+    {
+      "item": "ae2lithography:accelerator_die",
+      "count": 4
+    },
+    {
+      "item": "ae2lithography:quantum_die",
+      "count": 1
+    },
+    {
+      "item": "minecraft:diamond",
+      "count": 1
+    }
+  ],
+  "fluids": [
+    {
+      "fluid": "ae2lithography:euv_photoresist",
+      "amount": 300
+    },
+    {
+      "fluid": "ae2lithography:copper_seed_solution",
+      "amount": 500
+    },
+    {
+      "fluid": "ae2lithography:supercritical_co2",
+      "amount": 300
+    },
+    {
+      "fluid": "ae2lithography:immersion_fluid",
+      "amount": 300
+    },
+    {
+      "fluid": "ae2lithography:ultrapure_water",
+      "amount": 400
+    }
+  ],
+  "result": {
+    "item": "ae2lithography:lithography_cpu_parallel_mk3",
+    "count": 1
+  }
+}

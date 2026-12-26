@@ -1,0 +1,83 @@
+{
+  "type": "ae2lithography:lithography",
+  "station": "board_sealer",
+  "tier": 3,
+  "processing_time": 460,
+  "energy": 38000,
+  "ingredients": [
+    {
+      "item": "ae2lithography:silicon_interposer",
+      "count": 2
+    },
+    {
+      "item": "minecraft:nether_star",
+      "count": 1
+    },
+    {
+      "item": "minecraft:end_crystal",
+      "count": 1
+    },
+    {
+      "item": "minecraft:netherite_ingot",
+      "count": 1
+    },
+    {
+      "item": "minecraft:crying_obsidian",
+      "count": 1
+    },
+    {
+      "item": "minecraft:echo_shard",
+      "count": 1
+    },
+    {
+      "item": "minecraft:dragon_breath",
+      "count": 1
+    },
+    {
+      "item": "minecraft:chorus_fruit",
+      "count": 1
+    },
+    {
+      "item": "minecraft:diamond",
+      "count": 1
+    },
+    {
+      "item": "ae2lithography:accelerator_die",
+      "count": 1
+    },
+    {
+      "item": "ae2:quantum_entangled_singularity",
+      "count": 1
+    }
+  ],
+  "fluids": [
+    {
+      "fluid": "ae2lithography:euv_photoresist",
+      "amount": 300
+    },
+    {
+      "fluid": "ae2lithography:copper_seed_solution",
+      "amount": 500
+    },
+    {
+      "fluid": "ae2lithography:supercritical_co2",
+      "amount": 300
+    },
+    {
+      "fluid": "ae2lithography:euv_release_agent",
+      "amount": 200
+    },
+    {
+      "fluid": "ae2lithography:ultrapure_water",
+      "amount": 400
+    },
+    {
+      "fluid": "ae2lithography:immersion_fluid",
+      "amount": 300
+    }
+  ],
+  "result": {
+    "item": "ae2lithography:crafting_board_mk3",
+    "count": 1
+  }
+}

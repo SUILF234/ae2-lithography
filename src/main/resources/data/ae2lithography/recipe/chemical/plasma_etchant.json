@@ -1,0 +1,50 @@
+{
+  "type": "ae2lithography:chemical_synthesis",
+  "tier": 1,
+  "processing_time": 80,
+  "energy": 2500,
+  "ingredients": [
+    {
+      "item": "ae2lithography:fluorine_cylinder",
+      "count": 1
+    },
+    {
+      "item": "ae2lithography:chlorine_cylinder",
+      "count": 1
+    },
+    {
+      "item": "ae2lithography:quartz_crucible",
+      "count": 1
+    },
+    {
+      "item": "minecraft:cobbled_deepslate",
+      "count": 1
+    },
+    {
+      "item": "minecraft:blaze_powder",
+      "count": 1
+    },
+    {
+      "item": "minecraft:wind_charge",
+      "count": 1
+    },
+    {
+      "item": "minecraft:diamond",
+      "count": 1
+    }
+  ],
+  "fluids": [
+    {
+      "fluid": "ae2lithography:oxygen_gas",
+      "amount": 300
+    },
+    {
+      "fluid": "ae2lithography:argon_purge",
+      "amount": 700
+    }
+  ],
+  "result": {
+    "fluid": "ae2lithography:plasma_etchant",
+    "amount": 1000
+  }
+}

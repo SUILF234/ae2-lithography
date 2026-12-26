@@ -1,0 +1,38 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "ingredients": [
+    {
+      "item": "ae2lithography:steel_frame",
+      "count": 2
+    },
+    {
+      "item": "ae2lithography:cleanroom_casing",
+      "count": 1
+    },
+    {
+      "item": "ae2lithography:wafer_stage",
+      "count": 1
+    },
+    {
+      "item": "ae2lithography:gas_manifold",
+      "count": 2
+    },
+    {
+      "item": "ae2lithography:rf_generator",
+      "count": 1
+    },
+    {
+      "item": "ae2lithography:vacuum_chamber",
+      "count": 1
+    },
+    {
+      "item": "minecraft:obsidian",
+      "count": 2
+    }
+  ],
+  "result": {
+    "id": "ae2lithography:plasma_etcher",
+    "count": 1
+  }
+}

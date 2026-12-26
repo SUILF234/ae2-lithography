@@ -1,0 +1,71 @@
+{
+  "type": "ae2lithography:lithography",
+  "station": "board_assembler",
+  "tier": 1,
+  "processing_time": 180,
+  "energy": 6500,
+  "ingredients": [
+    {
+      "item": "ae2lithography:single_sided_pcb",
+      "count": 2
+    },
+    {
+      "item": "ae2lithography:base_circuit_board",
+      "count": 1
+    },
+    {
+      "item": "ae2lithography:organics",
+      "count": 2
+    },
+    {
+      "item": "minecraft:amethyst_shard",
+      "count": 1
+    },
+    {
+      "item": "minecraft:terracotta",
+      "count": 1
+    },
+    {
+      "item": "minecraft:slime_ball",
+      "count": 1
+    },
+    {
+      "item": "minecraft:lapis_block",
+      "count": 1
+    },
+    {
+      "item": "minecraft:diamond",
+      "count": 1
+    },
+    {
+      "item": "ae2:printed_silicon",
+      "count": 2
+    },
+    {
+      "item": "ae2:logic_processor",
+      "count": 1
+    }
+  ],
+  "fluids": [
+    {
+      "fluid": "ae2lithography:positive_photoresist",
+      "amount": 300
+    },
+    {
+      "fluid": "ae2lithography:copper_seed_solution",
+      "amount": 300
+    },
+    {
+      "fluid": "ae2lithography:developer",
+      "amount": 300
+    },
+    {
+      "fluid": "ae2lithography:ultrapure_water",
+      "amount": 500
+    }
+  ],
+  "result": {
+    "item": "ae2lithography:inscriber_board_mk1",
+    "count": 1
+  }
+}

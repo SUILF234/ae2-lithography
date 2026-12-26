@@ -1,0 +1,34 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "ingredients": [
+    {
+      "item": "ae2lithography:steel_frame",
+      "count": 2
+    },
+    {
+      "item": "ae2lithography:cleanroom_casing",
+      "count": 1
+    },
+    {
+      "item": "ae2lithography:wafer_stage",
+      "count": 1
+    },
+    {
+      "item": "ae2lithography:precision_rail",
+      "count": 2
+    },
+    {
+      "item": "ae2lithography:quartz_wafer_carrier",
+      "count": 1
+    },
+    {
+      "item": "ae2lithography:adhesion_promoter",
+      "count": 2
+    }
+  ],
+  "result": {
+    "id": "ae2lithography:cmp_polisher",
+    "count": 1
+  }
+}

@@ -1,0 +1,47 @@
+{
+  "type": "ae2lithography:lithography",
+  "station": "assembly_bench",
+  "tier": 2,
+  "processing_time": 200,
+  "energy": 12000,
+  "ingredients": [
+    {
+      "item": "ae2lithography:lithography_cpu_core_mk1",
+      "count": 1
+    },
+    {
+      "item": "ae2lithography:hdi_pcb",
+      "count": 1
+    },
+    {
+      "item": "ae2lithography:accelerator_die",
+      "count": 2
+    },
+    {
+      "item": "minecraft:diamond",
+      "count": 1
+    }
+  ],
+  "fluids": [
+    {
+      "fluid": "ae2lithography:arf_photoresist",
+      "amount": 400
+    },
+    {
+      "fluid": "ae2lithography:electroplating_copper",
+      "amount": 300
+    },
+    {
+      "fluid": "ae2lithography:dielectric_slurry",
+      "amount": 300
+    },
+    {
+      "fluid": "ae2lithography:cleaning_solution",
+      "amount": 300
+    }
+  ],
+  "result": {
+    "item": "ae2lithography:lithography_cpu_core_mk2",
+    "count": 1
+  }
+}

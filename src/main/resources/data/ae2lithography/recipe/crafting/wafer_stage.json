@@ -1,0 +1,30 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "TFT",
+    "RPR",
+    "TDT"
+  ],
+  "key": {
+    "T": {
+      "item": "minecraft:tuff"
+    },
+    "F": {
+      "item": "ae2lithography:steel_frame"
+    },
+    "R": {
+      "item": "ae2lithography:precision_rail"
+    },
+    "P": {
+      "item": "minecraft:piston"
+    },
+    "D": {
+      "item": "minecraft:diamond"
+    }
+  },
+  "result": {
+    "id": "ae2lithography:wafer_stage",
+    "count": 1
+  }
+}

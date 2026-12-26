@@ -1,0 +1,33 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "LDL",
+    "MNM",
+    "FAF"
+  ],
+  "key": {
+    "L": {
+      "item": "ae2lithography:lens_element"
+    },
+    "D": {
+      "item": "minecraft:diamond_block"
+    },
+    "M": {
+      "item": "ae2lithography:mirror_coating"
+    },
+    "N": {
+      "item": "minecraft:netherite_scrap"
+    },
+    "F": {
+      "item": "ae2lithography:fused_silica_glass"
+    },
+    "A": {
+      "item": "minecraft:amethyst_shard"
+    }
+  },
+  "result": {
+    "id": "ae2lithography:duv_projection_lens",
+    "count": 1
+  }
+}

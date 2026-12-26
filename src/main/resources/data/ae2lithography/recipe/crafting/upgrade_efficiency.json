@@ -1,0 +1,22 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "ingredients": [
+    {
+      "item": "ae2:logic_processor",
+      "count": 2
+    },
+    {
+      "item": "ae2lithography:precision_rail",
+      "count": 1
+    },
+    {
+      "item": "ae2lithography:gas_manifold",
+      "count": 1
+    }
+  ],
+  "result": {
+    "id": "ae2lithography:upgrade_efficiency",
+    "count": 1
+  }
+}

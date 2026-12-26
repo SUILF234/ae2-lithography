@@ -1,0 +1,71 @@
+{
+  "type": "ae2lithography:lithography",
+  "station": "spin_coater",
+  "tier": 2,
+  "processing_time": 280,
+  "energy": 14500,
+  "ingredients": [
+    {
+      "item": "ae2lithography:mask_blank",
+      "count": 1
+    },
+    {
+      "item": "ae2lithography:mirror_coating",
+      "count": 2
+    },
+    {
+      "item": "ae2lithography:ruthenium_powder",
+      "count": 2
+    },
+    {
+      "item": "ae2lithography:fused_silica_glass",
+      "count": 2
+    },
+    {
+      "item": "minecraft:netherite_scrap",
+      "count": 1
+    },
+    {
+      "item": "minecraft:end_crystal",
+      "count": 1
+    },
+    {
+      "item": "minecraft:crying_obsidian",
+      "count": 1
+    },
+    {
+      "item": "minecraft:netherite_ingot",
+      "count": 1
+    },
+    {
+      "item": "minecraft:diamond",
+      "count": 1
+    },
+    {
+      "item": "minecraft:diamond_block",
+      "count": 1
+    }
+  ],
+  "fluids": [
+    {
+      "fluid": "ae2lithography:tin_plasma",
+      "amount": 200
+    },
+    {
+      "fluid": "ae2lithography:underlayer_coat",
+      "amount": 200
+    },
+    {
+      "fluid": "ae2lithography:cleaning_solution",
+      "amount": 200
+    },
+    {
+      "fluid": "ae2lithography:argon_purge",
+      "amount": 200
+    }
+  ],
+  "result": {
+    "item": "ae2lithography:euv_mask_blank",
+    "count": 1
+  }
+}

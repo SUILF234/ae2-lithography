@@ -1,0 +1,71 @@
+{
+  "type": "ae2lithography:lithography",
+  "station": "pcb_line",
+  "tier": 2,
+  "processing_time": 340,
+  "energy": 18500,
+  "ingredients": [
+    {
+      "item": "ae2lithography:ceramic_pcb",
+      "count": 1
+    },
+    {
+      "item": "ae2lithography:silicon_interposer",
+      "count": 1
+    },
+    {
+      "item": "ae2lithography:hdi_pcb",
+      "count": 1
+    },
+    {
+      "item": "ae2lithography:gold_powder",
+      "count": 2
+    },
+    {
+      "item": "minecraft:netherite_scrap",
+      "count": 1
+    },
+    {
+      "item": "minecraft:amethyst_shard",
+      "count": 1
+    },
+    {
+      "item": "minecraft:amethyst_block",
+      "count": 1
+    },
+    {
+      "item": "minecraft:ender_pearl",
+      "count": 1
+    },
+    {
+      "item": "minecraft:diamond",
+      "count": 1
+    },
+    {
+      "item": "minecraft:diamond_block",
+      "count": 1
+    }
+  ],
+  "fluids": [
+    {
+      "fluid": "ae2lithography:copper_seed_solution",
+      "amount": 500
+    },
+    {
+      "fluid": "ae2lithography:underlayer_coat",
+      "amount": 300
+    },
+    {
+      "fluid": "ae2lithography:developer",
+      "amount": 300
+    },
+    {
+      "fluid": "ae2lithography:cleaning_solution",
+      "amount": 300
+    }
+  ],
+  "result": {
+    "item": "ae2lithography:ic_substrate",
+    "count": 1
+  }
+}

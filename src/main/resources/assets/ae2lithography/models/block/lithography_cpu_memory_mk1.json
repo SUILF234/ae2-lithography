@@ -1,0 +1,216 @@
+{
+  "parent": "block/block",
+  "textures": {
+    "side": "ae2lithography:block/lithography_cpu_memory_mk1_side",
+    "top": "ae2lithography:block/lithography_cpu_memory_mk1_top",
+    "bottom": "ae2lithography:block/lithography_cpu_memory_mk1_bottom",
+    "plate": "ae2lithography:block/lithography_cpu_memory_mk1_plate",
+    "lens": "ae2lithography:block/lithography_cpu_memory_mk1_lens",
+    "face": "ae2lithography:block/lithography_cpu_memory_mk1_face",
+    "glow": "ae2lithography:block/lithography_cpu_memory_mk1_glow",
+    "cavity": "ae2lithography:block/lithography_cpu_memory_mk1_cavity",
+    "front": "ae2lithography:block/lithography_cpu_memory_mk1_side",
+    "front_on": "ae2lithography:block/lithography_cpu_memory_mk1_glow",
+    "particle": "ae2lithography:block/lithography_cpu_memory_mk1_side"
+  },
+  "elements": [
+    {
+      "from": [
+        0,
+        0,
+        0
+      ],
+      "to": [
+        16,
+        16,
+        16
+      ],
+      "faces": {
+        "north": {
+          "texture": "#side",
+          "cullface": "north"
+        },
+        "south": {
+          "texture": "#side",
+          "cullface": "south"
+        },
+        "east": {
+          "texture": "#side",
+          "cullface": "east"
+        },
+        "west": {
+          "texture": "#side",
+          "cullface": "west"
+        },
+        "up": {
+          "texture": "#top",
+          "cullface": "up"
+        },
+        "down": {
+          "texture": "#bottom",
+          "cullface": "down"
+        }
+      }
+    },
+    {
+      "from": [
+        1.4,
+        1.4,
+        -0.04
+      ],
+      "to": [
+        14.6,
+        14.6,
+        0.86
+      ],
+      "faces": {
+        "north": {
+          "texture": "#plate"
+        },
+        "south": {
+          "texture": "#plate"
+        },
+        "east": {
+          "texture": "#side"
+        },
+        "west": {
+          "texture": "#side"
+        },
+        "up": {
+          "texture": "#side"
+        },
+        "down": {
+          "texture": "#side"
+        }
+      }
+    },
+    {
+      "from": [
+        3.0,
+        10.6,
+        -0.08
+      ],
+      "to": [
+        13.0,
+        13.4,
+        1.0699999999999998
+      ],
+      "faces": {
+        "north": {
+          "texture": "#glow"
+        },
+        "south": {
+          "texture": "#glow"
+        },
+        "east": {
+          "texture": "#side"
+        },
+        "west": {
+          "texture": "#side"
+        },
+        "up": {
+          "texture": "#side"
+        },
+        "down": {
+          "texture": "#side"
+        }
+      }
+    },
+    {
+      "from": [
+        3.0,
+        6.8,
+        -0.08
+      ],
+      "to": [
+        13.0,
+        9.6,
+        1.0699999999999998
+      ],
+      "faces": {
+        "north": {
+          "texture": "#cavity"
+        },
+        "south": {
+          "texture": "#cavity"
+        },
+        "east": {
+          "texture": "#side"
+        },
+        "west": {
+          "texture": "#side"
+        },
+        "up": {
+          "texture": "#side"
+        },
+        "down": {
+          "texture": "#side"
+        }
+      }
+    },
+    {
+      "from": [
+        3.0,
+        3.0,
+        -0.08
+      ],
+      "to": [
+        13.0,
+        5.8,
+        1.0699999999999998
+      ],
+      "faces": {
+        "north": {
+          "texture": "#cavity"
+        },
+        "south": {
+          "texture": "#cavity"
+        },
+        "east": {
+          "texture": "#side"
+        },
+        "west": {
+          "texture": "#side"
+        },
+        "up": {
+          "texture": "#side"
+        },
+        "down": {
+          "texture": "#side"
+        }
+      }
+    },
+    {
+      "from": [
+        -0.04,
+        15.44,
+        0.6
+      ],
+      "to": [
+        15.96,
+        16.04,
+        15.4
+      ],
+      "faces": {
+        "north": {
+          "texture": "#plate"
+        },
+        "south": {
+          "texture": "#plate"
+        },
+        "east": {
+          "texture": "#plate"
+        },
+        "west": {
+          "texture": "#plate"
+        },
+        "up": {
+          "texture": "#top"
+        },
+        "down": {
+          "texture": "#side"
+        }
+      }
+    }
+  ]
+}

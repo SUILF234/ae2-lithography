@@ -1,0 +1,67 @@
+{
+  "type": "ae2lithography:lithography",
+  "station": "pcb_line",
+  "tier": 2,
+  "processing_time": 280,
+  "energy": 14000,
+  "ingredients": [
+    {
+      "item": "ae2lithography:double_sided_pcb",
+      "count": 2
+    },
+    {
+      "item": "ae2lithography:base_circuit_board",
+      "count": 1
+    },
+    {
+      "item": "ae2lithography:copper_powder",
+      "count": 2
+    },
+    {
+      "item": "minecraft:netherite_scrap",
+      "count": 1
+    },
+    {
+      "item": "ae2lithography:organics",
+      "count": 2
+    },
+    {
+      "item": "minecraft:terracotta",
+      "count": 1
+    },
+    {
+      "item": "minecraft:lapis_block",
+      "count": 1
+    },
+    {
+      "item": "minecraft:diamond",
+      "count": 1
+    },
+    {
+      "item": "minecraft:diamond_block",
+      "count": 1
+    }
+  ],
+  "fluids": [
+    {
+      "fluid": "ae2lithography:underlayer_coat",
+      "amount": 300
+    },
+    {
+      "fluid": "ae2lithography:positive_photoresist",
+      "amount": 300
+    },
+    {
+      "fluid": "ae2lithography:electroplating_copper",
+      "amount": 500
+    },
+    {
+      "fluid": "ae2lithography:dielectric_slurry",
+      "amount": 300
+    }
+  ],
+  "result": {
+    "item": "ae2lithography:multilayer_pcb",
+    "count": 2
+  }
+}

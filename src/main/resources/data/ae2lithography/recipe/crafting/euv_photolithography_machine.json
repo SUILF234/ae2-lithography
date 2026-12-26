@@ -1,0 +1,46 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "ingredients": [
+    {
+      "item": "ae2lithography:duv_photolithography_machine",
+      "count": 1
+    },
+    {
+      "item": "ae2lithography:euv_source_vessel",
+      "count": 1
+    },
+    {
+      "item": "ae2lithography:euv_collector_assembly",
+      "count": 1
+    },
+    {
+      "item": "ae2lithography:euv_projection_column",
+      "count": 1
+    },
+    {
+      "item": "ae2lithography:euv_drive_laser",
+      "count": 1
+    },
+    {
+      "item": "ae2:quantum_entangled_singularity",
+      "count": 1
+    },
+    {
+      "item": "minecraft:nether_star",
+      "count": 1
+    },
+    {
+      "item": "minecraft:end_crystal",
+      "count": 2
+    },
+    {
+      "item": "minecraft:netherite_scrap",
+      "count": 4
+    }
+  ],
+  "result": {
+    "id": "ae2lithography:euv_photolithography_machine",
+    "count": 1
+  }
+}

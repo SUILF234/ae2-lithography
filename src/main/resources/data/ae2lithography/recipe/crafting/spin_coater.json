@@ -1,0 +1,38 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "ingredients": [
+    {
+      "item": "ae2lithography:steel_frame",
+      "count": 2
+    },
+    {
+      "item": "ae2lithography:cleanroom_casing",
+      "count": 1
+    },
+    {
+      "item": "ae2lithography:wafer_stage",
+      "count": 1
+    },
+    {
+      "item": "ae2lithography:liquid_manifold",
+      "count": 2
+    },
+    {
+      "item": "ae2lithography:precision_rail",
+      "count": 1
+    },
+    {
+      "item": "ae2lithography:photoresist_resin",
+      "count": 2
+    },
+    {
+      "item": "minecraft:piston",
+      "count": 1
+    }
+  ],
+  "result": {
+    "id": "ae2lithography:spin_coater",
+    "count": 1
+  }
+}

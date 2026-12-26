@@ -1,0 +1,30 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "DFD",
+    "RCR",
+    "DXD"
+  ],
+  "key": {
+    "D": {
+      "item": "minecraft:cobbled_deepslate"
+    },
+    "F": {
+      "item": "ae2lithography:steel_frame"
+    },
+    "R": {
+      "item": "ae2lithography:precision_rail"
+    },
+    "C": {
+      "item": "minecraft:comparator"
+    },
+    "X": {
+      "item": "minecraft:diamond_block"
+    }
+  },
+  "result": {
+    "id": "ae2lithography:mask_stage",
+    "count": 1
+  }
+}

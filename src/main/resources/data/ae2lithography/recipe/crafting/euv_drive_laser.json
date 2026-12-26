@@ -1,0 +1,46 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "ingredients": [
+    {
+      "item": "ae2lithography:duv_laser_module",
+      "count": 2
+    },
+    {
+      "item": "ae2lithography:rf_generator",
+      "count": 2
+    },
+    {
+      "item": "ae2lithography:power_supply",
+      "count": 1
+    },
+    {
+      "item": "ae2lithography:lens_element",
+      "count": 2
+    },
+    {
+      "item": "ae2:logic_processor",
+      "count": 2
+    },
+    {
+      "item": "minecraft:netherite_scrap",
+      "count": 1
+    },
+    {
+      "item": "minecraft:end_crystal",
+      "count": 1
+    },
+    {
+      "item": "minecraft:breeze_rod",
+      "count": 1
+    },
+    {
+      "item": "minecraft:echo_shard",
+      "count": 1
+    }
+  ],
+  "result": {
+    "id": "ae2lithography:euv_drive_laser",
+    "count": 1
+  }
+}

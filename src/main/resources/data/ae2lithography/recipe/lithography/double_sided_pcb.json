@@ -1,0 +1,63 @@
+{
+  "type": "ae2lithography:lithography",
+  "station": "pcb_line",
+  "tier": 1,
+  "processing_time": 240,
+  "energy": 7800,
+  "ingredients": [
+    {
+      "item": "ae2lithography:single_sided_pcb",
+      "count": 2
+    },
+    {
+      "item": "ae2lithography:copper_clad_laminate",
+      "count": 1
+    },
+    {
+      "item": "ae2lithography:adhesion_promoter",
+      "count": 1
+    },
+    {
+      "item": "minecraft:andesite",
+      "count": 1
+    },
+    {
+      "item": "minecraft:cobbled_deepslate",
+      "count": 1
+    },
+    {
+      "item": "minecraft:prismarine_crystals",
+      "count": 1
+    },
+    {
+      "item": "minecraft:quartz_block",
+      "count": 1
+    },
+    {
+      "item": "minecraft:diamond",
+      "count": 1
+    }
+  ],
+  "fluids": [
+    {
+      "fluid": "ae2lithography:positive_photoresist",
+      "amount": 400
+    },
+    {
+      "fluid": "ae2lithography:electroplating_copper",
+      "amount": 400
+    },
+    {
+      "fluid": "ae2lithography:developer",
+      "amount": 300
+    },
+    {
+      "fluid": "ae2lithography:solvent_stripper",
+      "amount": 200
+    }
+  ],
+  "result": {
+    "item": "ae2lithography:double_sided_pcb",
+    "count": 2
+  }
+}
