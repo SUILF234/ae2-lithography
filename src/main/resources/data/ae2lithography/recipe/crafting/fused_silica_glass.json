@@ -8,10 +8,10 @@
   ],
   "key": {
     "G": {
-      "item": "minecraft:glass"
+      "item": "ae2:quartz_glass"
     },
     "A": {
-      "item": "minecraft:amethyst_shard"
+      "item": "ae2:certus_quartz_dust"
     },
     "Q": {
       "item": "ae2:certus_quartz_dust"
@@ -20,7 +20,7 @@
       "item": "ae2:certus_quartz_crystal"
     },
     "B": {
-      "item": "minecraft:quartz_block"
+      "item": "ae2:certus_quartz_crystal"
     }
   },
   "result": {

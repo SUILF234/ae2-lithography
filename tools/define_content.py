@@ -1096,6 +1096,21 @@ VANILLA_TO_AE2 = {
     'minecraft:andesite': 'ae2:fluix_dust',
     'minecraft:cobbled_deepslate': 'ae2:quartz_glass',
     'minecraft:tuff': 'ae2:certus_quartz_crystal',
+    # Remaining vanilla blocks / structural filler -> AE2 crystal / dust / glass.
+    # Metal ingots, redstone, glue, powders and plant/reagent basics are kept.
+    'minecraft:glass': 'ae2:quartz_glass',
+    'minecraft:obsidian': 'ae2:quartz_glass',
+    'minecraft:amethyst_block': 'ae2:charged_certus_quartz_crystal',
+    'minecraft:amethyst_shard': 'ae2:certus_quartz_dust',
+    'minecraft:quartz_block': 'ae2:certus_quartz_crystal',
+    'minecraft:quartz': 'ae2:certus_quartz_dust',
+    'minecraft:white_wool': 'ae2:fluix_dust',
+    'minecraft:string': 'ae2:fluix_dust',
+    'minecraft:piston': 'ae2:certus_quartz_crystal',
+    'minecraft:clay_ball': 'ae2:certus_quartz_dust',
+    'minecraft:ice': 'ae2:charged_certus_quartz_crystal',
+    'minecraft:glowstone': 'ae2:quartz_glass',
+    'minecraft:lapis_block': 'ae2:certus_quartz_dust',
 }
 
 
@@ -1131,13 +1146,13 @@ def _retier_recipe(r):
             if keep_db:
                 return it
             repl = dict(it)
-            repl['item'] = 'minecraft:quartz_block'
+            repl['item'] = 'ae2:quartz_glass'
             return repl
         if item == 'minecraft:diamond':
             if keep_diamond:
                 return it
             repl = dict(it)
-            repl['item'] = 'minecraft:quartz'
+            repl['item'] = 'ae2:certus_quartz_dust'
             return repl
         return it
 

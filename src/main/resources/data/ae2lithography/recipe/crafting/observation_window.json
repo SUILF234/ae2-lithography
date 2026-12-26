@@ -11,10 +11,10 @@
       "item": "ae2lithography:fused_silica_glass"
     },
     "D": {
-      "item": "minecraft:quartz_block"
+      "item": "ae2:quartz_glass"
     },
     "A": {
-      "item": "minecraft:amethyst_block"
+      "item": "ae2:charged_certus_quartz_crystal"
     },
     "W": {
       "item": "ae2lithography:cleanroom_filter"

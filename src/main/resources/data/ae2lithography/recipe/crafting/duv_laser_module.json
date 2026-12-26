@@ -20,10 +20,10 @@
       "item": "ae2:engineering_processor"
     },
     "Q": {
-      "item": "minecraft:quartz_block"
+      "item": "ae2:certus_quartz_crystal"
     },
     "D": {
-      "item": "minecraft:quartz_block"
+      "item": "ae2:quartz_glass"
     },
     "R": {
       "item": "ae2lithography:rf_generator"

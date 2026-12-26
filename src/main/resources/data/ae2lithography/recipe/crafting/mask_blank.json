@@ -8,19 +8,19 @@
   ],
   "key": {
     "G": {
-      "item": "minecraft:glass"
+      "item": "ae2:quartz_glass"
     },
     "F": {
       "item": "ae2lithography:fused_silica_glass"
     },
     "Q": {
-      "item": "minecraft:quartz_block"
+      "item": "ae2:certus_quartz_crystal"
     },
     "C": {
       "item": "ae2lithography:copper_powder"
     },
     "A": {
-      "item": "minecraft:amethyst_shard"
+      "item": "ae2:certus_quartz_dust"
     },
     "T": {
       "item": "ae2:certus_quartz_crystal"

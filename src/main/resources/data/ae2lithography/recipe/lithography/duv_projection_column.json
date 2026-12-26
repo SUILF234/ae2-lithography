@@ -26,15 +26,15 @@
       "count": 2
     },
     {
-      "item": "minecraft:amethyst_shard",
+      "item": "ae2:certus_quartz_dust",
       "count": 4
     },
     {
-      "item": "minecraft:obsidian",
+      "item": "ae2:quartz_glass",
       "count": 2
     },
     {
-      "item": "minecraft:quartz_block",
+      "item": "ae2:certus_quartz_crystal",
       "count": 2
     },
     {
@@ -42,11 +42,11 @@
       "count": 1
     },
     {
-      "item": "minecraft:quartz",
+      "item": "ae2:certus_quartz_dust",
       "count": 1
     },
     {
-      "item": "minecraft:quartz_block",
+      "item": "ae2:quartz_glass",
       "count": 1
     }
   ],

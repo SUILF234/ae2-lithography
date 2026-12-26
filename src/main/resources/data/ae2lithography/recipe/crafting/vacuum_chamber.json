@@ -11,7 +11,7 @@
       "item": "ae2lithography:steel_frame"
     },
     "G": {
-      "item": "minecraft:glass"
+      "item": "ae2:quartz_glass"
     },
     "D": {
       "item": "ae2:quartz_glass"
@@ -20,7 +20,7 @@
       "item": "ae2:quartz_glass"
     },
     "O": {
-      "item": "minecraft:obsidian"
+      "item": "ae2:quartz_glass"
     }
   },
   "result": {

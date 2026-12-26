@@ -19,11 +19,11 @@
       "count": 1
     },
     {
-      "item": "minecraft:amethyst_shard",
+      "item": "ae2:certus_quartz_dust",
       "count": 1
     },
     {
-      "item": "minecraft:lapis_block",
+      "item": "ae2:certus_quartz_dust",
       "count": 1
     },
     {
@@ -31,11 +31,11 @@
       "count": 1
     },
     {
-      "item": "minecraft:quartz",
+      "item": "ae2:certus_quartz_dust",
       "count": 1
     },
     {
-      "item": "minecraft:quartz_block",
+      "item": "ae2:quartz_glass",
       "count": 1
     }
   ],
