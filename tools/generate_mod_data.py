@@ -761,15 +761,18 @@ GUI_LANG = [
     ('gui.ae2lithography.config.eject.hint', '开启后每 20 刻把产物推入相邻容器/储罐', 'Pushes products into neighbours every 20 ticks'),
 ]
 
+# Ore block: a clean vanilla base (stone / deepslate / netherrack / end stone) with the
+# AE2 certus quartz crystal cluster silhouette overlaid; crystal colour follows each ore.
 ORE_DEFS = {
-    'lithonite_ore': dict(tpl='iron_ore', crystal='#8a6cf0', hi='#e6dcff', seed=11),
-    'deepslate_lithonite_ore': dict(tpl='deepslate_diamond_ore', crystal='#8a6cf0', hi='#e6dcff', seed=23),
-    'nether_lithonite_ore': dict(tpl='iron_ore', crystal='#f07a3c', hi='#ffd8a8', seed=37),
-    'abyssal_lithonite_ore': dict(tpl='deepslate_diamond_ore', crystal='#3fd0e0', hi='#d6f6ff', seed=41),
-    'ender_lithonite_ore': dict(tpl='diamond_ore', crystal='#b07ce8', hi='#f0e6ff', seed=53),
+    'lithonite_ore': dict(base='stone', crystal='#8a6cf0', hi='#e6dcff', seed=11),
+    'deepslate_lithonite_ore': dict(base='deepslate', crystal='#8a6cf0', hi='#e6dcff', seed=23),
+    'nether_lithonite_ore': dict(base='netherrack', crystal='#f07a3c', hi='#ffd8a8', seed=37),
+    'abyssal_lithonite_ore': dict(base='deepslate', crystal='#3fd0e0', hi='#d6f6ff', seed=41),
+    'ender_lithonite_ore': dict(base='end_stone', crystal='#b07ce8', hi='#f0e6ff', seed=53),
 }
 
 ORE_TPL_DIR = Path(__file__).resolve().parent / 'ore_templates'
+CERTUS_TPL = ORE_TPL_DIR / 'certus_crystal.png'
 
 
 def _tint(rgb, f):
@@ -786,20 +789,20 @@ def _lerp(a, b, t):
 
 
 def draw_ore(odef):
-    """Pixel-faithful to the vanilla iron/diamond ore texture: the stone/deepslate
-    background pixels are kept byte-for-byte; only the ore spot pixels are recolored,
-    preserving their original light/dark layering via a dark->crystal->highlight ramp."""
-    im = Image.open(ORE_TPL_DIR / f"{odef['tpl']}.png").convert('RGB')
+    """Clean vanilla base block, with the AE2 certus quartz crystal cluster silhouette
+    overlaid. The crystal's own luminance drives a dark->crystal->highlight ramp in the
+    ore's own colour; base-block pixels are left untouched."""
+    im = Image.open(ORE_TPL_DIR / f"{odef['base']}.png").convert('RGB')
+    cry = Image.open(CERTUS_TPL).convert('RGBA')
+    cpx, px = cry.load(), im.load()
     cry_rgb = rgba(odef['crystal'])[:3]
     hi_rgb = rgba(odef['hi'])[:3]
     dark_rgb = _tint(cry_rgb, -0.55)
-    px = im.load()
-    spots = [(x, y) for y in range(16) for x in range(16)
-             if max(*px[x, y]) - min(*px[x, y]) > 14]
-    ls = [(r + g + b) / 3 for r, g, b in (px[x, y] for x, y in spots)]
+    spots = [(x, y) for y in range(16) for x in range(16) if cpx[x, y][3] > 20]
+    ls = [sum(cpx[x, y][:3]) / 3 for x, y in spots]
     lo, hiL = (min(ls), max(ls)) if ls else (0, 1)
     for x, y in spots:
-        r, g, b = px[x, y]
+        r, g, b = cpx[x, y][:3]
         L = (r + g + b) / 3
         t = (L - lo) / (hiL - lo) if hiL > lo else 0.5
         if t < 0.5:

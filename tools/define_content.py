@@ -213,6 +213,12 @@ item('crushed_ender_lithonite', '破碎末影晶石', 'Crushed Ender Lithonite',
 item('refined_ender_ingot', '精炼末影晶石锭', 'Refined Ender Ingot', 'ingot', '#a87ce8', '#f2e8ff')
 item('ender_component', '末影精密构件', 'Ender Precision Component', 'component', '#b07ce8', '#f0e6ff')
 
+# Raw minerals drop only from their ore blocks (loot table); they are NOT craftable
+# and must go through the processing line before becoming machine-grade material.
+ORE_DROP_ITEMS = ['raw_lithonite', 'raw_inferno_lithonite', 'raw_abyssal_lithonite', 'raw_ender_lithonite']
+for _oid in ORE_DROP_ITEMS:
+    ITEMS[_oid]['special'] = 'ore_drop'
+
 # ---------------------------------------------------------------------------
 # Fluids
 # ---------------------------------------------------------------------------
@@ -782,11 +788,7 @@ litho('euv_projection_column', 2, 360, 19000,
       ['euv_projection_lens:4', 'precision_rail:4', 'vibration_isolator:4', 'minecraft:end_crystal:2', 'minecraft:nether_star', 'minecraft:amethyst_block:2', 'minecraft:netherite_ingot:2', 'minecraft:obsidian:2', 'minecraft:diamond', 'minecraft:diamond_block'],
       [('supercritical_co2', 500), ('argon_purge', 500), ('euv_release_agent', 300)])
 
-# ---- Custom rare mineral chain: raw ore -> crushing -> concentration -> leaching -> reduction -> refining ----
-# Fallback sources (also dropped by the ore blocks); craftable so the chain stays reachable in progression.
-shapeless('raw_lithonite', 'raw_lithonite', ['ae2:certus_quartz_dust:2', 'minecraft:quartz', 'minecraft:amethyst_shard', 'minecraft:andesite', 'minecraft:tuff', 'minecraft:cobbled_deepslate'], 2)
-shapeless('raw_inferno_lithonite', 'raw_inferno_lithonite', ['minecraft:coal:2', 'minecraft:blaze_powder', 'minecraft:magma_cream', 'minecraft:redstone', 'ae2:fluix_dust', 'minecraft:nether_wart'], 2)
-
+# ---- Custom rare mineral chain: raw ore (loot drop only) -> crushing -> concentration -> leaching -> reduction -> refining ----
 litho('crushed_lithonite', 1, 120, 4000,
       ['raw_lithonite:2', 'minecraft:cobbled_deepslate:2', 'minecraft:quartz'],
       [('ultrapure_water', 400), ('argon_purge', 300)])
@@ -812,8 +814,7 @@ litho('lithonite_component', 1, 240, 10000,
       ['refined_lithonite_ingot:2', 'inferno_lithonite_alloy:2', 'precision_rail', 'steel_frame'],
       [('cleaning_solution', 400), ('nitrogen_gas', 300)])
 
-# Abyss crystal fallback source (also dropped by its ore)
-shapeless('raw_abyssal_lithonite', 'raw_abyssal_lithonite', ['ae2:fluix_dust:2', 'minecraft:cobbled_deepslate:2', 'minecraft:quartz', 'minecraft:amethyst_shard', 'minecraft:tuff', 'minecraft:andesite'], 2)
+# Abyss crystal: raw drops only from its ore block
 litho('crushed_abyssal_lithonite', 1, 130, 4500,
       ['raw_abyssal_lithonite:2', 'minecraft:cobbled_deepslate:2', 'minecraft:quartz'],
       [('ultrapure_water', 400), ('argon_purge', 300)])
@@ -824,8 +825,7 @@ litho('abyssal_component', 1, 230, 9500,
       ['refined_abyssal_ingot:2', 'precision_rail', 'steel_frame'],
       [('cleaning_solution', 400), ('nitrogen_gas', 300)])
 
-# Ender crystal fallback source (also dropped by its ore)
-shapeless('raw_ender_lithonite', 'raw_ender_lithonite', ['ae2:fluix_pearl', 'minecraft:ender_pearl:2', 'minecraft:end_stone:2', 'minecraft:chorus_fruit', 'minecraft:echo_shard'], 2)
+# Ender crystal: raw drops only from its ore block
 litho('crushed_ender_lithonite', 1, 140, 5000,
       ['raw_ender_lithonite:2', 'minecraft:end_stone:2', 'minecraft:chorus_fruit'],
       [('argon_purge', 300), ('nitrogen_gas', 300)])
@@ -1322,7 +1322,7 @@ ALL_AE2_ALLOWED = AE2_IDS | TARGET_BLOCKS
 
 errors = []
 # every non-basic item must have a producer
-BASIC_EXEMPT = {iid for iid, d in ITEMS.items() if d['special'] == 'bucket'}
+BASIC_EXEMPT = {iid for iid, d in ITEMS.items() if d['special'] in ('bucket', 'ore_drop')}
 for iid, d in ITEMS.items():
     if iid in BASIC_EXEMPT:
         continue
@@ -1433,7 +1433,8 @@ def validate_progression():
     # external resources are assumed minable / obtainable from AE2 or vanilla
     items = {i for i in produced_items | referenced_items if not i.startswith(f'{NS}:')}
     fluids = {f for f in referenced_fluids if not f.startswith(f'{NS}:')}
-    items |= set()  # custom items start locked
+    # raw minerals drop from world-generated ore blocks, so they start unlocked
+    items |= {f'{NS}:{oid}' for oid in ORE_DROP_ITEMS}
 
     def structure_ready(mid):
         st = STRUCTURES[mid]
@@ -1491,8 +1492,8 @@ def validate_progression():
 
     missing = []
     for iid in list(ITEMS) + list(BLOCKS):
-        if ITEMS.get(iid, {}).get('special') == 'bucket':
-            continue  # buckets are filled from the machine fluid ports
+        if ITEMS.get(iid, {}).get('special') in ('bucket', 'ore_drop'):
+            continue  # buckets are filled from machine ports; raw minerals drop from ore blocks
         if BLOCKS.get(iid, {}).get('role') == 'ore':
             continue  # ores are world-generated, not crafted through recipes
         full = f'{NS}:{iid}'
