@@ -22,15 +22,15 @@
       "count": 2
     },
     {
-      "item": "minecraft:end_crystal",
+      "item": "ae2:quantum_entangled_singularity",
       "count": 1
     },
     {
-      "item": "minecraft:nether_star",
+      "item": "ae2:singularity",
       "count": 1
     },
     {
-      "item": "minecraft:crying_obsidian",
+      "item": "ae2:quartz_glass",
       "count": 2
     },
     {
@@ -38,7 +38,7 @@
       "count": 2
     },
     {
-      "item": "minecraft:wind_charge",
+      "item": "ae2:charged_certus_quartz_crystal",
       "count": 2
     },
     {

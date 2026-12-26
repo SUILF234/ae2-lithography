@@ -477,6 +477,10 @@ STATION_OF = {
     'multilayer_pcb': 'pcb_line',
     'hdi_pcb': 'pcb_line',
     'ic_substrate': 'pcb_line',
+    'ae2_printed_silicon': 'pcb_line',
+    'ae2_logic_processor': 'pcb_line',
+    'ae2_calculation_processor': 'board_assembler',
+    'ae2_engineering_processor': 'board_laminator',
     'duv_excimer_module': 'assembly_bench',
     'duv_projection_column': 'assembly_bench',
     'euv_source_vessel': 'assembly_bench',
@@ -882,6 +886,21 @@ litho('ic_substrate', 2, 340, 18500,
       ['ceramic_pcb', 'silicon_interposer', 'hdi_pcb', 'gold_powder:2', 'minecraft:netherite_scrap', 'minecraft:amethyst_shard', 'minecraft:amethyst_block', 'minecraft:ender_pearl', 'minecraft:diamond', 'minecraft:diamond_block'],
       [('copper_seed_solution', 500), ('underlayer_coat', 300), ('developer', 300), ('cleaning_solution', 300)])
 
+# AE2 processors produced on the lithography line (printed silicon -> logic ->
+# calculation -> engineering), feeding the advanced machine board chain.
+litho('ae2:printed_silicon', 1, 120, 3000,
+      ['polished_silicon_wafer', 'ae2:certus_quartz_dust', 'ae2:fluix_dust', 'copper_powder'],
+      [('ultrapure_water', 500), ('cleaning_solution', 300)], name='ae2_printed_silicon')
+litho('ae2:logic_processor', 1, 150, 4200,
+      ['ae2:printed_silicon', 'polished_silicon_wafer', 'ae2:certus_quartz_crystal', 'ae2:fluix_pearl'],
+      [('ultrapure_water', 500), ('developer', 300)], name='ae2_logic_processor')
+litho('ae2:calculation_processor', 2, 220, 10500,
+      ['good_die', 'single_sided_pcb', 'gold_powder', 'ae2:fluix_crystal'],
+      [('copper_seed_solution', 400), ('nitrogen_gas', 300)], name='ae2_calculation_processor')
+litho('ae2:engineering_processor', 2, 260, 12500,
+      ['logic_die', 'double_sided_pcb', 'ruthenium_powder', 'ae2:charged_certus_quartz_crystal'],
+      [('electroplating_copper', 500), ('dielectric_slurry', 300)], name='ae2_engineering_processor')
+
 # Photomasks and pellicles
 litho('duv_photomask', 1, 160, 4400,
       ['mask_blank', 'photoresist_resin', 'adhesion_promoter', 'quartz_crucible', 'minecraft:amethyst_shard', 'organics', 'minecraft:quartz_block', 'minecraft:obsidian', 'minecraft:diamond', 'minecraft:diamond_block'],
@@ -1047,6 +1066,32 @@ CRAFT_T2 = {
 # Crafted EUV optics that sit on the T3 line.
 CRAFT_T3 = {'euv_collector_mirror', 'euv_projection_lens', 'euv_tin_source', 'pellicle_frame'}
 
+# Hard-to-source vanilla drops (mob drops / Nether / End / Ocean / rare ores) are
+# replaced by AE2's own crystals and components so the production line stays
+# inside the AE2 tech progression instead of hunting unrelated vanilla drops.
+VANILLA_TO_AE2 = {
+    'minecraft:emerald': 'ae2:charged_certus_quartz_crystal',
+    'minecraft:ender_pearl': 'ae2:fluix_pearl',
+    'minecraft:ghast_tear': 'ae2:fluix_crystal',
+    'minecraft:chorus_fruit': 'ae2:fluix_pearl',
+    'minecraft:echo_shard': 'ae2:charged_certus_quartz_crystal',
+    'minecraft:end_crystal': 'ae2:quantum_entangled_singularity',
+    'minecraft:nether_star': 'ae2:singularity',
+    'minecraft:dragon_breath': 'ae2:singularity',
+    'minecraft:nether_wart': 'ae2:certus_quartz_dust',
+    'minecraft:prismarine_shard': 'ae2:fluix_dust',
+    'minecraft:prismarine_crystals': 'ae2:certus_quartz_dust',
+    'minecraft:sea_lantern': 'ae2:charged_certus_quartz_crystal',
+    'minecraft:breeze_rod': 'ae2:certus_quartz_crystal',
+    'minecraft:wind_charge': 'ae2:charged_certus_quartz_crystal',
+    'minecraft:blaze_rod': 'ae2:certus_quartz_crystal',
+    'minecraft:blaze_powder': 'ae2:certus_quartz_dust',
+    'minecraft:magma_cream': 'ae2:fluix_dust',
+    'minecraft:soul_sand': 'ae2:certus_quartz_dust',
+    'minecraft:end_stone': 'ae2:quartz_glass',
+    'minecraft:crying_obsidian': 'ae2:quartz_glass',
+}
+
 
 def _result_id(r):
     return (r.get('result', {}).get('id') or '').split(':', 1)[-1]
@@ -1068,6 +1113,10 @@ def _retier_recipe(r):
 
     def fix(it):
         item = it.get('item')
+        if item in VANILLA_TO_AE2:
+            repl = dict(it)
+            repl['item'] = VANILLA_TO_AE2[item]
+            return repl
         if item == 'minecraft:terracotta':
             repl = dict(it)
             repl['item'] = 'minecraft:iron_ingot'

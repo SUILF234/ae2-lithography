@@ -1,0 +1,39 @@
+{
+  "type": "ae2lithography:lithography",
+  "station": "pcb_line",
+  "tier": 1,
+  "processing_time": 120,
+  "energy": 3000,
+  "ingredients": [
+    {
+      "item": "ae2lithography:polished_silicon_wafer",
+      "count": 1
+    },
+    {
+      "item": "ae2:certus_quartz_dust",
+      "count": 1
+    },
+    {
+      "item": "ae2:fluix_dust",
+      "count": 1
+    },
+    {
+      "item": "ae2lithography:copper_powder",
+      "count": 1
+    }
+  ],
+  "fluids": [
+    {
+      "fluid": "ae2lithography:ultrapure_water",
+      "amount": 500
+    },
+    {
+      "fluid": "ae2lithography:cleaning_solution",
+      "amount": 300
+    }
+  ],
+  "result": {
+    "item": "ae2:printed_silicon",
+    "count": 1
+  }
+}

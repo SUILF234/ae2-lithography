@@ -1,0 +1,39 @@
+{
+  "type": "ae2lithography:lithography",
+  "station": "pcb_line",
+  "tier": 1,
+  "processing_time": 150,
+  "energy": 4200,
+  "ingredients": [
+    {
+      "item": "ae2:printed_silicon",
+      "count": 1
+    },
+    {
+      "item": "ae2lithography:polished_silicon_wafer",
+      "count": 1
+    },
+    {
+      "item": "ae2:certus_quartz_crystal",
+      "count": 1
+    },
+    {
+      "item": "ae2:fluix_pearl",
+      "count": 1
+    }
+  ],
+  "fluids": [
+    {
+      "fluid": "ae2lithography:ultrapure_water",
+      "amount": 500
+    },
+    {
+      "fluid": "ae2lithography:developer",
+      "amount": 300
+    }
+  ],
+  "result": {
+    "item": "ae2:logic_processor",
+    "count": 1
+  }
+}

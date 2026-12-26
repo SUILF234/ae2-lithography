@@ -1,0 +1,39 @@
+{
+  "type": "ae2lithography:lithography",
+  "station": "board_laminator",
+  "tier": 2,
+  "processing_time": 260,
+  "energy": 12500,
+  "ingredients": [
+    {
+      "item": "ae2lithography:logic_die",
+      "count": 1
+    },
+    {
+      "item": "ae2lithography:double_sided_pcb",
+      "count": 1
+    },
+    {
+      "item": "ae2lithography:ruthenium_powder",
+      "count": 1
+    },
+    {
+      "item": "ae2:charged_certus_quartz_crystal",
+      "count": 1
+    }
+  ],
+  "fluids": [
+    {
+      "fluid": "ae2lithography:electroplating_copper",
+      "amount": 500
+    },
+    {
+      "fluid": "ae2lithography:dielectric_slurry",
+      "amount": 300
+    }
+  ],
+  "result": {
+    "item": "ae2:engineering_processor",
+    "count": 1
+  }
+}
