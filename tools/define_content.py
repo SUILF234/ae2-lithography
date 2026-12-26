@@ -1042,9 +1042,10 @@ CHEM_T2 = {
 # Crafted parts that sit on the T2 line; everything else is T1.
 CRAFT_T2 = {
     'cryogenic_pump', 'lens_element', 'polished_lens', 'mirror_coating', 'duv_laser_module',
-    'duv_projection_lens', 'euv_collector_mirror', 'euv_projection_lens', 'euv_tin_source', 'pellicle_frame',
-    'cerium_oxide_powder', 'tin_droplet', 'metallurgical_silicon',
+    'duv_projection_lens', 'tin_droplet', 'metallurgical_silicon', 'cerium_oxide_powder',
 }
+# Crafted EUV optics that sit on the T3 line.
+CRAFT_T3 = {'euv_collector_mirror', 'euv_projection_lens', 'euv_tin_source', 'pellicle_frame'}
 
 
 def _result_id(r):
@@ -1056,7 +1057,7 @@ def _recipe_tier(r, rid):
         return int(r.get('tier', 1))
     if r['type'] == f'{NS}:chemical_synthesis':
         return 2 if rid in CHEM_T2 else 1
-    return 2 if rid in CRAFT_T2 else 1
+    return 3 if rid in CRAFT_T3 else (2 if rid in CRAFT_T2 else 1)
 
 
 def _retier_recipe(r):
