@@ -1206,25 +1206,15 @@ TOOLTIP_TRANSLATIONS = [
     ('message.ae2lithography.autobuild.missing', '材料不足，还缺：%s', 'Not enough materials, missing: %s'),
     ('message.ae2lithography.autobuild.blocked', '自动搭建失败：%s 处位置被占用（首个 %s）', 'Auto-build blocked: %s positions are occupied (first %s)'),
     ('screen.ae2lithography.objective.title', '终极目标：创造元件', 'Ultimate Goal: Creative Element'),
-    ('screen.ae2lithography.objective.body',
-     '本模组的终极目标：合成【创造元件】。\n'
-     '\n'
-     '合成路线：\n'
-     '1. 开采四种稀有晶石矿；粗矿经破碎→精矿→精炼→构件进入产线。\n'
-     '2. 硅料拉长成晶圆，经光刻制成各类裸片与电路板。\n'
-     '3. 为 15 类 AE2 机器升级主板 Mk.I → Mk.II → Mk.III。\n'
-     '4. 搭建光刻合成核心、并行处理阵列、合成存储阵列，逐级升到 Mk.III。\n'
-     '5. 集齐六种模块合成【创造升级】。\n'
-     '6. 在 T3 光刻机上，用全部 Mk.III 主板 + 创造升级 + 并行/存储 Mk.III 合成创造元件。',
-     'The ultimate goal of this mod: craft the Creative Element.\n'
-     '\n'
-     'Progression:\n'
-     '1. Mine the four rare crystal ores; raw ore goes through crushing -> concentrate -> refining -> components.\n'
-     '2. Grow silicon into wafers, then lithograph them into dies and circuit boards.\n'
-     '3. Upgrade boards for the 15 AE2 machine families from Mk.I to Mk.II to Mk.III.\n'
-     '4. Build the crafting core, parallel array and memory array, upgrading each to Mk.III.\n'
-     '5. Combine the six modules into the Creative Upgrade.\n'
-     '6. On the tier-3 lithography machine, fuse every Mk.III board + Creative Upgrade + Mk.III parallel and memory arrays into the Creative Element.'),
+    ('screen.ae2lithography.tree.boards', 'Mk.III 主板 · 15 家族', 'Mk.III Boards · 15 families'),
+    ('screen.ae2lithography.tree.boards_child', '裸片 + 电路板 ← 晶圆链', 'Dies + PCBs ← wafer line'),
+    ('screen.ae2lithography.tree.upgrade_child', '六种升级模块', 'Six upgrade modules'),
+    ('screen.ae2lithography.tree.arrays', '并行 / 存储阵列 Mk.III', 'Parallel / Memory Array Mk.III'),
+    ('screen.ae2lithography.tree.arrays_child', '合成核心 / 阵列 Mk.II ← Mk.I', 'Core / Array Mk.II ← Mk.I'),
+    ('screen.ae2lithography.tree.components', '晶石精密构件 ×3 + 熔光合金', 'Precision Components ×3 + Inferno Alloy'),
+    ('screen.ae2lithography.tree.components_child', '精炼晶石锭 ← 粗矿链', 'Refined ingots ← ore chain'),
+    ('screen.ae2lithography.tree.pcb', '中介板 / HDI PCB / 基板', 'Interposer / HDI PCB / Substrate'),
+    ('screen.ae2lithography.tree.pcb_child', '晶圆 + 电路板', 'Wafers + PCBs'),
     ('screen.ae2lithography.cpu_intro.title', '光刻合成 CPU', 'Lithography Crafting CPU'),
     ('screen.ae2lithography.cpu_intro.body',
      'AE2 合成 CPU 的独立上位方块，自成一整套，可单独搭建。\n'

@@ -14,6 +14,7 @@ import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.network.chat.Component;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.util.FormattedCharSequence;
+import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.crafting.RecipeHolder;
 import net.minecraft.world.level.Level;
@@ -32,6 +33,22 @@ public class LithographyGuideScreen extends Screen {
     private record RecipePage(boolean chemical, int tier, int time, int energy,
                               List<ItemStackSpec> items, List<FluidStackSpec> fluids,
                               ItemStackSpec resultItem, FluidStackSpec resultFluid, String infoKey) {}
+
+    /** One node of the objective crafting tree shown on the first guide page. */
+    private record TreeNode(String itemId, int depth, String branch, String labelKey) {}
+
+    private static final List<TreeNode> OBJECTIVE_TREE = List.of(
+            new TreeNode("creative_element", 0, "", ""),
+            new TreeNode("controller_board_mk3", 1, "├─", "screen.ae2lithography.tree.boards"),
+            new TreeNode("logic_die", 2, "│  └─", "screen.ae2lithography.tree.boards_child"),
+            new TreeNode("upgrade_creative", 1, "├─", ""),
+            new TreeNode(null, 2, "│  └─", "screen.ae2lithography.tree.upgrade_child"),
+            new TreeNode("lithography_cpu_parallel_mk3", 1, "├─", "screen.ae2lithography.tree.arrays"),
+            new TreeNode(null, 2, "│  └─", "screen.ae2lithography.tree.arrays_child"),
+            new TreeNode("lithonite_component", 1, "├─", "screen.ae2lithography.tree.components"),
+            new TreeNode(null, 2, "│  └─", "screen.ae2lithography.tree.components_child"),
+            new TreeNode("hdi_pcb", 1, "└─", "screen.ae2lithography.tree.pcb"),
+            new TreeNode(null, 2, "   └─", "screen.ae2lithography.tree.pcb_child"));
 
     private final List<RecipePage> pages = new ArrayList<>();
     private int page;
@@ -147,7 +164,11 @@ public class LithographyGuideScreen extends Screen {
         }
         RecipePage p = pages.get(Math.min(page, pages.size() - 1));
         if (p.infoKey() != null) {
-            drawInfoPage(gg, left, top, p.infoKey());
+            if ("objective".equals(p.infoKey())) {
+                drawObjectiveTree(gg, left, top);
+            } else {
+                drawInfoPage(gg, left, top, p.infoKey());
+            }
             Component pageText = Component.translatable("screen.ae2lithography.page", page + 1, pages.size());
             gg.drawString(this.font, pageText, left + PANEL_W - 12 - this.font.width(pageText), top + 8, 0xFFB8D4F2, false);
             return;
@@ -233,6 +254,40 @@ public class LithographyGuideScreen extends Screen {
 
         Component pageText = Component.translatable("screen.ae2lithography.page", page + 1, pages.size());
         gg.drawString(this.font, pageText, left + PANEL_W - 12 - this.font.width(pageText), top + 8, 0xFFB8D4F2, false);
+    }
+
+    private void drawObjectiveTree(GuiGraphics gg, int left, int top) {
+        Component title = Component.translatable("screen.ae2lithography.objective.title");
+        gg.drawCenteredString(this.font, title, left + PANEL_W / 2, top + 10, 0xFFFFD66B);
+
+        int x0 = left + 12;
+        int y = top + 32;
+        int lineH = 16;
+        for (TreeNode node : OBJECTIVE_TREE) {
+            ItemStack stack = stackOf(node.itemId());
+            int colX = x0 + node.depth() * 14;
+            String branch = node.branch();
+            if (!branch.isEmpty()) {
+                gg.drawString(this.font, branch, colX, y + 4, 0xFF8FA8C8, false);
+            }
+            int iconX = colX + this.font.width(branch) + 2;
+            Component label = node.labelKey().isEmpty()
+                    ? (stack.isEmpty() ? Component.literal("?") : stack.getHoverName())
+                    : Component.translatable(node.labelKey());
+            int color = node.depth() == 0 ? 0xFFFFD66B : 0xFFDCE6F2;
+            if (!stack.isEmpty()) {
+                gg.renderItem(stack, iconX, y);
+                iconX += 18;
+            }
+            gg.drawString(this.font, label, iconX, y + 4, color, false);
+            y += lineH;
+        }
+    }
+
+    private ItemStack stackOf(String id) {
+        if (id == null) return ItemStack.EMPTY;
+        Item item = BuiltInRegistries.ITEM.get(ResourceLocation.fromNamespaceAndPath("ae2lithography", id));
+        return item == null ? ItemStack.EMPTY : new ItemStack(item);
     }
 
     private void drawInfoPage(GuiGraphics gg, int left, int top, String key) {
