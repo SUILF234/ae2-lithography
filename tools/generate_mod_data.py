@@ -762,11 +762,11 @@ GUI_LANG = [
 ]
 
 ORE_DEFS = {
-    'lithonite_ore': dict(tpl='iron_ore', base='#8c8c8c', crystal='#8a6cf0', hi='#e6dcff', seed=11),
-    'deepslate_lithonite_ore': dict(tpl='deepslate_diamond_ore', base='#5e5e66', crystal='#8a6cf0', hi='#e6dcff', seed=23),
-    'nether_lithonite_ore': dict(tpl='iron_ore', base='#8c3b2e', crystal='#f07a3c', hi='#ffd8a8', seed=37),
-    'abyssal_lithonite_ore': dict(tpl='deepslate_diamond_ore', base='#56565e', crystal='#3fd0e0', hi='#d6f6ff', seed=41),
-    'ender_lithonite_ore': dict(tpl='diamond_ore', base='#c9c2a8', crystal='#b07ce8', hi='#f0e6ff', seed=53),
+    'lithonite_ore': dict(tpl='iron_ore', crystal='#8a6cf0', hi='#e6dcff', seed=11),
+    'deepslate_lithonite_ore': dict(tpl='deepslate_diamond_ore', crystal='#8a6cf0', hi='#e6dcff', seed=23),
+    'nether_lithonite_ore': dict(tpl='iron_ore', crystal='#f07a3c', hi='#ffd8a8', seed=37),
+    'abyssal_lithonite_ore': dict(tpl='deepslate_diamond_ore', crystal='#3fd0e0', hi='#d6f6ff', seed=41),
+    'ender_lithonite_ore': dict(tpl='diamond_ore', crystal='#b07ce8', hi='#f0e6ff', seed=53),
 }
 
 ORE_TPL_DIR = Path(__file__).resolve().parent / 'ore_templates'
@@ -781,30 +781,32 @@ def _tint(rgb, f):
     return (max(0, min(255, r)), max(0, min(255, g)), max(0, min(255, b)))
 
 
+def _lerp(a, b, t):
+    return tuple(int(aa + (bb - aa) * t) for aa, bb in zip(a, b))
+
+
 def draw_ore(odef):
-    """Recolor a vanilla iron/diamond ore layout: keep the spot shape and stone
-    texture, retint the base to our dimension hue and the ore spots to our crystal."""
+    """Pixel-faithful to the vanilla iron/diamond ore texture: the stone/deepslate
+    background pixels are kept byte-for-byte; only the ore spot pixels are recolored,
+    preserving their original light/dark layering via a dark->crystal->highlight ramp."""
     im = Image.open(ORE_TPL_DIR / f"{odef['tpl']}.png").convert('RGB')
-    base_rgb = rgba(odef['base'])[:3]
     cry_rgb = rgba(odef['crystal'])[:3]
     hi_rgb = rgba(odef['hi'])[:3]
     dark_rgb = _tint(cry_rgb, -0.55)
     px = im.load()
-    for y in range(16):
-        for x in range(16):
-            r, g, b = px[x, y]
-            d = max(r, g, b) - min(r, g, b)
-            L = (r + g + b) / 3
-            if d <= 14:  # stone/deepslate base: carry template luminance onto our base hue
-                px[x, y] = _tint(base_rgb, (L / 255 - 0.5) * 0.35)
-                continue
-            if L < 100:
-                c = dark_rgb
-            elif L < 170:
-                c = cry_rgb
-            else:
-                c = hi_rgb
-            px[x, y] = c
+    spots = [(x, y) for y in range(16) for x in range(16)
+             if max(*px[x, y]) - min(*px[x, y]) > 14]
+    ls = [(r + g + b) / 3 for r, g, b in (px[x, y] for x, y in spots)]
+    lo, hiL = (min(ls), max(ls)) if ls else (0, 1)
+    for x, y in spots:
+        r, g, b = px[x, y]
+        L = (r + g + b) / 3
+        t = (L - lo) / (hiL - lo) if hiL > lo else 0.5
+        if t < 0.5:
+            c = _lerp(dark_rgb, cry_rgb, t / 0.5)
+        else:
+            c = _lerp(cry_rgb, hi_rgb, (t - 0.5) / 0.5)
+        px[x, y] = c
     return im.convert('RGBA')
 
 
