@@ -1295,18 +1295,34 @@ for _r in RECIPES.values():
 
 
 # ---------------------------------------------------------------------------
-# Consumable bulk scaling: custom consumables are consumed in big batches,
-# tiered T1=16 / T2=32 / T3=64. Device frames, vessels, gas cylinders and the
-# loot-dependent ore chain stay single so mining and reaction hardware do not
-# explode. Shaped (workbench) recipes keep their original grid and are untouched.
+# Bulk scaling: every custom material is consumed in a group, never one at a
+# time. Bulk consumables follow the line tier (T1=16 / T2=32 / T3=64); assembled
+# parts (boards, dies, components, lenses, masks, CPUs, ingots) sit at the floor
+# of 16 so end-game recipes do not chain-scale into hundreds of pieces. Device
+# frames, vessels, modules, gas cylinders, the loot-only ore chain, tools,
+# upgrades and the final gem stay single. Shaped (workbench) recipes are untouched.
 # ---------------------------------------------------------------------------
-# Bulk-scaled bulk consumables only (powders, chunks, wafers, PCBs, droplets,
-# glass, sheets). Assembled parts (boards, dies, components, modules, lenses,
-# masks, chambers, pumps, ingots, upgrades, tools, ...) keep their hand-written
-# amounts so end-game recipes do not chain-scale into hundreds of pieces.
-SCALE_KINDS = {'powder', 'chunk', 'wafer', 'pcb', 'pcb_blank', 'droplet', 'glass', 'sheet'}
-SCALE_EXEMPT_PREFIX = ('raw_', 'crushed_', 'concentrate', 'sulfate', 'crude')
-SCALE_EXEMPT_SUFFIX = ('_cylinder', '_shard', '_alloy')
+SCALE_PREFIX = ('raw_', 'crushed_', 'concentrate', 'sulfate', 'crude')
+SCALE_SUFFIX = ('_cylinder', '_shard', '_alloy')
+
+# Bulk consumables that rise with the production-line tier.
+BULK_KINDS = {'powder', 'chunk', 'wafer', 'pcb', 'pcb_blank', 'droplet', 'glass', 'sheet'}
+# Assembled / device parts that stay at the group floor of 16.
+ASSEMBLY_KINDS = {'die', 'board', 'component', 'lens', 'mirror', 'mask', 'ingot', 'cpu'}
+# Device hardware and containers that are never bulk-consumed.
+EXEMPT_KINDS = {'crucible', 'lamp', 'module', 'frame', 'rail', 'chamber', 'pump', 'gauge',
+                'pipe', 'filter', 'arm', 'target', 'book', 'meter', 'tweezers', 'carrier',
+                'pod', 'controller', 'part', 'station', 'ore', 'gem',
+                'upgrade', 'upgrade_creative'}
+EXEMPT_TOOLS = {'pickaxe', 'axe', 'shovel', 'hoe', 'sword'}
+
+
+def _kind_of(sid):
+    if sid in ITEMS:
+        return ITEMS[sid]['kind']
+    if sid in BLOCKS:
+        return BLOCKS[sid]['role']
+    return None
 
 
 def _scale_amount(tier):
@@ -1317,17 +1333,18 @@ def _scale_consumables(r):
     if 'key' in r:
         return  # shaped: keep original grid
     tier = _recipe_tier(r, _result_id(r))
-    amt = _scale_amount(tier)
 
     def scale(it):
         item = it.get('item')
         if not item or not item.startswith(f'{NS}:'):
             return it
         sid = item.split(':', 1)[1]
-        if sid.endswith(SCALE_EXEMPT_SUFFIX) or sid.startswith(SCALE_EXEMPT_PREFIX):
+        if sid.endswith(SCALE_SUFFIX) or sid.startswith(SCALE_PREFIX):
             return it
-        if ITEMS.get(sid, {}).get('kind') not in SCALE_KINDS:
+        kind = _kind_of(sid)
+        if kind in EXEMPT_KINDS or kind in EXEMPT_TOOLS:
             return it
+        amt = _scale_amount(tier) if kind in BULK_KINDS else 16
         repl = dict(it)
         repl['count'] = amt
         return repl

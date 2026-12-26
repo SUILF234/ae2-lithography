@@ -7,7 +7,7 @@
   "ingredients": [
     {
       "item": "ae2lithography:euv_collector_mirror",
-      "count": 4
+      "count": 16
     },
     {
       "item": "ae2lithography:fused_silica_glass",
@@ -15,11 +15,11 @@
     },
     {
       "item": "ae2lithography:vibration_isolator",
-      "count": 2
+      "count": 16
     },
     {
       "item": "ae2lithography:abyssal_component",
-      "count": 1
+      "count": 16
     },
     {
       "item": "ae2:quantum_entangled_singularity",

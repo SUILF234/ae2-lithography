@@ -4,7 +4,7 @@
   "ingredients": [
     {
       "item": "ae2lithography:lens_element",
-      "count": 2
+      "count": 16
     },
     {
       "item": "ae2lithography:steel_frame",
@@ -12,7 +12,7 @@
     },
     {
       "item": "ae2lithography:mirror_coating",
-      "count": 2
+      "count": 16
     },
     {
       "item": "minecraft:gold_ingot",

@@ -7,11 +7,11 @@
   "ingredients": [
     {
       "item": "ae2lithography:lithography_cpu_memory_mk1",
-      "count": 1
+      "count": 16
     },
     {
       "item": "ae2lithography:memory_die",
-      "count": 2
+      "count": 16
     },
     {
       "item": "ae2:cell_component_16k",

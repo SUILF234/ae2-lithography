@@ -7,15 +7,15 @@
   "ingredients": [
     {
       "item": "ae2lithography:lithography_cpu_parallel_mk2",
-      "count": 1
+      "count": 16
     },
     {
       "item": "ae2lithography:accelerator_die",
-      "count": 4
+      "count": 16
     },
     {
       "item": "ae2lithography:quantum_die",
-      "count": 1
+      "count": 16
     },
     {
       "item": "minecraft:diamond",

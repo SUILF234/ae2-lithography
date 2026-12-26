@@ -7,11 +7,11 @@
   "ingredients": [
     {
       "item": "ae2lithography:lithography_cpu_parallel_mk1",
-      "count": 1
+      "count": 16
     },
     {
       "item": "ae2lithography:accelerator_die",
-      "count": 2
+      "count": 16
     },
     {
       "item": "ae2lithography:hdi_pcb",

@@ -7,15 +7,15 @@
   "ingredients": [
     {
       "item": "ae2lithography:quantum_die",
-      "count": 1
+      "count": 16
     },
     {
       "item": "ae2lithography:logic_die",
-      "count": 1
+      "count": 16
     },
     {
       "item": "ae2lithography:memory_die",
-      "count": 1
+      "count": 16
     },
     {
       "item": "ae2lithography:copper_powder",
@@ -27,7 +27,7 @@
     },
     {
       "item": "ae2lithography:lithonite_component",
-      "count": 2
+      "count": 16
     },
     {
       "item": "ae2:singularity",

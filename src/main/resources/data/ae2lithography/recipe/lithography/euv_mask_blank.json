@@ -7,11 +7,11 @@
   "ingredients": [
     {
       "item": "ae2lithography:mask_blank",
-      "count": 1
+      "count": 16
     },
     {
       "item": "ae2lithography:mirror_coating",
-      "count": 2
+      "count": 16
     },
     {
       "item": "ae2lithography:ruthenium_powder",

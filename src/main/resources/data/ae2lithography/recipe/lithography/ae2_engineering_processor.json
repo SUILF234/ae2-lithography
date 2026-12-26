@@ -7,7 +7,7 @@
   "ingredients": [
     {
       "item": "ae2lithography:logic_die",
-      "count": 2
+      "count": 16
     },
     {
       "item": "ae2lithography:double_sided_pcb",

@@ -12,7 +12,7 @@
     },
     {
       "item": "ae2lithography:wafer_stage",
-      "count": 1
+      "count": 16
     },
     {
       "item": "ae2lithography:power_supply",
@@ -20,7 +20,7 @@
     },
     {
       "item": "ae2lithography:mass_flow_controller",
-      "count": 1
+      "count": 16
     },
     {
       "item": "ae2lithography:vacuum_chamber",

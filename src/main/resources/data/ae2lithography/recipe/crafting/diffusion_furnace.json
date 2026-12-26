@@ -12,7 +12,7 @@
     },
     {
       "item": "ae2lithography:wafer_stage",
-      "count": 1
+      "count": 16
     },
     {
       "item": "ae2lithography:quartz_crucible",
@@ -20,7 +20,7 @@
     },
     {
       "item": "ae2lithography:temperature_controller",
-      "count": 2
+      "count": 16
     },
     {
       "item": "ae2lithography:gas_manifold",
