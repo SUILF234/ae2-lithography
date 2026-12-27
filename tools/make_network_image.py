@@ -4,7 +4,7 @@ import math, os
 from PIL import Image, ImageDraw, ImageFont
 
 W, H = 1920, 1080
-CX, CY = W / 2, 600
+CX, CY = W / 2, 580
 REG = "/usr/share/fonts/opentype/noto/NotoSansCJK-Regular.ttc"
 BOLD = "/usr/share/fonts/opentype/noto/NotoSansCJK-Bold.ttc"
 ROOT = "/home/user/Doubao/chats/38460803055949314/ae2-lithography"
@@ -118,31 +118,29 @@ for _ in range(16):
     x, y = random.randint(0, W), random.randint(0, H)
     d.line([(x, y), (x + 60, y - 30)], fill=(255, 255, 255, 18), width=1)
 
-mod_groups = [g for g in GROUPS if g[0] != "原版基础材料"]
-van_group = [g for g in GROUPS if g[0] == "原版基础材料"][0]
-n = len(mod_groups)
-R1, R2, R3 = 195, 395, 470
-core_pos, leaf_pos = [], []
-for gi, (name, color, core, leaves) in enumerate(mod_groups):
+groups = GROUPS
+n = len(groups)
+R1 = 170
+RING = [330, 375, 420]
+R3 = 475
+core_pos, leaf_pos, van_pos = [], [], []
+for gi, (name, color, core, leaves) in enumerate(groups):
     ang = -math.pi / 2 + gi * 2 * math.pi / n
     cx = CX + R1 * math.cos(ang); cy = CY + R1 * math.sin(ang)
     core_pos.append((cx, cy, color, name))
+    is_van = name == "原版基础材料"
     span = 2 * math.pi / n
     m = len(leaves)
     lp = []
     for li, lid in enumerate(leaves):
-        a = ang + (li - (m - 1) / 2) * (span * 0.84 / max(m - 1, 1))
-        lx = CX + R2 * math.cos(a); ly = CY + R2 * math.sin(a)
-        lp.append((lx, ly, lid))
+        if is_van:
+            a = -math.pi / 2 + li * 2 * math.pi / m
+            van_pos.append((CX + R3 * math.cos(a), CY + R3 * math.sin(a), lid, gi))
+        else:
+            a = ang + (li - (m - 1) / 2) * (span * 0.8 / max(m - 1, 1))
+            r = RING[li % 3]
+            lp.append((CX + r * math.cos(a), CY + r * math.sin(a), lid))
     leaf_pos.append(lp)
-
-# vanilla raw materials spread across the whole outer ring
-van_leaves = van_group[3]
-m = len(van_leaves)
-van_pos = []
-for li, lid in enumerate(van_leaves):
-    a = -math.pi / 2 + li * 2 * math.pi / m
-    van_pos.append((CX + R3 * math.cos(a), CY + R3 * math.sin(a), lid))
 
 # Links
 link = Image.new("RGBA", (W, H), (0, 0, 0, 0))
@@ -157,8 +155,11 @@ for (cx, cy, color, name), lp in zip(core_pos, leaf_pos):
         ld.line([(cx, cy), (lx, ly)], fill=color + (70,), width=1)
     for i in range(len(lp) - 1):
         ld.line([(lp[i][0], lp[i][1]), (lp[i+1][0], lp[i+1][1])], fill=color + (30,), width=1)
-for (vx, vy, lid) in van_pos:
-    ld.line([(CX, CY), (vx, vy)], fill=van_group[1] + (28,), width=1)
+# vanilla core -> outer ring materials
+van_core = core_pos[len(leaf_pos) - 1]
+vx, vy, vcolor, _ = van_core
+for (px, py, lid, gi) in van_pos:
+    ld.line([(vx, vy), (px, py)], fill=vcolor + (110,), width=1)
 img = Image.alpha_composite(img.convert("RGBA"), link).convert("RGB")
 d = ImageDraw.Draw(img, "RGBA")
 
@@ -174,22 +175,35 @@ d.ellipse([CX - 56, CY - 56, CX + 56, CY + 56], fill=(18, 24, 42, 220), outline=
 paste("creative_element", CX, CY, 74)
 d.text((CX, CY + 60), "创造元件", font=font(BOLD, 22), fill=(255, 214, 107), anchor="mm")
 
+placed = []
 for gi, ((cx, cy, color, name), lp) in enumerate(zip(core_pos, leaf_pos)):
-    paste(mod_groups[gi][2], cx, cy, 40)
-    d.text((cx, cy + 30), name, font=font(BOLD, 15), fill=color, anchor="mm")
+    paste(groups[gi][2], cx, cy, 38)
+    placed.append((cx, cy, 38, name))
+    d.text((cx, cy + 29), name, font=font(BOLD, 15), fill=color, anchor="mm")
     for (lx, ly, lid) in lp:
-        paste(lid, lx, ly, 26)
+        paste(lid, lx, ly, 18)
+        placed.append((lx, ly, 18, lid))
 
-for (vx, vy, lid) in van_pos:
-    paste(lid, vx, vy, 24)
+for (px, py, lid, gi) in van_pos:
+    paste(lid, px, py, 18)
+    placed.append((px, py, 18, lid))
 
-# outer ring legend
-d.text((CX, CY - R3 - 26), "原版基础材料 · Vanilla Raw Materials", font=font(BOLD, 16),
-       fill=van_group[1], anchor="mm")
+# overlap audit
+import math as _m
+overlap = []
+for i in range(len(placed)):
+    x1, y1, s1, n1 = placed[i]
+    for j in range(i + 1, len(placed)):
+        x2, y2, s2, n2 = placed[j]
+        dist = _m.hypot(x1 - x2, y1 - y2)
+        if dist < 16:
+            overlap.append((n1, n2, round(dist, 1)))
 
 d.text((W/2, 36), "AE2 光刻工艺 · 物品合成网络", font=font(BOLD, 30), fill=(232, 241, 255), anchor="mm")
 d.text((W/2, 74), "Creative Element Progression Network", font=font(REG, 16), fill=(159, 180, 212), anchor="mm")
 
 out = ROOT + "/docs/recipe_network.png"
 img.save(out)
-print("saved", out, img.size, "items:", sum(len(g[3]) for g in GROUPS), "missing:", missing)
+print("saved", out, img.size, "items:", sum(len(g[3]) for g in GROUPS),
+      "missing:", missing, "overlaps:", len(overlap))
+if overlap[:12]: print("  overlap sample:", overlap[:12])
