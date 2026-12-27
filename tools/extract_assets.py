@@ -30,7 +30,8 @@ VANILLA = [
     ("cobbled_deepslate", "B"), ("terracotta", "B"), ("soul_sand", "B"), ("sand", "B"),
     ("sea_lantern", "B"), ("ice", "B"), ("amethyst_block", "B"), ("quartz_block", "B"),
     ("blackstone", "B"), ("crying_obsidian", "B"), ("end_stone", "B"), ("glowstone", "B"),
-    ("white_wool", "B"),
+    ("white_wool", "B"), ("piston", "B"),
+    ("water_bucket", "I"),
 ]
 
 # AE2 id -> jar-relative item texture path
@@ -57,6 +58,12 @@ AE2 = {
     "blank_pattern": "item/blank_pattern.png",
     "singularity": "item/singularity.png",
     "quantum_entangled_singularity": "item/quantum_entangled_singularity.png",
+    "advanced_card": "item/advanced_card.png",
+    "energy_card": "item/card_energy.png",
+    "speed_card": "item/card_speed.png",
+    "energy_cell": "block/energy_cell_0.png",
+    "dense_energy_cell": "block/dense_energy_cell_0.png",
+    "wireless_receiver": "item/wireless_receiver.png",
 }
 
 def extract(jar, src, dst):
@@ -66,7 +73,7 @@ def extract(jar, src, dst):
     open(dst, "wb").write(z.read(src))
     return True
 
-VAN_ALIAS = {"quartz_block": "block/quartz_block_side.png"}
+VAN_ALIAS = {"quartz_block": "block/quartz_block_side.png", "piston": "block/piston_side.png"}
 
 van_miss, ae2_miss = [], []
 zv = zipfile.ZipFile(VAN_JAR)
