@@ -26,89 +26,105 @@ BLOCKS = {
 
 # (name, color, core_id, [leaf ids], outer?)  prefix mc: vanilla, ae2: AE2 asset
 GROUPS = [
-    ("矿石精炼链", (255, 107, 138), "lithonite_component", [
+    ("主矿精炼", (255, 107, 138), "lithonite_component", [
         "raw_lithonite", "crushed_lithonite", "lithonite_concentrate", "lithonite_sulfate",
-        "lithonite_crude", "refined_lithonite_ingot", "raw_abyssal_lithonite",
-        "crushed_abyssal_lithonite", "refined_abyssal_ingot", "abyssal_component",
-        "raw_ender_lithonite", "crushed_ender_lithonite", "refined_ender_ingot", "ender_component",
-        "raw_inferno_lithonite", "inferno_lithonite_shard", "inferno_lithonite_alloy"], False),
-    ("金属与粉末", (210, 150, 90), "copper_powder", [
+        "lithonite_crude", "refined_lithonite_ingot"], False),
+    ("异星矿料", (230, 90, 160), "abyssal_component", [
+        "raw_abyssal_lithonite", "crushed_abyssal_lithonite", "refined_abyssal_ingot",
+        "abyssal_component", "raw_ender_lithonite", "crushed_ender_lithonite", "refined_ender_ingot",
+        "ender_component", "raw_inferno_lithonite", "inferno_lithonite_shard", "inferno_lithonite_alloy"], False),
+    ("金属粉末", (210, 150, 90), "copper_powder", [
         "cerium_oxide_powder", "cobalt_powder", "copper_powder", "gold_powder", "ruthenium_powder",
-        "titanium_powder", "tungsten_powder", "silica_nanopowder", "tin_droplet"], False),
-    ("晶体光学靶材", (90, 200, 220), "lens_element", [
-        "ultrapure_quartz_sand", "fused_silica_glass", "quartz_lens_blank", "polished_lens",
-        "lens_element", "mask_blank", "mirror_coating", "quartz_crucible", "quartz_wafer_carrier",
-        "euv_mask_blank", "reticle_pod"], False),
-    ("光敏掺杂材料", (170, 130, 255), "photoacid_generator", [
+        "titanium_powder", "tungsten_powder"], False),
+    ("硅粉耗材", (190, 160, 110), "silica_nanopowder", [
+        "silica_nanopowder", "tin_droplet", "ultrapure_quartz_sand"], False),
+    ("光学透镜", (90, 200, 220), "lens_element", [
+        "fused_silica_glass", "quartz_lens_blank", "polished_lens", "lens_element",
+        "quartz_crucible", "quartz_wafer_carrier"], False),
+    ("掩膜镀膜", (70, 180, 200), "mask_blank", [
+        "mask_blank", "mirror_coating", "euv_mask_blank", "reticle_pod"], False),
+    ("胶树脂", (170, 130, 255), "photoresist_resin", [
         "organics", "photoresist_resin", "sensitizer_dye", "quencher_molecule", "photoacid_generator",
-        "adhesion_promoter", "arsenic_source", "boron_source", "phosphorus_source", "gallium_source",
-        "plasma_source", "euv_tin_source"], False),
-    ("湿化学品", (110, 175, 230), "developer_bucket", [
+        "adhesion_promoter"], False),
+    ("掺杂源", (150, 110, 230), "plasma_source", [
+        "arsenic_source", "boron_source", "phosphorus_source", "gallium_source", "plasma_source",
+        "euv_tin_source"], False),
+    ("胶桶", (110, 175, 230), "developer_bucket", [
         "positive_photoresist_bucket", "negative_photoresist_bucket", "arf_photoresist_bucket",
-        "euv_photoresist_bucket", "buffered_hf_bucket", "cleaning_solution_bucket", "cmp_slurry_bucket",
-        "copper_seed_solution_bucket", "dielectric_slurry_bucket", "electroplating_copper_bucket",
-        "immersion_fluid_bucket", "plasma_etchant_bucket", "supercritical_co2_bucket",
-        "solvent_stripper_bucket", "tungsten_slurry_bucket", "ultrapure_water_bucket",
-        "topcoat_polymer_bucket", "underlayer_coat_bucket", "euv_release_agent_bucket"], False),
-    ("气体气瓶", (150, 165, 190), "silane_cylinder", [
+        "euv_photoresist_bucket"], False),
+    ("蚀刻清洗", (90, 160, 220), "cleaning_solution_bucket", [
+        "buffered_hf_bucket", "cleaning_solution_bucket", "plasma_etchant_bucket", "solvent_stripper_bucket",
+        "immersion_fluid_bucket", "supercritical_co2_bucket", "ultrapure_water_bucket"], False),
+    ("抛光电镀", (120, 185, 210), "cmp_slurry_bucket", [
+        "cmp_slurry_bucket", "copper_seed_solution_bucket", "dielectric_slurry_bucket",
+        "electroplating_copper_bucket", "tungsten_slurry_bucket", "topcoat_polymer_bucket",
+        "underlayer_coat_bucket", "euv_release_agent_bucket"], False),
+    ("工艺气瓶", (150, 165, 190), "silane_cylinder", [
         "ammonia_cylinder", "fluorine_cylinder", "chlorine_cylinder", "argon_cylinder",
-        "hydrogen_cylinder", "oxygen_cylinder", "nitrogen_cylinder", "silane_gas_bucket",
+        "hydrogen_cylinder", "oxygen_cylinder", "nitrogen_cylinder"], False),
+    ("气体桶", (140, 155, 180), "silane_gas_bucket", [
         "ammonia_gas_bucket", "hydrogen_gas_bucket", "oxygen_gas_bucket", "nitrogen_gas_bucket",
         "argon_purge_bucket", "tin_plasma_bucket"], False),
-    ("晶圆制造", (63, 214, 200), "silicon_wafer", [
+    ("拉晶", (63, 214, 200), "monocrystalline_silicon_ingot", [
         "raw_silicon", "metallurgical_silicon", "polysilicon_chunk", "monocrystalline_silicon_ingot",
-        "polished_silicon_wafer", "epitaxial_wafer", "oxidized_wafer", "nitride_wafer",
-        "photoresist_wafer", "exposed_wafer", "developed_wafer", "etched_wafer", "doped_wafer",
-        "annealed_wafer", "barrier_wafer", "copper_seed_wafer", "electroplated_wafer", "cmp_wafer",
-        "test_wafer"], False),
+        "polished_silicon_wafer", "epitaxial_wafer"], False),
+    ("晶圆工序", (50, 195, 185), "silicon_wafer", [
+        "oxidized_wafer", "nitride_wafer", "photoresist_wafer", "exposed_wafer", "developed_wafer",
+        "etched_wafer", "doped_wafer", "annealed_wafer", "barrier_wafer", "copper_seed_wafer",
+        "electroplated_wafer", "cmp_wafer", "test_wafer"], False),
     ("光刻裸片", (138, 122, 255), "quantum_die", [
         "good_die", "logic_die", "memory_die", "photonic_die", "accelerator_die"], False),
-    ("主板家族", (245, 203, 92), "controller_board_mk3", [
+    ("主板核心", (245, 203, 92), "controller_board_mk3", [
         "drive_board_mk3", "crafting_board_mk3", "pattern_provider_board_mk3", "interface_board_mk3",
-        "molecular_assembler_board_mk3", "inscriber_board_mk3", "charger_board_mk3", "energy_board_mk3",
-        "io_port_board_mk3", "spatial_io_board_mk3", "wireless_board_mk3", "growth_accelerator_board_mk3",
+        "molecular_assembler_board_mk3", "inscriber_board_mk3", "charger_board_mk3", "energy_board_mk3"], False),
+    ("主板扩展", (225, 180, 70), "io_port_board_mk3", [
+        "spatial_io_board_mk3", "wireless_board_mk3", "growth_accelerator_board_mk3",
         "condenser_board_mk3", "crystal_resonance_board_mk3"], False),
     ("升级模块", (255, 143, 176), "upgrade_creative", [
         "upgrade_overclock", "upgrade_parallel", "upgrade_efficiency", "upgrade_fluid_saver",
         "upgrade_capacity", "upgrade_fortune"], False),
-    ("电路基板", (185, 139, 255), "hdi_pcb", [
+    ("电路板", (185, 139, 255), "base_circuit_board", [
         "single_sided_pcb", "double_sided_pcb", "ceramic_pcb", "base_circuit_board",
-        "multilayer_pcb", "flexible_pcb", "silicon_interposer", "ic_substrate", "copper_clad_laminate"], False),
-    ("工艺站与机器", (110, 224, 160), "assembly_bench", [
-        "photolithography_machine", "duv_photolithography_machine", "euv_photolithography_machine",
-        "board_assembler", "board_laminator", "board_sealer", "chemical_synthesizer", "cmp_polisher",
-        "crystal_grower", "diffusion_furnace", "ion_implanter", "metrology_station", "pcb_line",
-        "plasma_etcher", "plating_bath", "spin_coater"], False),
-    ("精密零件", (150, 230, 120), "vacuum_chamber", [
-        "turbomolecular_pump", "cryogenic_pump", "mass_flow_controller", "vacuum_gauge",
-        "vibration_isolator", "wafer_robot_arm", "wafer_tweezers", "precision_rail", "cleanroom_filter",
-        "gas_manifold", "liquid_manifold", "temperature_controller", "rf_generator", "power_supply",
-        "steel_frame", "wafer_stage", "mask_stage"], False),
+        "multilayer_pcb", "flexible_pcb"], False),
+    ("封装基板", (165, 120, 240), "hdi_pcb", [
+        "silicon_interposer", "ic_substrate", "copper_clad_laminate"], False),
+    ("工艺站", (110, 224, 160), "photolithography_machine", [
+        "duv_photolithography_machine", "euv_photolithography_machine", "cmp_polisher", "crystal_grower",
+        "diffusion_furnace", "ion_implanter", "metrology_station", "plasma_etcher", "plating_bath",
+        "spin_coater"], False),
+    ("组装机", (95, 205, 140), "board_assembler", [
+        "board_laminator", "board_sealer", "chemical_synthesizer", "pcb_line"], False),
+    ("腔体泵", (150, 230, 120), "vacuum_chamber", [
+        "turbomolecular_pump", "cryogenic_pump", "mass_flow_controller", "vacuum_gauge", "cleanroom_filter"], False),
+    ("结构气路", (130, 215, 100), "precision_rail", [
+        "vibration_isolator", "wafer_robot_arm", "wafer_tweezers", "precision_rail", "gas_manifold",
+        "liquid_manifold", "temperature_controller", "rf_generator", "power_supply", "steel_frame",
+        "wafer_stage", "mask_stage"], False),
     ("合成 CPU", (120, 160, 255), "lithography_cpu_monitor", [
         "lithography_cpu_core_mk3", "lithography_cpu_parallel_mk3", "lithography_cpu_memory_mk3"], False),
-    ("工具与手册", (230, 180, 110), "lithonite_pickaxe", [
+    ("工具手册", (230, 180, 110), "lithonite_pickaxe", [
         "lithonite_axe", "lithonite_shovel", "lithonite_hoe", "lithonite_sword",
         "litho_multimeter", "lithography_manual"], False),
-    ("原版金属宝石", (150, 185, 215), "mc:iron_ingot", [
+    ("金属宝石", (150, 185, 215), "mc:iron_ingot", [
         "mc:copper_ingot", "mc:gold_ingot", "mc:iron_nugget", "mc:gold_nugget", "mc:raw_iron",
         "mc:raw_copper", "mc:raw_gold", "mc:diamond", "mc:emerald", "mc:netherite_ingot",
         "mc:netherite_scrap", "mc:quartz", "mc:lapis_lazuli", "mc:amethyst_shard", "mc:ender_pearl",
         "mc:echo_shard", "mc:ender_eye", "mc:ghast_tear"], True),
-    ("原版矿物岩石", (140, 165, 150), "mc:cobblestone", [
+    ("矿物岩石", (140, 165, 150), "mc:cobblestone", [
         "mc:andesite", "mc:tuff", "mc:cobbled_deepslate", "mc:blackstone", "mc:obsidian",
         "mc:crying_obsidian", "mc:end_stone", "mc:sand", "mc:soul_sand", "mc:terracotta",
         "mc:white_wool", "mc:ice", "mc:sea_lantern", "mc:glowstone", "mc:amethyst_block",
         "mc:diamond_block", "mc:quartz_block", "mc:redstone_block", "mc:lapis_block", "mc:glass"], True),
-    ("原版有机杂项", (190, 170, 140), "mc:slime_ball", [
+    ("有机杂项", (190, 170, 140), "mc:slime_ball", [
         "mc:coal", "mc:charcoal", "mc:glowstone_dust", "mc:magma_cream", "mc:blaze_rod",
         "mc:blaze_powder", "mc:clay_ball", "mc:bone_meal", "mc:prismarine_shard",
         "mc:prismarine_crystals", "mc:honeycomb", "mc:nether_wart", "mc:chorus_fruit",
         "mc:wind_charge", "mc:breeze_rod", "mc:string", "mc:comparator", "mc:book",
         "mc:dragon_breath", "mc:nether_star", "mc:end_crystal"], True),
-    ("AE2 晶体硅料", (120, 200, 200), "ae2:fluix_crystal", [
+    ("AE2硅料", (120, 200, 200), "ae2:fluix_crystal", [
         "ae2:certus_quartz_crystal", "ae2:charged_certus_quartz_crystal", "ae2:certus_quartz_dust",
         "ae2:fluix_dust", "ae2:fluix_pearl", "ae2:printed_silicon", "ae2:quartz_glass"], True),
-    ("AE2 处理器元件", (150, 150, 230), "ae2:calculation_processor", [
+    ("AE2处理器", (150, 150, 230), "ae2:calculation_processor", [
         "ae2:logic_processor", "ae2:engineering_processor", "ae2:cell_component_1k", "ae2:cell_component_4k",
         "ae2:cell_component_16k", "ae2:cell_component_64k", "ae2:spatial_cell_component_2",
         "ae2:spatial_cell_component_16", "ae2:annihilation_core", "ae2:formation_core",
@@ -174,9 +190,9 @@ for _ in range(16):
     d.line([(x, y), (x + 60, y - 30)], fill=(255, 255, 255, 18), width=1)
 
 n = len(GROUPS)
-R1 = 155
-RING = [300, 340, 380, 420]
-ROUTER = [438, 460, 482]
+R1 = 205
+RING = [310, 338, 366, 394, 418]
+ROUTER = [432, 452, 470, 486]
 core_pos, leaf_pos = [], []
 for gi, (name, color, core, leaves, outer) in enumerate(GROUPS):
     ang = -math.pi / 2 + gi * 2 * math.pi / n
@@ -186,9 +202,9 @@ for gi, (name, color, core, leaves, outer) in enumerate(GROUPS):
     m = len(leaves)
     lp = []
     for li, lid in enumerate(leaves):
-        span_f = 0.85 if outer else 0.8
+        span_f = 0.75 if outer else 0.68
         a = ang + (li - (m - 1) / 2) * (span * span_f / max(m - 1, 1))
-        r = ROUTER[li % 3] if outer else RING[li % 4]
+        r = ROUTER[li % 4] if outer else RING[li % 5]
         lp.append((CX + r * math.cos(a), CY + r * math.sin(a), lid))
     leaf_pos.append(lp)
 
@@ -221,9 +237,9 @@ d.text((CX, CY + 60), "创造元件", font=font(BOLD, 22), fill=(255, 214, 107),
 
 placed = []
 for gi, ((cx, cy, color, name, outer), lp) in enumerate(zip(core_pos, leaf_pos)):
-    paste(GROUPS[gi][2], cx, cy, 36)
-    placed.append((cx, cy, 36, name))
-    d.text((cx, cy + 28), name, font=font(BOLD, 14), fill=color, anchor="mm")
+    paste(GROUPS[gi][2], cx, cy, 28)
+    placed.append((cx, cy, 28, name))
+    d.text((cx, cy + 24), name, font=font(BOLD, 11), fill=color, anchor="mm")
     for (lx, ly, lid) in lp:
         paste(lid, lx, ly, 16)
         placed.append((lx, ly, 16, lid))
